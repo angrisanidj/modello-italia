@@ -1,0 +1,24 @@
+{
+ "nota": "Voti del 2022 (Ministero dell'Interno) nei collegi di Valle d'Aosta e Trentino-Alto Adige e nella circoscrizione Estero, per gruppo. az = Azione con Italia Viva; aut = autonomisti valdostani; svp = SVP-PATT. Il Senato a Trento, Rovereto e Pergine aveva un candidato unico di centrosinistra e Azione-Italia Viva: la parte di Azione-Italia Viva e' stimata con la quota presa alla Camera.",
+ "quote_2022": {"cdx": 43.76, "csx": 26.07, "m5s": 15.41, "az": 7.77},
+ "camera": {
+  "Valle d'Aosta": {"cdx": 16016, "csx": 5841, "aut": 20763},
+  "Trento": {"cdx": 53415, "csx": 41123, "az": 11727, "m5s": 7570, "svp": 7542},
+  "Rovereto": {"cdx": 55117, "csx": 37751, "az": 10291, "m5s": 8210, "svp": 7542},
+  "Bolzano": {"cdx": 29340, "csx": 24800, "az": 5360, "m5s": 6020, "svp": 36035},
+  "Bressanone": {"cdx": 9900, "csx": 15249, "az": 1211, "m5s": 2109, "svp": 54973}},
+ "senato": {
+  "Valle d'Aosta": {"cdx": 18509, "csx": 5448, "aut": 18282},
+  "Trento": {"cdx": 42629, "csx": 37280, "az": 10624, "m5s": 8034, "svp": 9830},
+  "Rovereto": {"cdx": 33601, "csx": 26232, "az": 7152, "m5s": 7294, "svp": 8615},
+  "Pergine Valsugana": {"cdx": 27364, "csx": 15176, "az": 4138, "m5s": 3878, "svp": 6264},
+  "Bolzano": {"cdx": 20785, "csx": 21894, "az": 4393, "m5s": 5318, "svp": 21401},
+  "Merano": {"cdx": 6737, "csx": 8809, "svp": 30869},
+  "Bressanone": {"cdx": 5899, "csx": 18377, "svp": 39024}},
+ "estero_nota": "Nuove ripartizioni della legge 180/2026: due per gli 8 deputati (Europa; resto del mondo), una sola per i 4 senatori. Quattro deputati per ripartizione e' un'ipotesi: il numero esatto dipende dai residenti e sara' fissato con decreto.",
+ "estero_camera": [
+  {"cdx": 161029, "csx": 272411, "m5s": 65659, "az": 50182},
+  {"cdx": 121087, "csx": 128099, "m5s": 27712, "az": 10346, "maie": 141356, "usei": 73241}],
+ "estero_senato": [
+  {"cdx": 295066, "csx": 385179, "m5s": 101860, "az": 76132, "maie": 138798, "usei": 55875}]
+}

@@ -1,0 +1,36 @@
+{
+ "nota": "Come si leggono i sondaggi di ogni elezione passata: ogni lista del voto e' la somma delle voci che gli istituti sondavano prima che si formasse. 'blocco' serve a misurare se gli errori di partiti vicini vanno insieme.",
+ "2001-05-13": {"tipo": "politiche", "liste": {
+  "fi": ["cdx", "fi"], "alleanza-nazionale": ["cdx", "alleanza-nazionale"], "lega": ["cdx", "lega"], "biancofiore": ["cdx", "biancofiore|centro-cristiano-democratico+cristiani-democratici-uniti"], "nuovo-psi": ["cdx", "nuovo-psi"],
+  "democratici-di-sinistra": ["csx", "democratici-di-sinistra"], "la-margherita": ["csx", "la-margherita"], "il-girasole": ["csx", "il-girasole|federazione-dei-verdi+socialisti-democratici-italiani"], "partito-dei-comunisti-italiani": ["csx", "partito-dei-comunisti-italiani"],
+  "partito-della-rifondazione-comunista": ["prc", "partito-della-rifondazione-comunista"], "italia-dei-valori": ["idv", "italia-dei-valori"], "democrazia-europea": ["de", "democrazia-europea"], "radicali-italiani": ["rad", "radicali-italiani"]}},
+ "2004-06-12": {"tipo": "europee", "liste": {
+  "uniti-nell-ulivo": ["csx", "uniti-nell-ulivo|democratici-di-sinistra+la-margherita+socialisti-democratici-italiani"], "partito-della-rifondazione-comunista": ["csx", "partito-della-rifondazione-comunista"], "federazione-dei-verdi": ["csx", "federazione-dei-verdi"], "partito-dei-comunisti-italiani": ["csx", "partito-dei-comunisti-italiani"], "italia-dei-valori": ["csx", "italia-dei-valori"], "popolari-udeur": ["csx", "popolari-udeur"],
+  "fi": ["cdx", "fi"], "alleanza-nazionale": ["cdx", "alleanza-nazionale"], "unione-di-centro": ["cdx", "unione-di-centro"], "lega": ["cdx", "lega"], "radicali-italiani": ["rad", "radicali-italiani"]}},
+ "2006-04-09": {"tipo": "politiche", "liste": {
+  "l-ulivo": ["csx", "l-ulivo|democratici-di-sinistra+la-margherita"], "partito-della-rifondazione-comunista": ["csx", "partito-della-rifondazione-comunista"], "rosa-nel-pugno": ["csx", "rosa-nel-pugno|radicali-italiani+socialisti-democratici-italiani"], "partito-dei-comunisti-italiani": ["csx", "partito-dei-comunisti-italiani"], "italia-dei-valori": ["csx", "italia-dei-valori"], "federazione-dei-verdi": ["csx", "federazione-dei-verdi"], "popolari-udeur": ["csx", "popolari-udeur"],
+  "fi": ["cdx", "fi"], "alleanza-nazionale": ["cdx", "alleanza-nazionale"], "unione-di-centro": ["cdx", "unione-di-centro"], "lega": ["cdx", "lega"], "democrazia-cristiana-per-le-autonomie": ["cdx", "democrazia-cristiana-per-le-autonomie"], "alternativa-sociale": ["cdx", "alternativa-sociale"]}},
+ "2008-04-13": {"tipo": "politiche", "liste": {
+  "il-popolo-della-liberta": ["cdx", "il-popolo-della-liberta|fi+alleanza-nazionale"], "lega": ["cdx", "lega"], "movimento-per-l-autonomia": ["cdx", "movimento-per-l-autonomia"],
+  "pd": ["csx", "pd+radicali-italiani"], "italia-dei-valori": ["csx", "italia-dei-valori"],
+  "unione-di-centro": ["udc", "unione-di-centro+la-rosa-bianca"], "la-sinistra-l-arcobaleno": ["sa", "la-sinistra-l-arcobaleno|partito-della-rifondazione-comunista+partito-dei-comunisti-italiani+federazione-dei-verdi+sinistra-democratica"], "la-destra": ["dx", "la-destra"], "partito-socialista-italiano": ["ps", "partito-socialista-italiano"]}},
+ "2009-06-06": {"tipo": "europee", "liste": {
+  "il-popolo-della-liberta": ["cdx", "il-popolo-della-liberta"], "lega": ["cdx", "lega"], "pd": ["csx", "pd"], "italia-dei-valori": ["csx", "italia-dei-valori"], "unione-di-centro": ["udc", "unione-di-centro"],
+  "partito-della-rifondazione-comunista": ["sx", "federazione-della-sinistra|partito-della-rifondazione-comunista+partito-dei-comunisti-italiani"], "sinistra-e-liberta": ["sx", "sinistra-e-liberta"], "radicali-italiani": ["rad", "radicali-italiani"]}},
+ "2013-02-24": {"tipo": "politiche", "liste": {
+  "m5s": ["m5s", "m5s"], "pd": ["csx", "pd"], "sinistra-ecologia-liberta": ["csx", "sinistra-ecologia-liberta"], "il-popolo-della-liberta": ["cdx", "il-popolo-della-liberta"], "lega": ["cdx", "lega"], "fdi": ["cdx", "fdi"], "la-destra": ["cdx", "la-destra"],
+  "scelta-civica": ["centro", "scelta-civica"], "unione-di-centro": ["centro", "unione-di-centro"], "futuro-e-liberta-per-l-italia": ["centro", "futuro-e-liberta-per-l-italia"], "rivoluzione-civile": ["rc", "rivoluzione-civile|italia-dei-valori+federazione-della-sinistra+europa-verde"], "fare-per-fermare-il-declino": ["fare", "fare-per-fermare-il-declino"]}},
+ "2014-05-25": {"tipo": "europee", "liste": {
+  "pd": ["csx", "pd"], "m5s": ["m5s", "m5s"], "fi": ["cdx", "fi"], "lega": ["cdx", "lega"], "fdi": ["cdx", "fdi"], "nuovo-centrodestra": ["ncd", "nuovo-centrodestra+unione-di-centro|area-popolare"],
+  "l-altra-europa-con-tsipras": ["sx", "l-altra-europa-con-tsipras|sinistra-ecologia-liberta+partito-della-rifondazione-comunista"], "europa-verde": ["verdi", "europa-verde"], "scelta-civica": ["sc", "scelta-civica"], "italia-dei-valori": ["idv", "italia-dei-valori"]}},
+ "2018-03-04": {"tipo": "politiche", "liste": {
+  "m5s": ["m5s", "m5s"], "pd": ["csx", "pd"], "pe": ["csx", "pe"], "lega": ["cdx", "lega"], "fi": ["cdx", "fi"], "fdi": ["cdx", "fdi"], "noi-con-l-italia": ["cdx", "noi-con-l-italia"],
+  "liberi-e-uguali": ["sx", "liberi-e-uguali|sinistra-italiana+articolo-uno"], "potere-al-popolo": ["pap", "potere-al-popolo"], "casapound": ["cp", "casapound"]}},
+ "2019-05-26": {"tipo": "europee", "liste": {
+  "lega": ["cdx", "lega"], "fi": ["cdx", "fi"], "fdi": ["cdx", "fdi"], "pd": ["csx", "pd"], "m5s": ["m5s", "m5s"], "pe": ["csx", "pe"], "europa-verde": ["csx", "europa-verde"], "la-sinistra": ["sx", "la-sinistra|sinistra-italiana"]}},
+ "2022-09-25": {"tipo": "politiche", "liste": {
+  "fdi": ["cdx", "fdi"], "lega": ["cdx", "lega"], "fi": ["cdx", "fi"], "nm": ["cdx", "nm"], "pd": ["csx", "pd"], "avs": ["csx", "avs|europa-verde+sinistra-italiana"], "pe": ["csx", "pe"], "m5s": ["m5s", "m5s"],
+  "azione-italia-viva": ["centro", "azione-italia-viva|az+iv"], "italexit-per-l-italia": ["itx", "italexit-per-l-italia"], "unione-popolare": ["up", "unione-popolare"]}},
+ "2024-06-09": {"tipo": "europee", "liste": {
+  "fdi": ["cdx", "fdi"], "lega": ["cdx", "lega"], "fi": ["cdx", "fi+nm"], "pd": ["csx", "pd"], "avs": ["csx", "avs"], "m5s": ["m5s", "m5s"], "stati-uniti-d-europa": ["sue", "stati-uniti-d-europa|iv+pe"], "az": ["az", "az"], "pace-terra-dignita": ["ptd", "pace-terra-dignita"], "liberta": ["lib", "liberta"]}}
+}

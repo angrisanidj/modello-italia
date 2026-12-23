@@ -1,0 +1,57 @@
+name: Aggiorna la previsione
+on:
+  schedule:
+    # un giro ogni tre ore. GitHub fa partire i giri a orario anche con molte ore di ritardo, e a volte li salta (nel modello Francia, dicembre 2026:
+    # da quattro a nove ore): cosi' ognuno fa da riserva agli altri. Lavora solo se la previsione non e' di oggi o se ci sono sondaggi nuovi (scripts/serve.py)
+    - cron: '17 */3 * * *'
+  workflow_dispatch:        # dal pulsante «Run workflow»: si aggiorna sempre
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: aggiorna           # uno alla volta: il giro dopo aspetta quello in corso, poi controlla se c'e' ancora da fare
+  cancel-in-progress: false
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run: {shell: bash}    # con pipefail: un errore prima di una | non passa inosservato
+    env:
+      TZ: Europe/Rome
+      OPENBLAS_NUM_THREADS: 1   # il calcolo e' gia' diviso in processi
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with: {ref: main}       # l'ultima versione, non quella di quando il giro e' stato messo in coda
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
+        with: {python-version: '3.12'}
+      # se la fonte non risponde o cambia forma la previsione si aggiorna lo stesso con gli ultimi sondaggi buoni, e il giro dopo riprova
+      - name: Sondaggi
+        id: raccolta
+        continue-on-error: true
+        run: python3 scripts/aggiorna.py 2>&1 | tee /tmp/raccolta.txt
+      - name: Scarta i dati incompleti
+        if: steps.raccolta.outcome == 'failure'
+        run: git checkout -q -- dati && git clean -fdq dati
+      - name: C'e' qualcosa da fare?
+        id: c
+        run: |
+          python3 scripts/serve.py | tee -a "$GITHUB_OUTPUT"
+      - name: Media, previsione e pagina
+        if: steps.c.outputs.serve == 'si' || github.event_name == 'workflow_dispatch'
+        run: |
+          pip install -q -r requirements.txt
+          python3 scripts/tutto.py media
+          bash scripts/salva.sh "Previsione: aggiornamento $(date +%F)" dati index.html programmi.html risultati.html
+      - name: Avviso
+        if: steps.raccolta.outcome == 'success' || steps.c.outputs.ferma == 'si'
+        run: |
+          N=$(gh issue list --label sondaggi --state open --json number -q '.[0].number')
+          if [ "${{ steps.raccolta.outcome }}" = success ]; then
+            [ -z "$N" ] || gh issue close "$N" --comment 'doppiacifra si legge di nuovo: la pagina è aggiornata.'
+          elif [ -z "$N" ]; then
+            gh label create sondaggi --color 1f6feb 2>/dev/null || true
+            { echo 'Da più di 30 ore non si riescono a leggere i sondaggi di doppiacifra. La pagina usa gli ultimi dati buoni e ogni tre ore si riprova; questo avviso si chiude da solo.'; echo; echo '```'; tail -n 15 /tmp/raccolta.txt; echo '```'; } > /tmp/avviso.md
+            gh issue create --label sondaggi --assignee "${{ github.repository_owner }}" --title "Sondaggi fermi ($(date +%F))" --body-file /tmp/avviso.md
+          fi

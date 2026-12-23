@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="versione" content="0f1bd7e9"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Come ha votato l’Italia: le elezioni politiche dal 1948</title>
+<meta name="description" content="Tutte le elezioni politiche dal 1948 al 2022, Camera e Senato: risultati ufficiali e mappe per comune, provincia, regione e circoscrizione.">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0a1812">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="Come ha votato l’Italia: le elezioni politiche dal 1948"><meta property="og:description" content="Tutte le elezioni politiche dal 1948 al 2022, Camera e Senato: risultati ufficiali e mappe per comune, provincia, regione e circoscrizione.">
+<link rel="canonical" href="https://angrisanidj.github.io/modello-italia/risultati.html"><meta property="og:url" content="https://angrisanidj.github.io/modello-italia/risultati.html"><meta property="og:image" content="https://angrisanidj.github.io/modello-italia/immagini/anteprima-risultati.png?v=337095d9"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Come ha votato l’Italia: otto mappe della lista più votata in ogni comune, dal 1948 al 2022"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath d='M0 0h1v3H0z' fill='%23009246'/%3E%3Cpath d='M1 0h1v3H1z' fill='%23fff'/%3E%3Cpath d='M2 0h1v3H2z' fill='%23ce2b37'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500..700&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="comune.css?v=6193799b"><link rel="stylesheet" href="risultati.css?v=f85ea381"></head><body>
+<main>
+<header><p><a href="./" id="testa">← La previsione</a></p><h1>Come ha votato l’Italia</h1>
+<p id="intro">Tutte le elezioni politiche della Repubblica, dal 1948 al 2022, per la Camera e per il Senato: i risultati ufficiali del Ministero dell’Interno e le mappe, dal singolo comune alla regione.</p>
+<p class="m" id="stato" role="status">Caricamento dei dati…</p><noscript><p>JavaScript è disattivato nel tuo browser. Per vedere i risultati è necessario attivarlo.</p></noscript></header>
+<div id="tutto" hidden>
+<div id="scelta" class="scelta"><div class="anni gr" id="anni" role="group" aria-label="Elezione"></div><div class="gr turni" id="cam" role="group" aria-label="Camera o Senato"></div></div>
+<div id="kpi" class="card fat"></div>
+<section id="mappa"><h2>La mappa</h2><p class="m" id="smap"></p><div class="card">
+<div class="testa"><div><h3 id="tmap"></h3></div><button type="button" id="imap">Salva immagine</button></div>
+<div class="f modi"><div><span class="m" id="lvl">Livello</span><div class="gr" id="liv" role="group" aria-labelledby="lvl"></div></div><div><span class="m" id="mol">Che cosa mostra</span><div class="gr" id="mod" role="group" aria-labelledby="mol"></div></div><label id="llis" hidden>Lista<select id="lis"></select></label></div>
+<div class="cerca"><label for="cerca" class="m">Cerca un comune</label><input id="cerca" type="search" autocomplete="off" placeholder="Per esempio Matera"><div id="rcom" class="rcom"></div></div>
+<div class="tela" id="box"><div class="zoom"><button type="button" id="ztutta" hidden>Tutta l’Italia</button><button type="button" id="zpiu" aria-label="Ingrandisci">+</button><button type="button" id="zmeno" aria-label="Riduci">−</button></div><canvas id="tela" role="img" aria-label="Mappa del voto"></canvas></div>
+<div class="leg orizz" id="leg"></div><p class="m" id="nota"></p><div id="det" class="scheda" aria-live="polite"></div></div></section>
+<section id="naz"><h2>Il risultato nazionale</h2><p class="m" id="snaz"></p><div class="card"><div id="bnaz"></div></div></section>
+<section id="tempo"><h2>Come è cambiato il voto</h2><p class="m">Le liste sopra il 4% in ogni elezione della Camera. I colori seguono le famiglie politiche e sono una nostra scelta: servono a orientarsi, non sostituiscono i nomi.</p><div class="card"><div id="btempo"></div></div></section>
+<section id="tutte"><h2>Tutte le elezioni</h2><p class="m">Tocca una riga per vedere la mappa.</p><div class="card"><div id="btutte"></div></div></section>
+<section><details class="appr" id="fonti"><summary><h3>Fonti e note</h3><span>Da dove vengono i dati, e che cosa manca.</span></summary><div class="testo">
+<p><strong>I risultati.</strong> Vengono dall’archivio storico <a href="https://elezionistorico.interno.gov.it">Eligendo</a> del Ministero dell’Interno, comune per comune. Il voto degli italiani all’estero, dal 2006, non è compreso. Dal 1994 al 2001 la Camera si eleggeva con due schede: qui c’è quella proporzionale; in Valle d’Aosta, dove non esisteva, il voto uninominale. Al Senato si usa il voto per le liste o per i gruppi di candidati.</p>
+<p><strong>I confini.</strong> La mappa usa sempre i comuni del 2022, con i <a href="https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/">confini dell’Istat</a> (CC BY 4.0). I voti dei comuni che si sono fusi sono sommati. Un comune nato dopo il voto prende il risultato di quello da cui si è staccato: a volte lo dicono gli elenchi dell’Istat, altre volte lo abbiamo dedotto dal calo degli elettori del comune vicino. La scheda del comune lo dice sempre, e questi risultati non sono contati due volte nei totali.</p>
+<p><strong>Province e regioni.</strong> Le province sono quelle dell’epoca del voto. Le regioni sono quelle di oggi. Le circoscrizioni sono quelle usate alla Camera in quell’elezione.</p>
+<p><strong>I dati mancanti.</strong> I comuni in grigio non hanno dati nell’archivio. Sono pochi, tranne che nel 1948: per il Senato quasi 400.</p></div></details></section>
+</div>
+<nav aria-labelledby="altre-t"><h2 id="altre-t">Le altre pagine</h2><div class="porte"><a class="rimando" href="./"><span class="rv scelte" aria-hidden="true"><i>201</i><i class="si">400</i></span><span class="rt"><em>Il modello</em><strong>Chi avrà la maggioranza?</strong><span>La previsione dei seggi, i sondaggi e le ipotesi sulle alleanze.</span></span><span class="rf" aria-hidden="true">→</span></a>
+<a class="rimando" href="programmi.html"><span class="rv scelte" aria-hidden="true"><i class="si">✓ Sì</i><i>No</i></span><span class="rt"><em>I programmi</em><strong>Chi propone cosa</strong><span>Le posizioni degli undici partiti su 21 temi, ognuna con la frase originale e la sua fonte.</span></span><span class="rf" aria-hidden="true">→</span></a></div></nav><a class="bot" id="indietro" href="./" hidden>←<span>La previsione</span></a>
+<footer><strong id="condt" style="color:var(--fg)">Condividi la pagina</strong><div class="cond" id="cond" role="group" aria-labelledby="condt"></div><p id="conde" role="status"></p>
+<p class="m">Daniele Angrisani · Elaborazione su dati del Ministero dell’Interno e dell’Istat.</p></footer>
+</main><script src="comune.js?v=2fc2bc71"></script><script src="risultati.js?v=8cec6759"></script></body></html>

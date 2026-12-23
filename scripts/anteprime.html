@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- modello delle immagini per i social (1200x630): lo fotografa scripts/anteprime.py. Niente numeri: i social tengono l'immagine per giorni -->
+<html lang="it"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500..700&amp;family=Source+Sans+3:wght@400..700&amp;display=block"><link rel="stylesheet" href="../comune.css">
+<style>
+html,body{width:1200px;height:630px;overflow:hidden}body{background:linear-gradient(#0f4d31,var(--bg) 92%)}body::before{height:14px}
+#testo{position:absolute;left:64px;top:58px;width:1072px}#sopra{font-size:25px;color:var(--mut);margin:0}h1{font-size:62px;line-height:1.05;margin:14px 0 18px;max-width:none}#sotto{font-size:28px;line-height:1.32;margin:0;color:#dcebe3}
+.previsione h1{white-space:nowrap}#aula{position:absolute;left:190px;bottom:-14px;width:820px}
+.programmi #testo,.risultati #testo{width:450px}#gr{position:absolute;right:52px;top:62px;width:590px;display:grid;grid-template-columns:repeat(11,1fr);gap:9px 6px;justify-items:center;align-items:center}#gr b{width:20px;height:20px;border-radius:5px;background:var(--c);margin-bottom:8px}
+#gr .seg{transform:scale(1.35);margin:4px 0}#mappe{position:absolute;right:44px;top:44px;width:640px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px 6px}#mappe div{text-align:center;font:600 20px/1 var(--sans);color:var(--mut)}#mappe canvas{display:block;width:154px;height:250px;margin-bottom:2px}iframe{position:absolute;left:-3000px;width:1200px;height:900px}
+</style></head><body><div id="testo"><p id="sopra">Daniele Angrisani · Sondaggi e proiezioni</p><h1></h1><p id="sotto"></p></div>
+<script src="../comune.js"></script><script>
+const p=new URLSearchParams(location.search).get('p'),T={
+ previsione:['Chi avrà la maggioranza in Parlamento?','Le prossime elezioni politiche: sondaggi, seggi e probabilità con la nuova legge.'],
+ programmi:['Chi propone cosa','I programmi dei partiti italiani, tema per tema. Ogni posizione ha la frase originale e la fonte.'],
+ risultati:['Come ha votato l’Italia','Tutte le elezioni politiche dal 1948: le mappe di Camera e Senato, dal singolo comune alla regione.']}[p];
+document.body.className=p;document.querySelector('h1').textContent=T[0];$('sotto').textContent=T[1];
+const fatto=()=>document.fonts.ready.then(()=>{document.title='pronta'});
+(async()=>{
+  if(p=='previsione'){   // un'aula vuota, con i colori della bandiera: nessun seggio assegnato
+    const s=sv('svg',{viewBox:'0 0 820 420',id:'aula'}),pt=[];for(let f=0;f<9;f++){const r=150+f*30,n=Math.round(Math.PI*r/29);for(let i=0;i<n;i++){const a=Math.PI*(1-i/(n-1));pt.push([a,410+r*Math.cos(a),405-r*Math.sin(a)])}}
+    pt.sort((a,b)=>b[0]-a[0]).forEach(([,x,y],i)=>s.append(sv('circle',{cx:x,cy:y,r:10.5,fill:['#12a75a','#eef5f1','#dc3b47'][Math.floor(3*i/pt.length)]})));document.body.append(s)}
+  if(p=='programmi'){const J=await(await fetch('../dati/posizioni.json')).json(),O=['fdi','lega','fi','nm','fn','az','iv','pe','pd','m5s','avs'],g=el('div');g.id='gr';O.forEach(k=>{const b=el('b');b.style.setProperty('--c',P[k][2]);g.append(b)});
+    // i temi con piu' risposte
+    const Q=J.temi.flatMap(t=>t.domande.map(d=>d.q)).map(q=>[q,J.posizioni.filter(r=>r.domanda==q).length]).sort((a,b)=>b[1]-a[1]).slice(0,11).map(x=>x[0]);
+    Q.forEach(q=>O.forEach(k=>{const r=J.posizioni.find(r=>r.partito==k&&r.domanda==q)?.posizione||'nd',i=el('i',{si:'✓',no:'✕',cond:'~',nd:'–'}[r],'seg '+(r=='cond'?'mezzo':r));i.style.fontStyle='normal';g.append(i)}));document.body.append(g)}
+  if(p=='risultati'){   // le mappe le disegna la pagina vera, comune per comune
+    const f=el('iframe');f.src='../risultati.html#camera-1948';document.body.append(f);await new Promise(r=>f.onload=r);const w=f.contentWindow,box=el('div');box.id='mappe';while(!w.eval('typeof Q!="undefined"&&!!Q'))await new Promise(r=>setTimeout(r,100));
+    for(const a of ['1948','1963','1976','1987','1994','2008','2018','2022']){await w.eval(`S.a='${a}';carica()`);const c=el('canvas');c.width=462;c.height=750;w.X=c.getContext('2d');w.eval(`(()=>{const k=Math.min(462/G.W,750/G.H)*.99,m=V.min;V.min=k;dipingi(X,k,(462-G.W*k)/2,(750-G.H*k)/2,1);V.min=m})()`);const d=el('div');d.append(c,a);box.append(d)}
+    f.remove();document.body.append(box)}
+  await fatto()})().catch(e=>{document.title='errore';document.querySelector('h1').textContent='Errore: '+e.message});
+</script></body></html>

@@ -1,0 +1,7 @@
+{
+ "voto": "2027-05-30",
+ "ufficiale": false,
+ "nota": "Data non ufficiale: e' quella di cui parla la stampa. Quando il Presidente della Repubblica scioglie le Camere e il governo fissa la data, correggere 'voto' e mettere 'ufficiale' a true.",
+ "fine_legislatura": "2027-10-13",
+ "ultima_data_possibile": "2027-12-22"
+}

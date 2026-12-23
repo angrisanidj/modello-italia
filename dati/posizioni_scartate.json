@@ -1,0 +1,30 @@
+[
+ {
+  "partito": "fdi",
+  "domanda": "F1",
+  "url": "https://it.euronews.com/my-europe/2026/06/10/meloni-patrimoniale-noi-lavoriamo-affinche-gli-italiani-abbiano-un-patrimonio",
+  "data": "2026-12-23",
+  "perche": "parla della proposta altrui, non dice un no esplicito"
+ },
+ {
+  "partito": "fi",
+  "domanda": "X2",
+  "url": "https://www.milanofinanza.it/news/difesa-crosetto-senza-sicurezza-non-esistono-crescita-economica-investimenti-e-diritti-sociali-202607221143238916",
+  "data": "2026-12-23",
+  "perche": "la frase citata non nomina il 5%"
+ },
+ {
+  "partito": "pd",
+  "domanda": "E3",
+  "url": "https://www.eunews.it/2026/12/15/eurocamera-automotive-emissioni-ambiente/",
+  "data": "2026-12-23",
+  "perche": "il voto citato riguarda un allentamento dello stop: non prova ne' un si' ne' un no"
+ },
+ {
+  "partito": "avs",
+  "domanda": "D4",
+  "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0693/stenografico.htm",
+  "data": "2026-12-23",
+  "perche": "la frase citata non nomina il premierato"
+ }
+]

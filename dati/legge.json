@@ -1,0 +1,26 @@
+{
+ "attiva": "180-2026",
+ "verificata": "2026-12-23",
+ "leggi": {
+  "180-2026": {
+   "nome": "Legge 9 ottobre 2026, n. 180",
+   "fonte": "https://www.gazzettaufficiale.it/eli/gu/2026/10/09/235/sg/pdf",
+   "premio": true, "soglia_premio": 42, "premio_camera": 70, "premio_senato": 35, "tetto_camera": 220, "tetto_senato": 113,
+   "soglia_coalizione": 10, "soglia_lista": 3, "soglia_regione_senato": 20, "ripescaggio": true
+  },
+  "senza-premio": {
+   "nome": "La stessa legge senza il premio, se la Corte costituzionale lo cancellasse",
+   "premio": false, "soglia_premio": 42, "premio_camera": 70, "premio_senato": 35, "tetto_camera": 220, "tetto_senato": 113,
+   "soglia_coalizione": 10, "soglia_lista": 3, "soglia_regione_senato": 20, "ripescaggio": true
+  }
+ },
+ "seggi": {
+  "camera": {"totale": 400, "estero": 8, "aosta_trentino": 8, "italia": 384, "maggioranza": 201},
+  "senato": {"totale": 200, "estero": 4, "aosta_trentino": 7, "italia": 189, "maggioranza": 101}
+ },
+ "regioni": {
+  "Piemonte": [14, 3], "Lombardia": [32, 6], "Veneto": [16, 3], "Friuli-Venezia Giulia": [4, 1], "Liguria": [5, 1], "Emilia-Romagna": [14, 3],
+  "Toscana": [12, 2], "Umbria": [3, 1], "Marche": [5, 1], "Lazio": [18, 3], "Abruzzo": [4, 1], "Molise": [2, 0], "Campania": [18, 3], "Puglia": [13, 2],
+  "Basilicata": [3, 0], "Calabria": [6, 1], "Sicilia": [15, 3], "Sardegna": [5, 1]
+ }
+}

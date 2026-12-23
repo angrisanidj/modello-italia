@@ -1,0 +1,1048 @@
+[
+{
+"tipo": "europee",
+"data": "2024-06-09",
+"liste": [
+{
+"id": "fdi",
+"nome": "Fratelli d'Italia (FdI)",
+"risultato": 28.76
+},
+{
+"id": "pd",
+"nome": "Partito Democratico (PD)",
+"risultato": 24.11
+},
+{
+"id": "m5s",
+"nome": "Movimento 5 Stelle (M5S)",
+"risultato": 9.98
+},
+{
+"id": "fi",
+"nome": "Forza Italia - Noi Moderati (FI-NM)• Forza Italia (FI)• Noi Moderati (NM)",
+"risultato": 9.59
+},
+{
+"id": "lega",
+"nome": "Lega Salvini Premier (LSP)",
+"risultato": 8.97
+},
+{
+"id": "avs",
+"nome": "Alleanza Verdi e Sinistra (AVS)• Europa Verde (EV)• Sinistra Italiana (SI)",
+"risultato": 6.78
+},
+{
+"id": "stati-uniti-d-europa",
+"nome": "Stati Uniti d'Europa (SUE)• Italia Viva (IV)• +Europa (+E)• Partito Socialista Italiano (PSI)• Radicali Italiani (RI)• Liberali Democratici Europei (LDE)• L'Italia C'è (IC'è)",
+"risultato": 3.77
+},
+{
+"id": "az",
+"nome": "Azione - Siamo Europei (AZ-SE)• Azione (AZ)• NOS• Popolari Europeisti Riformatori (PER)• Partito Repubblicano Italiano (PRI)• Movimento Repubblicani Europei (MRE)• Associazione Socialista Liberale (ASL)• Democrazia Liberale (DL)• Piattaforma Civica Popolare Riformatrice (PCPR)• Team K (TK)",
+"risultato": 3.36
+},
+{
+"id": "pace-terra-dignita",
+"nome": "Pace Terra Dignità (PTD)• Partito della Rifondazione Comunista (PRC)• Movimento 24 Agosto - Equità Territoriale (M2A) • MERA25 Italia",
+"risultato": 2.21
+},
+{
+"id": "liberta",
+"nome": "Libertà (L)• Sud chiama Nord (ScN)• Grande Nord (GN)• Popolo Veneto (PV)• Partito Pensionati + Salute (PP+S)• Vita• Il Popolo della Famiglia (PdF)• altri",
+"risultato": 1.22
+},
+{
+"id": "sudtiroler-volkspartei",
+"nome": "Südtiroler Volkspartei (SVP)[N 21]• Südtiroler Volkspartei (SVP)• Partito Autonomista Trentino Tirolese (PATT)• Slovenska Skupnost (SSk)",
+"risultato": 0.52
+},
+{
+"id": "alternativa-popolare",
+"nome": "Alternativa Popolare (AP)",
+"risultato": 0.39
+},
+{
+"id": "democrazia-sovrana-popolare",
+"nome": "Democrazia Sovrana e Popolare (DSP)[N 28]• Partito Comunista (PC)• Ancora Italia Sovrana e Popolare (AISP)",
+"risultato": 0.15
+},
+{
+"id": "italexit-per-l-italia",
+"nome": "Partito Animalista Italiano - Italexit per l'Italia (PAI)[N 26]• Partito Animalista Italiano (PAI)• Italexit per l'Italia (IpI)",
+"risultato": 0.13
+},
+{
+"id": null,
+"nome": "Rassemblement Valdôtain (RV)[N 29]",
+"risultato": 0.06
+}
+]
+},
+{
+"tipo": "politiche",
+"data": "2022-09-25",
+"liste": [
+{
+"id": "fdi",
+"nome": "Fratelli d'Italia",
+"risultato": 25.98
+},
+{
+"id": "pd",
+"nome": "Partito Democratico - Italia Democratica e Progressista",
+"risultato": 19.04
+},
+{
+"id": "m5s",
+"nome": "Movimento 5 Stelle",
+"risultato": 15.43
+},
+{
+"id": "lega",
+"nome": "Lega per Salvini Premier",
+"risultato": 8.79
+},
+{
+"id": "fi",
+"nome": "Forza Italia",
+"risultato": 8.11
+},
+{
+"id": "azione-italia-viva",
+"nome": "Azione - Italia Viva",
+"risultato": 7.78
+},
+{
+"id": "avs",
+"nome": "Alleanza Verdi e Sinistra",
+"risultato": 3.64
+},
+{
+"id": "pe",
+"nome": "+Europa",
+"risultato": 2.83
+},
+{
+"id": "italexit-per-l-italia",
+"nome": "Italexit",
+"risultato": 1.9
+},
+{
+"id": "unione-popolare",
+"nome": "Unione Popolare",
+"risultato": 1.43
+},
+{
+"id": "democrazia-sovrana-popolare",
+"nome": "Italia Sovrana e Popolare",
+"risultato": 1.24
+},
+{
+"id": "nm",
+"nome": "Noi Moderati",
+"risultato": 0.9
+},
+{
+"id": "sud-chiama-nord",
+"nome": "Sud chiama Nord",
+"risultato": 0.76
+},
+{
+"id": null,
+"nome": "Vita",
+"risultato": 0.72
+},
+{
+"id": "impegno-civico",
+"nome": "Impegno Civico – Centro Democratico",
+"risultato": 0.62
+},
+{
+"id": "sudtiroler-volkspartei",
+"nome": "SVP – PATT",
+"risultato": 0.42
+},
+{
+"id": null,
+"nome": "Noi di Centro – Europeisti",
+"risultato": 0.16
+},
+{
+"id": null,
+"nome": "Partito Comunista Italiano",
+"risultato": 0.09
+},
+{
+"id": null,
+"nome": "Partito Animalista – UCDL – 10 Volte Meglio",
+"risultato": 0.08
+},
+{
+"id": null,
+"nome": "Alternativa per l'Italia (PdF - Exit)",
+"risultato": 0.06
+},
+{
+"id": null,
+"nome": "Partito della Follia Creativa",
+"risultato": 0.01
+}
+]
+},
+{
+"tipo": "europee",
+"data": "2019-05-26",
+"liste": [
+{
+"id": "lega",
+"nome": "Lega Salvini Premier (LSP)",
+"risultato": 34.26
+},
+{
+"id": "pd",
+"nome": "Partito Democratico - Siamo Europei (PD-SE)",
+"risultato": 22.74
+},
+{
+"id": "m5s",
+"nome": "Movimento 5 Stelle (M5S)",
+"risultato": 17.06
+},
+{
+"id": "fi",
+"nome": "Forza Italia (FI)",
+"risultato": 8.78
+},
+{
+"id": "fdi",
+"nome": "Fratelli d'Italia (FdI)",
+"risultato": 6.44
+},
+{
+"id": "pe",
+"nome": "+Europa - Italia in Comune - PDE Italia (+Eu-IiC-PDE)",
+"risultato": 3.11
+},
+{
+"id": "europa-verde",
+"nome": "Europa Verde (EV)",
+"risultato": 2.32
+},
+{
+"id": "la-sinistra",
+"nome": "La Sinistra (LS)",
+"risultato": 1.75
+},
+{
+"id": "partito-comunista",
+"nome": "Partito Comunista (PC)",
+"risultato": 0.88
+},
+{
+"id": null,
+"nome": "Partito Animalista Italiano (PAI)",
+"risultato": 0.6
+},
+{
+"id": "sudtiroler-volkspartei",
+"nome": "Südtiroler Volkspartei (SVP)",
+"risultato": 0.53
+},
+{
+"id": "il-popolo-della-famiglia",
+"nome": "Il Popolo della Famiglia - Alternativa Popolare (PdF-AP)",
+"risultato": 0.43
+},
+{
+"id": "casapound",
+"nome": "CasaPound Italia - Destre Unite (CPI-DU)",
+"risultato": 0.33
+},
+{
+"id": null,
+"nome": "Popolari per l'Italia (PpI)",
+"risultato": 0.3
+},
+{
+"id": null,
+"nome": "Partito Pirata (PP)",
+"risultato": 0.23
+},
+{
+"id": null,
+"nome": "Forza Nuova (FN)",
+"risultato": 0.15
+},
+{
+"id": null,
+"nome": "Autonomie per l'Europa (ApE)",
+"risultato": 0.07
+},
+{
+"id": null,
+"nome": "Partito Pensiero e Azione (PPA)",
+"risultato": 0.02
+}
+]
+},
+{
+"tipo": "politiche",
+"data": "2018-03-04",
+"liste": [
+{
+"id": "m5s",
+"nome": "Movimento 5 Stelle",
+"risultato": 32.68
+},
+{
+"id": "pd",
+"nome": "Partito Democratico",
+"risultato": 18.76
+},
+{
+"id": "lega",
+"nome": "Lega per Salvini Premier",
+"risultato": 17.35
+},
+{
+"id": "fi",
+"nome": "Forza Italia",
+"risultato": 14
+},
+{
+"id": "fdi",
+"nome": "Fratelli d'Italia",
+"risultato": 4.35
+},
+{
+"id": "liberi-e-uguali",
+"nome": "Liberi e Uguali",
+"risultato": 3.39
+},
+{
+"id": "pe",
+"nome": "+Europa",
+"risultato": 2.56
+},
+{
+"id": "noi-con-l-italia",
+"nome": "Noi con l'Italia – UDC",
+"risultato": 1.3
+},
+{
+"id": "potere-al-popolo",
+"nome": "Potere al Popolo!",
+"risultato": 1.13
+},
+{
+"id": "casapound",
+"nome": "CasaPound",
+"risultato": 0.95
+},
+{
+"id": "il-popolo-della-famiglia",
+"nome": "Il Popolo della Famiglia",
+"risultato": 0.67
+},
+{
+"id": "insieme",
+"nome": "Italia Europa Insieme",
+"risultato": 0.58
+},
+{
+"id": "civica-popolare",
+"nome": "Civica Popolare",
+"risultato": 0.54
+},
+{
+"id": "sudtiroler-volkspartei",
+"nome": "SVP – PATT",
+"risultato": 0.41
+},
+{
+"id": null,
+"nome": "Italia agli Italiani (FN - MSFT)",
+"risultato": 0.39
+},
+{
+"id": "partito-comunista",
+"nome": "Partito Comunista",
+"risultato": 0.33
+},
+{
+"id": null,
+"nome": "Partito Valore Umano",
+"risultato": 0.15
+},
+{
+"id": null,
+"nome": "10 Volte Meglio",
+"risultato": 0.11
+},
+{
+"id": null,
+"nome": "Per una Sinistra Rivoluzionaria (SCR - PCL)",
+"risultato": 0.09
+},
+{
+"id": null,
+"nome": "Autodeterminatzione",
+"risultato": 0.06
+},
+{
+"id": null,
+"nome": "Grande Nord",
+"risultato": 0.06
+},
+{
+"id": "partito-repubblicano-italiano",
+"nome": "Partito Repubblicano Italiano – ALA",
+"risultato": 0.06
+},
+{
+"id": null,
+"nome": "Lista del Popolo per la Costituzione",
+"risultato": 0.03
+},
+{
+"id": null,
+"nome": "Patto per l'Autonomia",
+"risultato": 0.02
+},
+{
+"id": null,
+"nome": "Blocco Nazionale per le Libertà (DC - IR)",
+"risultato": 0.01
+}
+]
+},
+{
+"tipo": "europee",
+"data": "2014-05-25",
+"liste": [
+{
+"id": "pd",
+"nome": "Partito Democratico (PD)",
+"risultato": 40.81
+},
+{
+"id": "m5s",
+"nome": "Movimento 5 Stelle (M5S)",
+"risultato": 21.16
+},
+{
+"id": "fi",
+"nome": "Forza Italia (FI)",
+"risultato": 16.81
+},
+{
+"id": "lega",
+"nome": "Lega Nord - DF (LN-DF)",
+"risultato": 6.15
+},
+{
+"id": "nuovo-centrodestra",
+"nome": "Nuovo Centrodestra - Unione di Centro (NCD-UDC)\nNuovo Centrodestra\nUnione di Centro",
+"risultato": 4.38
+},
+{
+"id": "l-altra-europa-con-tsipras",
+"nome": "L'Altra Europa con Tsipras (AET)",
+"risultato": 4.04
+},
+{
+"id": "fdi",
+"nome": "Fratelli d'Italia - Alleanza Nazionale (FdI-AN)",
+"risultato": 3.67
+},
+{
+"id": "europa-verde",
+"nome": "Verdi Europei - Green Italia (VE-GI)",
+"risultato": 0.91
+},
+{
+"id": "scelta-civica",
+"nome": "Scelta Europea (SE)",
+"risultato": 0.72
+},
+{
+"id": "italia-dei-valori",
+"nome": "Italia dei Valori (IdV)",
+"risultato": 0.66
+},
+{
+"id": "sudtiroler-volkspartei",
+"nome": "Südtiroler Volkspartei (SVP)[32]",
+"risultato": 0.5
+},
+{
+"id": null,
+"nome": "Io Cambio - MAIE",
+"risultato": 0.18
+}
+]
+},
+{
+"tipo": "politiche",
+"data": "2013-02-24",
+"liste": [
+{
+"id": "m5s",
+"nome": "Movimento 5 Stelle (M5S)",
+"risultato": 25.56
+},
+{
+"id": "pd",
+"nome": "Partito Democratico (PD)",
+"risultato": 25.43
+},
+{
+"id": "il-popolo-della-liberta",
+"nome": "Il Popolo della Libertà (PdL)",
+"risultato": 21.56
+},
+{
+"id": "scelta-civica",
+"nome": "Scelta Civica (SC)",
+"risultato": 8.3
+},
+{
+"id": "lega",
+"nome": "Lega Nord (LN)",
+"risultato": 4.09
+},
+{
+"id": "sinistra-ecologia-liberta",
+"nome": "Sinistra Ecologia Libertà (SEL)",
+"risultato": 3.2
+},
+{
+"id": "rivoluzione-civile",
+"nome": "Rivoluzione Civile (RC)",
+"risultato": 2.25
+},
+{
+"id": "fdi",
+"nome": "Fratelli d'Italia - Centrodestra Nazionale (FdI)",
+"risultato": 1.96
+},
+{
+"id": "unione-di-centro",
+"nome": "Unione di Centro (UdC)",
+"risultato": 1.79
+},
+{
+"id": "fare-per-fermare-il-declino",
+"nome": "Fare per Fermare il Declino (FFD)",
+"risultato": 1.12
+},
+{
+"id": "la-destra",
+"nome": "La Destra (LD)",
+"risultato": 0.65
+},
+{
+"id": "centro-democratico",
+"nome": "Centro Democratico (CD)",
+"risultato": 0.49
+},
+{
+"id": "futuro-e-liberta-per-l-italia",
+"nome": "Futuro e Libertà per l'Italia (FLI)",
+"risultato": 0.47
+},
+{
+"id": "grande-sud",
+"nome": "Grande Sud - MPA (GS-MPA)",
+"risultato": 0.44
+},
+{
+"id": "sudtiroler-volkspartei",
+"nome": "Südtiroler Volkspartei (SVP)",
+"risultato": 0.43
+},
+{
+"id": null,
+"nome": "Forza Nuova (FN)",
+"risultato": 0.26
+},
+{
+"id": "partito-comunista-dei-lavoratori",
+"nome": "Partito Comunista dei Lavoratori (PCL)",
+"risultato": 0.26
+},
+{
+"id": null,
+"nome": "Moderati in Rivoluzione (MIR)",
+"risultato": 0.24
+},
+{
+"id": "radicali-italiani",
+"nome": "Lista Amnistia Giustizia Libertà (AGL)",
+"risultato": 0.19
+},
+{
+"id": "partito-pensionati",
+"nome": "Partito Pensionati (PP)",
+"risultato": 0.16
+},
+{
+"id": "casapound",
+"nome": "CasaPound Italia (CPI)",
+"risultato": 0.14
+},
+{
+"id": null,
+"nome": "Die Freiheitlichen (DF)",
+"risultato": 0.14
+},
+{
+"id": null,
+"nome": "Fiamma Tricolore (FT)",
+"risultato": 0.13
+},
+{
+"id": null,
+"nome": "Io Amo l'Italia",
+"risultato": 0.13
+},
+{
+"id": null,
+"nome": "Altri di centro-destra",
+"risultato": 0.09
+}
+]
+},
+{
+"tipo": "europee",
+"data": "2009-06-06",
+"liste": [
+{
+"id": "il-popolo-della-liberta",
+"nome": "Il Popolo della Libertà",
+"risultato": 35.26
+},
+{
+"id": "pd",
+"nome": "Partito Democratico",
+"risultato": 26.12
+},
+{
+"id": "lega",
+"nome": "Lega Nord",
+"risultato": 10.21
+},
+{
+"id": "italia-dei-valori",
+"nome": "Italia dei Valori",
+"risultato": 8
+},
+{
+"id": "unione-di-centro",
+"nome": "Unione di Centro",
+"risultato": 6.51
+},
+{
+"id": "partito-della-rifondazione-comunista",
+"nome": "Partito della Rifondazione Comunista - Sinistra Europea - Partito dei Comunisti Italiani",
+"risultato": 3.39
+},
+{
+"id": "sinistra-e-liberta",
+"nome": "Sinistra e Libertà",
+"risultato": 3.13
+},
+{
+"id": "radicali-italiani",
+"nome": "Lista Marco Pannella - Emma Bonino",
+"risultato": 2.43
+},
+{
+"id": "l-autonomia",
+"nome": "La Destra - MpA - Pensionati - Alleanza di Centro",
+"risultato": 2.22
+},
+{
+"id": "movimento-sociale-fiamma-tricolore",
+"nome": "Fiamma Tricolore - Destra Sociale",
+"risultato": 0.8
+},
+{
+"id": "partito-comunista-dei-lavoratori",
+"nome": "Partito Comunista dei Lavoratori",
+"risultato": 0.54
+},
+{
+"id": null,
+"nome": "Forza Nuova",
+"risultato": 0.48
+},
+{
+"id": "sudtiroler-volkspartei",
+"nome": "Südtiroler Volkspartei",
+"risultato": 0.47
+}
+]
+},
+{
+"tipo": "politiche",
+"data": "2008-04-13",
+"liste": [
+{
+"id": "il-popolo-della-liberta",
+"nome": "Il Popolo della Libertà",
+"risultato": 37.38
+},
+{
+"id": "pd",
+"nome": "Partito Democratico",
+"risultato": 33.18
+},
+{
+"id": "lega",
+"nome": "Lega Nord",
+"risultato": 8.3
+},
+{
+"id": "unione-di-centro",
+"nome": "Unione di Centro",
+"risultato": 5.62
+},
+{
+"id": "italia-dei-valori",
+"nome": "Di Pietro Italia dei Valori",
+"risultato": 4.37
+},
+{
+"id": "la-sinistra-l-arcobaleno",
+"nome": "La Sinistra l'Arcobaleno",
+"risultato": 3.08
+},
+{
+"id": "la-destra",
+"nome": "La Destra - Fiamma Tricolore",
+"risultato": 2.43
+},
+{
+"id": "movimento-per-l-autonomia",
+"nome": "Movimento per l'Autonomia",
+"risultato": 1.13
+},
+{
+"id": "partito-socialista-italiano",
+"nome": "Partito Socialista",
+"risultato": 0.98
+},
+{
+"id": "partito-comunista-dei-lavoratori",
+"nome": "Partito Comunista dei Lavoratori",
+"risultato": 0.57
+},
+{
+"id": null,
+"nome": "Sinistra Critica",
+"risultato": 0.46
+},
+{
+"id": "sudtiroler-volkspartei",
+"nome": "Südtiroler Volkspartei",
+"risultato": 0.41
+},
+{
+"id": "aborto-no-grazie",
+"nome": "Associazione Difesa della Vita 'Aborto? No Grazie'",
+"risultato": 0.37
+},
+{
+"id": null,
+"nome": "Per il Bene Comune",
+"risultato": 0.33
+},
+{
+"id": null,
+"nome": "Forza Nuova",
+"risultato": 0.3
+}
+]
+},
+{
+"tipo": "politiche",
+"data": "2006-04-09",
+"liste": [
+{
+"id": "l-ulivo",
+"nome": "L'Ulivo",
+"risultato": 31.27
+},
+{
+"id": "fi",
+"nome": "Forza Italia",
+"risultato": 23.72
+},
+{
+"id": "alleanza-nazionale",
+"nome": "Alleanza Nazionale",
+"risultato": 12.34
+},
+{
+"id": "unione-di-centro",
+"nome": "Unione dei Democratici Cristiani e di Centro",
+"risultato": 6.76
+},
+{
+"id": "partito-della-rifondazione-comunista",
+"nome": "Partito della Rifondazione Comunista",
+"risultato": 5.84
+},
+{
+"id": "lega",
+"nome": "Lega Nord - Movimento per l'Autonomia",
+"risultato": 4.58
+},
+{
+"id": "rosa-nel-pugno",
+"nome": "La Rosa nel Pugno",
+"risultato": 2.6
+},
+{
+"id": "partito-dei-comunisti-italiani",
+"nome": "Partito dei Comunisti Italiani",
+"risultato": 2.32
+},
+{
+"id": "italia-dei-valori",
+"nome": "Di Pietro Italia dei Valori",
+"risultato": 2.3
+},
+{
+"id": "federazione-dei-verdi",
+"nome": "Federazione dei Verdi",
+"risultato": 2.06
+},
+{
+"id": "popolari-udeur",
+"nome": "Popolari-UDEUR",
+"risultato": 1.4
+},
+{
+"id": "partito-pensionati",
+"nome": "Partito Pensionati",
+"risultato": 0.87
+},
+{
+"id": "democrazia-cristiana-per-le-autonomie",
+"nome": "Democrazia Cristiana - Partito Socialista",
+"risultato": 0.75
+},
+{
+"id": "alternativa-sociale",
+"nome": "Alternativa Sociale",
+"risultato": 0.67
+},
+{
+"id": "movimento-sociale-fiamma-tricolore",
+"nome": "Movimento Sociale Fiamma Tricolore",
+"risultato": 0.6
+},
+{
+"id": "sudtiroler-volkspartei",
+"nome": "Südtiroler Volkspartei",
+"risultato": 0.48
+},
+{
+"id": "i-socialisti",
+"nome": "I Socialisti",
+"risultato": 0.3
+}
+]
+},
+{
+"tipo": "europee",
+"data": "2004-06-12",
+"liste": [
+{
+"id": "uniti-nell-ulivo",
+"nome": "Uniti nell'Ulivo",
+"risultato": 31.08
+},
+{
+"id": "fi",
+"nome": "Forza Italia",
+"risultato": 20.93
+},
+{
+"id": "alleanza-nazionale",
+"nome": "Alleanza Nazionale",
+"risultato": 11.49
+},
+{
+"id": "partito-della-rifondazione-comunista",
+"nome": "Partito della Rifondazione Comunista",
+"risultato": 6.06
+},
+{
+"id": "unione-di-centro",
+"nome": "Unione dei Democratici Cristiani e di Centro",
+"risultato": 5.89
+},
+{
+"id": "lega",
+"nome": "Lega Nord",
+"risultato": 4.96
+},
+{
+"id": "federazione-dei-verdi",
+"nome": "Federazione dei Verdi",
+"risultato": 2.47
+},
+{
+"id": "partito-dei-comunisti-italiani",
+"nome": "Partito dei Comunisti Italiani",
+"risultato": 2.42
+},
+{
+"id": "radicali-italiani",
+"nome": "Lista Emma Bonino",
+"risultato": 2.25
+},
+{
+"id": "italia-dei-valori",
+"nome": "Società Civile - Di Pietro-Occhetto",
+"risultato": 2.14
+},
+{
+"id": null,
+"nome": "Socialisti Uniti per l'Europa",
+"risultato": 2.04
+},
+{
+"id": "popolari-udeur",
+"nome": "Alleanza Popolare - UDEUR",
+"risultato": 1.29
+},
+{
+"id": "alternativa-sociale",
+"nome": "Alternativa Sociale",
+"risultato": 1.23
+},
+{
+"id": "partito-pensionati",
+"nome": "Partito Pensionati",
+"risultato": 1.15
+},
+{
+"id": "movimento-sociale-fiamma-tricolore",
+"nome": "Movimento Sociale Fiamma Tricolore",
+"risultato": 0.73
+},
+{
+"id": "partito-repubblicano-italiano",
+"nome": "Partito Repubblicano Italiano - I Liberal Sgarbi",
+"risultato": 0.72
+},
+{
+"id": null,
+"nome": "Patto Segni-Scognamiglio",
+"risultato": 0.53
+},
+{
+"id": "lista-consumatori",
+"nome": "Lista Consumatori",
+"risultato": 0.49
+},
+{
+"id": null,
+"nome": "Abolizione Scorporo - Verdi Verdi",
+"risultato": 0.49
+},
+{
+"id": "sudtiroler-volkspartei",
+"nome": "Südtiroler Volkspartei",
+"risultato": 0.45
+}
+]
+},
+{
+"tipo": "politiche",
+"data": "2001-05-13",
+"liste": [
+{
+"id": "fi",
+"nome": "Forza Italia",
+"risultato": 29.43
+},
+{
+"id": "democratici-di-sinistra",
+"nome": "Democratici di Sinistra",
+"risultato": 16.57
+},
+{
+"id": "la-margherita",
+"nome": "Democrazia è Libertà - La Margherita",
+"risultato": 14.52
+},
+{
+"id": "alleanza-nazionale",
+"nome": "Alleanza Nazionale",
+"risultato": 12.02
+},
+{
+"id": "partito-della-rifondazione-comunista",
+"nome": "Partito della Rifondazione Comunista",
+"risultato": 5.03
+},
+{
+"id": "lega",
+"nome": "Lega Nord",
+"risultato": 3.94
+},
+{
+"id": "italia-dei-valori",
+"nome": "Lista Di Pietro - Italia dei Valori",
+"risultato": 3.89
+},
+{
+"id": "biancofiore",
+"nome": "Biancofiore (CCD-CDU)",
+"risultato": 3.22
+},
+{
+"id": "democrazia-europea",
+"nome": "Democrazia Europea",
+"risultato": 2.39
+},
+{
+"id": "radicali-italiani",
+"nome": "Lista Emma Bonino",
+"risultato": 2.24
+},
+{
+"id": "il-girasole",
+"nome": "Il Girasole",
+"risultato": 2.17
+},
+{
+"id": "partito-dei-comunisti-italiani",
+"nome": "Partito dei Comunisti Italiani",
+"risultato": 1.67
+},
+{
+"id": "nuovo-psi",
+"nome": "Nuovo PSI",
+"risultato": 0.95
+},
+{
+"id": "sudtiroler-volkspartei",
+"nome": "Südtiroler Volkspartei",
+"risultato": 0.54
+},
+{
+"id": "movimento-sociale-fiamma-tricolore",
+"nome": "Movimento Sociale Fiamma Tricolore",
+"risultato": 0.39
+}
+]
+}
+]

@@ -1,0 +1,107 @@
+name: Nuove posizioni dei partiti
+# una volta alla settimana Claude cerca nuove dichiarazioni dei partiti sulle domande di «Chi propone cosa» e le novita' su legge, data, alleanze e programmi.
+# Propone soltanto: dati/posizioni.json cambia solo quando Daniele risponde nell'avviso (scripts/posizioni.py)
+on:
+  schedule:
+    - cron: '23 3 * * 1'   # lunedi'
+    - cron: '23 3 * * 2'   # riserva: lavora solo se il giro del lunedi' non e' partito o non e' riuscito
+  workflow_dispatch:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+concurrency:
+  # un commento che non ci riguarda non deve annullare un giro in attesa: ha un gruppo tutto suo (e il lavoro non parte)
+  group: ${{ github.event_name == 'issue_comment' && (github.event.comment.user.login != github.repository_owner || !contains(github.event.issue.labels.*.name, 'posizioni')) && github.run_id || 'posizioni' }}
+  queue: max
+jobs:
+  cerca:
+    if: github.event_name != 'issue_comment'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      issues: write
+      actions: read
+    defaults:
+      run: {shell: bash}
+    env: {TZ: Europe/Rome}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with: {ref: main}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
+        with: {python-version: '3.12'}
+      - name: Richiesta
+        id: richiesta
+        env:
+          HA_ACCESSO: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$HA_ACCESSO" != true ]; then echo "::warning::Manca il segreto CLAUDE_CODE_OAUTH_TOKEN: nessuna ricerca questa settimana."; exit 0; fi
+          if [ "${{ github.event.schedule }}" = '23 3 * * 2' ]; then
+            da=$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%SZ)
+            n=$(gh api "repos/${{ github.repository }}/actions/workflows/posizioni.yml/runs?created=%3E$da&status=success&per_page=50" \
+              --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }} and (.event == "schedule" or .event == "workflow_dispatch"))] | length')
+            if [ "$n" -gt 0 ]; then echo "La ricerca di questa settimana e' gia' riuscita."; exit 0; fi
+          fi
+          pip install -q pypdf==7.4.2
+          python3 scripts/posizioni.py prepara /tmp/posizioni && echo "pronta=1" >> "$GITHUB_OUTPUT"
+      # Claude puo' solo cercare e leggere pagine web: niente file, niente comandi. La sua risposta e' solo una proposta
+      - name: Claude cerca le dichiarazioni
+        if: steps.richiesta.outputs.pronta
+        timeout-minutes: 50
+        working-directory: /tmp/posizioni
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          npm install -g --silent @anthropic-ai/claude-code@2.1.345
+          claude -p --restricted --permission-mode dontAsk --strict-mcp-config --no-session-persistence --model opus \
+            --tools WebSearch,WebFetch --allowedTools WebSearch WebFetch \
+            --json-schema "$(python3 "$GITHUB_WORKSPACE/scripts/posizioni.py" schema)" --output-format json \
+            < richiesta.md > risposta.json \
+            || { echo "::error::Claude non ha risposto: $(python3 -c "import json;print(str(json.load(open('risposta.json')).get('result',''))[:400])" 2>/dev/null)"; exit 1; }
+      - name: Avviso con le proposte
+        if: steps.richiesta.outputs.pronta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/posizioni.py commento /tmp/posizioni /tmp/posizioni/risposta.json
+          if [ ! -f /tmp/posizioni/commento.md ]; then cat /tmp/posizioni/nulla.md >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          gh label create posizioni --color 1d76db 2>/dev/null || true
+          N=$(gh issue list --label posizioni --state open --json number -q '.[0].number')
+          if [ -n "$N" ]; then
+            gh issue comment "$N" --body-file /tmp/posizioni/commento.md
+          else
+            gh issue create --label posizioni --assignee "${{ github.repository_owner }}" --title "Partiti: nuove posizioni e novità ($(date +%F))" --body-file /tmp/posizioni/commento.md
+          fi
+  registra:
+    if: >-
+      github.event_name == 'issue_comment' &&
+      github.event.comment.user.login == github.repository_owner &&
+      contains(github.event.issue.labels.*.name, 'posizioni')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+    defaults:
+      run: {shell: bash}
+    env: {TZ: Europe/Rome}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with: {ref: main}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
+        with: {python-version: '3.12'}
+      - name: Registra la risposta
+        env:
+          COMMENTO: ${{ github.event.comment.body }}
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.issue.number }}
+        run: |
+          # le proposte valgono solo se scritte dal bot del flusso: l'avviso e il suo corpo
+          gh issue view "$N" --json author,body,comments -q 'def bot: .author.login=="github-actions" or .author.login=="app/github-actions"; [select(bot)|.body] + [.comments[]|select(bot)|.body]' > /tmp/proposte.json
+          PROPOSTE=/tmp/proposte.json python3 scripts/posizioni.py risposta | tee /tmp/esito.md
+          bash scripts/salva.sh "Posizioni dei partiti: risposta di Daniele $(date +%F)" dati/posizioni.json dati/posizioni_scartate.json
+          # l'esito si scrive sempre, anche se Daniele ha chiuso l'avviso insieme al commento
+          gh issue comment "$N" --body-file /tmp/esito.md
+          if grep -q '^Registrate:' /tmp/esito.md; then gh issue close "$N" 2>/dev/null || true; fi

@@ -1,0 +1,1478 @@
+{
+ "aggiornato": "2026-12-23",
+ "dal": "2026-01-01",
+ "partiti": {
+  "fdi": "Fratelli d’Italia",
+  "lega": "Lega",
+  "fi": "Forza Italia",
+  "nm": "Noi Moderati",
+  "fn": "Futuro Nazionale",
+  "az": "Azione",
+  "iv": "Italia Viva",
+  "pe": "+Europa",
+  "pd": "Partito Democratico",
+  "m5s": "Movimento 5 Stelle",
+  "avs": "Alleanza Verdi e Sinistra"
+ },
+ "temi": [
+  {
+   "t": "Economia e lavoro",
+   "domande": [
+    {
+     "q": "F1",
+     "nome": "Patrimoniale o contributo sui grandi patrimoni",
+     "testo": "Introdurre una patrimoniale o un contributo sui grandi patrimoni, italiano o europeo?"
+    },
+    {
+     "q": "F2",
+     "nome": "Flat tax",
+     "testo": "Introdurre o estendere la flat tax?"
+    },
+    {
+     "q": "F3",
+     "nome": "Meno Irpef per il ceto medio",
+     "testo": "Ridurre ancora l’Irpef per il ceto medio?"
+    },
+    {
+     "q": "F4",
+     "nome": "Salario minimo per legge",
+     "testo": "Introdurre un salario minimo fissato per legge?"
+    },
+    {
+     "q": "F5",
+     "nome": "Più possibilità di andare in pensione prima",
+     "testo": "Ampliare le possibilità di andare in pensione prima dell’età prevista dalla legge Fornero?"
+    },
+    {
+     "q": "F6",
+     "nome": "Reddito di cittadinanza o reddito minimo",
+     "testo": "Reintrodurre il reddito di cittadinanza o un reddito minimo contro la povertà?"
+    }
+   ]
+  },
+  {
+   "t": "Energia e infrastrutture",
+   "domande": [
+    {
+     "q": "E1",
+     "nome": "Ritorno al nucleare",
+     "testo": "Tornare a produrre energia nucleare in Italia?"
+    },
+    {
+     "q": "E2",
+     "nome": "Ponte sullo Stretto di Messina",
+     "testo": "Costruire il Ponte sullo Stretto di Messina?"
+    },
+    {
+     "q": "E3",
+     "nome": "Superare lo stop alle auto termiche dal 2035",
+     "testo": "Cancellare o superare lo stop europeo alla vendita di auto termiche dal 2035? («sì» = contro lo stop; un allentamento parziale non basta)"
+    }
+   ]
+  },
+  {
+   "t": "Immigrazione",
+   "domande": [
+    {
+     "q": "I1",
+     "nome": "Centri per i migranti in Albania",
+     "testo": "Mantenere o moltiplicare i centri per i migranti in Albania e in altri Paesi terzi?"
+    },
+    {
+     "q": "I2",
+     "nome": "Cittadinanza più facile (ius scholae o meno anni)",
+     "testo": "Rendere più facile ottenere la cittadinanza, con lo ius scholae o con meno anni di residenza?"
+    },
+    {
+     "q": "I3",
+     "nome": "Piano di «remigrazione»",
+     "testo": "Adottare un piano di «remigrazione»?"
+    }
+   ]
+  },
+  {
+   "t": "Diritti e istituzioni",
+   "domande": [
+    {
+     "q": "D1",
+     "nome": "Legge sul fine vita",
+     "testo": "Approvare una legge nazionale che regoli e permetta il suicidio assistito o il fine vita?"
+    },
+    {
+     "q": "D2",
+     "nome": "Matrimonio per le coppie dello stesso sesso",
+     "testo": "Permettere il matrimonio alle coppie dello stesso sesso?"
+    },
+    {
+     "q": "D3",
+     "nome": "Cannabis legale",
+     "testo": "Legalizzare la cannabis?"
+    },
+    {
+     "q": "D4",
+     "nome": "Premierato",
+     "testo": "Introdurre il premierato, cioè l’elezione diretta del presidente del Consiglio?"
+    }
+   ]
+  },
+  {
+   "t": "Esteri e difesa",
+   "domande": [
+    {
+     "q": "X1",
+     "nome": "Armi all’Ucraina",
+     "testo": "Continuare a inviare armi all’Ucraina?"
+    },
+    {
+     "q": "X2",
+     "nome": "Spesa militare al 5% del Pil",
+     "testo": "Portare la spesa per la difesa al 5% del Pil?"
+    },
+    {
+     "q": "X3",
+     "nome": "Riconoscere lo Stato di Palestina",
+     "testo": "Riconoscere lo Stato di Palestina?"
+    },
+    {
+     "q": "X4",
+     "nome": "Difesa comune europea",
+     "testo": "Costruire una difesa comune europea?"
+    },
+    {
+     "q": "X5",
+     "nome": "Tornare a comprare gas russo",
+     "testo": "Tornare a comprare gas dalla Russia?"
+    }
+   ]
+  }
+ ],
+ "documenti": [
+  {
+   "partito": "fn",
+   "titolo": "B.I.P. - Base Ideologica e Programmatica di Futuro Nazionale per l'Italia del futuro (2027-2037), parti 1 e 2 di 3",
+   "data": "2026-08-24",
+   "url": "https://energiaoltre.it/wp-content/uploads/2026/08/GIUSTIFICATO_SLOT-1-e-2_Base-Programmatica-di-Futuro-Nazionale-24-agosto-2026-2.pdf",
+   "natura": "bozza"
+  },
+  {
+   "partito": "campo_largo",
+   "titolo": "Uniti per l'alternativa: accordo sul programma comune di Pd, M5S, Avs, Italia Viva, +Europa, socialisti e civici (testo integrale non ancora diffuso)",
+   "data": "2026-12-22",
+   "url": "https://verdisinistra.it/concluso-il-lavoro-sul-programma-uniti-per-alternativa/",
+   "natura": "programma"
+  },
+  {
+   "partito": "pd",
+   "titolo": "L'agenda Schlein in 105 punti (discorso alla Direzione del 2 ottobre 2026, riordinato dal Foglio)",
+   "data": "2026-11-07",
+   "url": "https://www.ilfoglio.it/politica/2026/11/07/news/si-esiste-il-programma-del-pd-lagenda-schlein-in-105-punti--412937",
+   "natura": "bozza"
+  },
+  {
+   "partito": "m5s",
+   "titolo": "Nova: risultati della votazione sulle proposte conclusive del percorso partecipato",
+   "data": "2026-09-20",
+   "url": "https://www.movimento5stelle.eu/nova-votazione-delle-proposte-conclusive-del-percorso-partecipato-risultati/",
+   "natura": "programma"
+  },
+  {
+   "partito": "avs",
+   "titolo": "Decidiamo insieme: proposte più votate sulla piattaforma",
+   "data": "2026-10-19",
+   "url": "https://verdisinistra.it/avs-decidiamo-insieme-110mila-voti-sulla-piattaforma-ambiente-lavoro-diritti-e-giustizia-sociale-al-centro-delle-proposte-piu-votate-bonelli-e-fratoianni-decidiamo-e-orm/",
+   "natura": "bozza"
+  },
+  {
+   "partito": "az",
+   "titolo": "Manifesto di Azione (testo fondativo, non programma 2027)",
+   "data": "2026-03-06",
+   "url": "https://www.azione.it/manifesto/",
+   "natura": "manifesto"
+  }
+ ],
+ "posizioni": [
+  {
+   "partito": "fdi",
+   "domanda": "F3",
+   "posizione": "si",
+   "nota": "Meloni dice di voler ridurre ancora il carico fiscale sul ceto medio.",
+   "citazione": "vogliamo fare di più per ridurre il carico fiscale sul ceto medio",
+   "fonte": "Euronews",
+   "url": "https://it.euronews.com/my-europe/2026/06/10/meloni-patrimoniale-noi-lavoriamo-affinche-gli-italiani-abbiano-un-patrimonio",
+   "data": "2026-06-10"
+  },
+  {
+   "partito": "fdi",
+   "domanda": "F4",
+   "posizione": "no",
+   "nota": "In Aula alla Camera la deputata Schifone contrappone al salario minimo il «salario giusto» basato sui contratti collettivi.",
+   "citazione": "Noi diciamo “no” al salario minimo e diciamo “sì” al salario giusto",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 672",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0672/stenografico.htm",
+   "data": "2026-06-10"
+  },
+  {
+   "partito": "fdi",
+   "domanda": "F6",
+   "posizione": "no",
+   "nota": "In Aula alla Camera il deputato Calovini esclude il ritorno del reddito di cittadinanza.",
+   "citazione": "di certo non vogliamo rilanciare con il reddito di cittadinanza",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 759",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0759/stenografico.htm",
+   "data": "2026-12-10"
+  },
+  {
+   "partito": "fdi",
+   "domanda": "E1",
+   "posizione": "si",
+   "nota": "Meloni rivendica alla Camera la legge che riapre al nucleare.",
+   "citazione": "riaprire, dopo quasi quarant'anni, il capitolo del nucleare",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 759",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0759/stenografico.htm",
+   "data": "2026-12-10"
+  },
+  {
+   "partito": "fdi",
+   "domanda": "E3",
+   "posizione": "si",
+   "nota": "In Aula alla Camera il deputato Pietrella chiede di superare lo stop Ue ai motori endotermici.",
+   "citazione": "Abbiamo chiesto di superare il divieto ideologico del motore endotermico dal 2035",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 626",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0626/stenografico.htm",
+   "data": "2026-03-04"
+  },
+  {
+   "partito": "fdi",
+   "domanda": "I1",
+   "posizione": "si",
+   "nota": "Meloni si oppone alla chiusura dei centri in Albania e vuole altri accordi dello stesso tipo.",
+   "citazione": "moltiplicare questo genere di iniziative con nuovi accordi con Paesi terzi",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 759",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0759/stenografico.htm",
+   "data": "2026-12-10"
+  },
+  {
+   "partito": "fdi",
+   "domanda": "D4",
+   "posizione": "si",
+   "nota": "Ignazio La Russa, presidente del Senato ed esponente di FdI, sostiene la riforma del premierato.",
+   "citazione": "un atto d'amore per l'Italia del futuro",
+   "fonte": "Linkiesta (che riporta un'intervista al Messaggero)",
+   "url": "https://www.linkiesta.it/2026/01/premierato-tatarellum-svuotamento-parlamento/",
+   "data": "2026-01-03"
+  },
+  {
+   "partito": "fdi",
+   "domanda": "X1",
+   "posizione": "si",
+   "nota": "In Aula alla Camera il deputato Padovani conferma gli aiuti civili e militari all'Ucraina.",
+   "citazione": "L'Italia continuerà con aiuti sia civili, sia militari",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 611",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0611/stenografico.htm",
+   "data": "2026-02-09"
+  },
+  {
+   "partito": "fdi",
+   "domanda": "X5",
+   "posizione": "no",
+   "nota": "Meloni respinge la proposta di tornare a importare gas russo.",
+   "citazione": "non comporterebbe una riduzione del prezzo, almeno non per diversi anni",
+   "fonte": "Eunews",
+   "url": "https://www.eunews.it/2026/10/14/meloni-prima-del-vertice-ue-la-risposta-al-caro-energia-sia-coordinata-e-rapida/",
+   "data": "2026-10-14"
+  },
+  {
+   "partito": "lega",
+   "domanda": "F2",
+   "posizione": "si",
+   "nota": "Alla domanda se la flat tax per tutti resti un obiettivo, Salvini risponde di sì.",
+   "citazione": "Assolutamente sì. Crediamo in un fisco più semplice",
+   "fonte": "Il Giornale",
+   "url": "https://www.ilgiornale.it/news/politica/manovra-soddisfatto-da-quota-64-lucraina-non-siamo-la-sinistra-basta-armi-ma-la-sintesi-si-trova-islamisti-pericolo-da-remigrare/",
+   "data": "2026-12-21"
+  },
+  {
+   "partito": "lega",
+   "domanda": "F3",
+   "posizione": "si",
+   "nota": "Il capogruppo Molinari rivendica l'estensione dell'aliquota Irpef del 33% nella manovra per il 2027.",
+   "citazione": "quest'anno aumentiamo anche la platea di chi beneficia dell'aliquota al 33 per cento",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 766",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0766/stenografico.htm",
+   "data": "2026-12-22"
+  },
+  {
+   "partito": "lega",
+   "domanda": "F4",
+   "posizione": "no",
+   "nota": "In Aula alla Camera il deputato Caparvi presenta il salario giusto come alternativa al salario minimo orario.",
+   "citazione": "alternativa al salario minimo orario, su cui le opposizioni si battono",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 672",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0672/stenografico.htm",
+   "data": "2026-06-10"
+  },
+  {
+   "partito": "lega",
+   "domanda": "F5",
+   "posizione": "si",
+   "nota": "Salvini vuole allargare nel tempo Quota 64, il canale di uscita anticipata inserito nella manovra.",
+   "citazione": "con l'obiettivo di ampliare progressivamente la platea dei beneficiari",
+   "fonte": "Il Giornale",
+   "url": "https://www.ilgiornale.it/news/politica/manovra-soddisfatto-da-quota-64-lucraina-non-siamo-la-sinistra-basta-armi-ma-la-sintesi-si-trova-islamisti-pericolo-da-remigrare/",
+   "data": "2026-12-21"
+  },
+  {
+   "partito": "lega",
+   "domanda": "F6",
+   "posizione": "no",
+   "nota": "Il capogruppo Molinari critica il reddito di cittadinanza e gli contrappone gli incentivi alle imprese.",
+   "citazione": "non per pagare la gente per stare a casa sul divano",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 766",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0766/stenografico.htm",
+   "data": "2026-12-22"
+  },
+  {
+   "partito": "lega",
+   "domanda": "E1",
+   "posizione": "si",
+   "nota": "In Aula alla Camera il deputato Gusmeroli conferma il sostegno del partito al ritorno del nucleare.",
+   "citazione": "sono anni che è a favore del ritorno al nucleare",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 669",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0669/stenografico.htm",
+   "data": "2026-06-04"
+  },
+  {
+   "partito": "lega",
+   "domanda": "E2",
+   "posizione": "si",
+   "nota": "Salvini si dice convinto che il Ponte sullo Stretto si farà.",
+   "citazione": "Ne sono convinto. È un'infrastruttura fondamentale per la Sicilia, per la Calabria",
+   "fonte": "Il Giornale",
+   "url": "https://www.ilgiornale.it/news/politica/manovra-soddisfatto-da-quota-64-lucraina-non-siamo-la-sinistra-basta-armi-ma-la-sintesi-si-trova-islamisti-pericolo-da-remigrare/",
+   "data": "2026-12-21"
+  },
+  {
+   "partito": "lega",
+   "domanda": "I2",
+   "posizione": "no",
+   "nota": "In Aula alla Camera il deputato Barabotti si oppone alla riduzione da dieci a cinque anni della residenza richiesta.",
+   "citazione": "altro che tempi più corti",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 728",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0728/stenografico.htm",
+   "data": "2026-10-19"
+  },
+  {
+   "partito": "lega",
+   "domanda": "X1",
+   "posizione": "no",
+   "nota": "Salvini chiede di non inviare nuove armi fino alla fine della legislatura; a febbraio 2026 la Lega aveva votato il decreto sugli aiuti.",
+   "citazione": "l'impegno di tutti a non inviare più nuove armi fino alla fine della legislatura",
+   "fonte": "Il Giornale",
+   "url": "https://www.ilgiornale.it/news/politica/manovra-soddisfatto-da-quota-64-lucraina-non-siamo-la-sinistra-basta-armi-ma-la-sintesi-si-trova-islamisti-pericolo-da-remigrare/",
+   "data": "2026-12-21"
+  },
+  {
+   "partito": "lega",
+   "domanda": "X5",
+   "posizione": "cond",
+   "nota": "Salvini è favorevole a tornare a comprare gas russo una volta finita la guerra.",
+   "citazione": "Quando il conflitto finirà, assolutamente sì",
+   "fonte": "Il Fatto Quotidiano",
+   "url": "https://www.ilfattoquotidiano.it/2026/09/15/gas-russo-cremlino-salvini-notizie/8507113/",
+   "data": "2026-09-15",
+   "condizione": "solo a guerra finita"
+  },
+  {
+   "partito": "fi",
+   "domanda": "F1",
+   "posizione": "no",
+   "nota": "Tajani si dice contrario alla patrimoniale perché colpirebbe beni già tassati.",
+   "citazione": "Noi siamo fermamente contrari alla patrimoniale",
+   "fonte": "Libero",
+   "url": "https://www.liberoquotidiano.it/news/politica/48063361/antonio-tajani-cosi-metteremo-piu-soldi-buste-paga-italiani/",
+   "data": "2026-06-07"
+  },
+  {
+   "partito": "fi",
+   "domanda": "F2",
+   "posizione": "cond",
+   "nota": "In Aula alla Camera il deputato Costa rivendica l'aumento della soglia della flat tax per gli autonomi.",
+   "citazione": "Portiamo la soglia della flat tax degli autonomi a 100.000 euro",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 766",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0766/stenografico.htm",
+   "data": "2026-12-22",
+   "condizione": "solo per gli autonomi"
+  },
+  {
+   "partito": "fi",
+   "domanda": "F3",
+   "posizione": "si",
+   "nota": "Tajani vuole estendere il taglio dell'Irpef ai redditi fino a 60.000 euro.",
+   "citazione": "porteremo a 60.000 euro la soglia per la riduzione fiscale Irpef",
+   "fonte": "Libero",
+   "url": "https://www.liberoquotidiano.it/news/politica/48063361/antonio-tajani-cosi-metteremo-piu-soldi-buste-paga-italiani/",
+   "data": "2026-06-07"
+  },
+  {
+   "partito": "fi",
+   "domanda": "F4",
+   "posizione": "no",
+   "nota": "Tajani contrappone il «salario giusto» al salario minimo.",
+   "citazione": "non di scorciatoie ideologiche come il salario minimo",
+   "fonte": "Libero",
+   "url": "https://www.liberoquotidiano.it/news/politica/48063361/antonio-tajani-cosi-metteremo-piu-soldi-buste-paga-italiani/",
+   "data": "2026-06-07"
+  },
+  {
+   "partito": "fi",
+   "domanda": "F6",
+   "posizione": "no",
+   "nota": "In Aula alla Camera il deputato Costa contrappone le politiche per il lavoro al reddito di cittadinanza voluto dal centrosinistra.",
+   "citazione": "voi continuate a volere il reddito di cittadinanza",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 766",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0766/stenografico.htm",
+   "data": "2026-12-22"
+  },
+  {
+   "partito": "fi",
+   "domanda": "E1",
+   "posizione": "si",
+   "nota": "In Aula alla Camera il deputato Squeri sostiene che il nucleare serve per decarbonizzare.",
+   "citazione": "per decarbonizzare, ci vuole il nucleare perché tutto rinnovabile è una barzelletta",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 669",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0669/stenografico.htm",
+   "data": "2026-06-04"
+  },
+  {
+   "partito": "fi",
+   "domanda": "E2",
+   "posizione": "si",
+   "nota": "In dichiarazione di voto alla Camera la deputata Mazzetti sostiene le norme sul Ponte sullo Stretto.",
+   "citazione": "opera strategica della legge Obiettivo, unica ancora incompiuta, ma fondamentale",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 655",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0655/stenografico.htm",
+   "data": "2026-05-07"
+  },
+  {
+   "partito": "fi",
+   "domanda": "D1",
+   "posizione": "cond",
+   "nota": "La capogruppo al Senato Craxi chiede una legge nazionale sul fine vita, senza precisarne i contenuti.",
+   "citazione": "Forza Italia sostiene la necessità di una legge nazionale seria",
+   "fonte": "Quotidiano Nazionale",
+   "url": "https://www.quotidiano.net/politica/dopo-il-voto-in-veneto-050ba5ed",
+   "data": "2026-09-04",
+   "condizione": "senza precisare i contenuti della legge"
+  },
+  {
+   "partito": "fi",
+   "domanda": "X1",
+   "posizione": "si",
+   "nota": "In Aula alla Camera il deputato Orsini sostiene la prosecuzione degli aiuti militari all'Ucraina.",
+   "citazione": "garantire gli aiuti militari, per quanto nelle nostre possibilità",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 613",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0613/stenografico.htm",
+   "data": "2026-02-11"
+  },
+  {
+   "partito": "fi",
+   "domanda": "X4",
+   "posizione": "si",
+   "nota": "Tajani indica la difesa e l'esercito europeo tra gli obiettivi del partito.",
+   "citazione": "Queste sono le due stelle polari sulle quali noi di Forza Italia lavoriamo",
+   "fonte": "Quotidiano Nazionale",
+   "url": "https://www.quotidiano.net/politica/tajani-le-pen-atreju-nx99cz8y",
+   "data": "2026-12-07"
+  },
+  {
+   "partito": "fi",
+   "domanda": "X5",
+   "posizione": "no",
+   "nota": "Tajani è contrario ad acquistare gas russo finché dura la guerra; la citazione è la traduzione inglese di un'intervista alla Rai.",
+   "citazione": "I believe we should not buy Russian gas",
+   "fonte": "European Pravda (che riporta la Rai)",
+   "url": "https://www.eurointegration.com.ua/eng/news/2026/06/23/7240253/",
+   "data": "2026-06-23"
+  },
+  {
+   "partito": "nm",
+   "domanda": "F3",
+   "posizione": "si",
+   "nota": "In Aula alla Camera la deputata Cavo rivendica la riduzione dell'Irpef, con l'aliquota del 33% fino a 55.000 euro.",
+   "citazione": "conferma l'impegno della maggioranza di riduzione della tassazione Irpef",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 765",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0765/stenografico.htm",
+   "data": "2026-12-21"
+  },
+  {
+   "partito": "nm",
+   "domanda": "F4",
+   "posizione": "no",
+   "nota": "In Aula alla Camera la deputata Cavo contrappone la contrattazione collettiva a una soglia fissata per legge.",
+   "citazione": "La sinistra propone una soglia fissata dalla politica, noi difendiamo il ruolo della contrattazione",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 672",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0672/stenografico.htm",
+   "data": "2026-06-10"
+  },
+  {
+   "partito": "nm",
+   "domanda": "E1",
+   "posizione": "si",
+   "nota": "La deputata Cavo, relatrice della legge delega, sostiene il ritorno al nucleare a nome del gruppo.",
+   "citazione": "Significa nucleare, soluzione indispensabile per il medio-lungo periodo",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 673",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0673/stenografico.htm",
+   "data": "2026-06-11"
+  },
+  {
+   "partito": "nm",
+   "domanda": "X1",
+   "posizione": "si",
+   "nota": "In Aula alla Camera Carfagna annuncia il voto favorevole al decreto sugli aiuti all'Ucraina.",
+   "citazione": "voterà convintamente a favore del sostegno all'Ucraina",
+   "fonte": "Camera dei deputati, resoconto stenografico, seduta n. 613",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0613/stenografico.htm",
+   "data": "2026-02-11"
+  },
+  {
+   "partito": "fn",
+   "domanda": "F1",
+   "posizione": "no",
+   "nota": "Vannacci sostiene che la patrimoniale non funziona e che in Italia se ne pagano già diverse.",
+   "citazione": "non funziona e che di patrimoniali ne paghiamo già parecchie",
+   "fonte": "Corriere Toscano",
+   "url": "https://corrieretoscano.it/toscana/politica/vannacci-apre-costituente-futuro-nazionale-orgogliosi-di-essere-la-feccia-a-meloni-rispondero-quando-mi-interpellera/",
+   "data": "2026-06-13"
+  },
+  {
+   "partito": "fn",
+   "domanda": "F2",
+   "posizione": "si",
+   "nota": "Il documento programmatico punta a una tassa piatta a una o due aliquote.",
+   "citazione": "giungere ad un sistema di tassa piatta a una o due aliquote",
+   "fonte": "Base Ideologica e Programmatica di Futuro Nazionale (copia su Energia Oltre)",
+   "url": "https://energiaoltre.it/wp-content/uploads/2026/08/GIUSTIFICATO_SLOT-1-e-2_Base-Programmatica-di-Futuro-Nazionale-24-agosto-2026-2.pdf",
+   "data": "2026-08-24"
+  },
+  {
+   "partito": "fn",
+   "domanda": "F3",
+   "posizione": "si",
+   "nota": "Il documento programmatico prevede altri tagli delle aliquote Irpef, con attenzione alla classe media.",
+   "citazione": "Prosecuzione del percorso di riduzione delle aliquote IRPEF",
+   "fonte": "Base Ideologica e Programmatica di Futuro Nazionale (copia su Energia Oltre)",
+   "url": "https://energiaoltre.it/wp-content/uploads/2026/08/GIUSTIFICATO_SLOT-1-e-2_Base-Programmatica-di-Futuro-Nazionale-24-agosto-2026-2.pdf",
+   "data": "2026-08-24"
+  },
+  {
+   "partito": "fn",
+   "domanda": "E1",
+   "posizione": "si",
+   "nota": "Il documento programmatico sostiene il ritorno al nucleare.",
+   "citazione": "Futuro Nazionale sostiene il ritorno dell'Italia all'energia nucleare",
+   "fonte": "Base Ideologica e Programmatica di Futuro Nazionale (copia su Energia Oltre)",
+   "url": "https://energiaoltre.it/wp-content/uploads/2026/08/GIUSTIFICATO_SLOT-1-e-2_Base-Programmatica-di-Futuro-Nazionale-24-agosto-2026-2.pdf",
+   "data": "2026-08-24"
+  },
+  {
+   "partito": "fn",
+   "domanda": "E2",
+   "posizione": "si",
+   "nota": "Vannacci si dice favorevole alle infrastrutture, compreso il Ponte sullo Stretto.",
+   "citazione": "questo vale anche per il ponte sullo Stretto",
+   "fonte": "Italpress",
+   "url": "https://www.italpress.com/ponte-sullo-stretto-vannacci-attirera-capitali-e-altre-infrastrutture/",
+   "data": "2026-05-30"
+  },
+  {
+   "partito": "fn",
+   "domanda": "E3",
+   "posizione": "si",
+   "nota": "Il documento programmatico rifiuta le scadenze europee fissate al 2035.",
+   "citazione": "scadenze forzate della programmazione europea al 2035 non possono essere più accettati",
+   "fonte": "Base Ideologica e Programmatica di Futuro Nazionale (copia su Energia Oltre)",
+   "url": "https://energiaoltre.it/wp-content/uploads/2026/08/GIUSTIFICATO_SLOT-1-e-2_Base-Programmatica-di-Futuro-Nazionale-24-agosto-2026-2.pdf",
+   "data": "2026-08-24"
+  },
+  {
+   "partito": "fn",
+   "domanda": "I2",
+   "posizione": "no",
+   "nota": "Il documento programmatico rifiuta ius soli e ius scholae e propone di allungare a 20 anni la residenza richiesta.",
+   "citazione": "rifiuta categoricamente e senza possibilità negoziale proposte come ius soli e ius scholae",
+   "fonte": "Base Ideologica e Programmatica di Futuro Nazionale (copia su Energia Oltre)",
+   "url": "https://energiaoltre.it/wp-content/uploads/2026/08/GIUSTIFICATO_SLOT-1-e-2_Base-Programmatica-di-Futuro-Nazionale-24-agosto-2026-2.pdf",
+   "data": "2026-08-24"
+  },
+  {
+   "partito": "fn",
+   "domanda": "I3",
+   "posizione": "si",
+   "nota": "Il documento programmatico contiene un piano di remigrazione in 22 misure.",
+   "citazione": "Piano di Remigrazione: 22 misure",
+   "fonte": "Base Ideologica e Programmatica di Futuro Nazionale (copia su Energia Oltre)",
+   "url": "https://energiaoltre.it/wp-content/uploads/2026/08/GIUSTIFICATO_SLOT-1-e-2_Base-Programmatica-di-Futuro-Nazionale-24-agosto-2026-2.pdf",
+   "data": "2026-08-24"
+  },
+  {
+   "partito": "fn",
+   "domanda": "D1",
+   "posizione": "no",
+   "nota": "Il documento programmatico si oppone alla legalizzazione dell'eutanasia.",
+   "citazione": "Ci si opporrà dunque alla legalizzazione di pratiche come l'eutanasia attiva o passiva",
+   "fonte": "Base Ideologica e Programmatica di Futuro Nazionale (copia su Energia Oltre)",
+   "url": "https://energiaoltre.it/wp-content/uploads/2026/08/GIUSTIFICATO_SLOT-1-e-2_Base-Programmatica-di-Futuro-Nazionale-24-agosto-2026-2.pdf",
+   "data": "2026-08-24"
+  },
+  {
+   "partito": "fn",
+   "domanda": "D2",
+   "posizione": "no",
+   "nota": "Il documento programmatico riserva matrimonio e adozione all'unione tra uomo e donna.",
+   "citazione": "Futuro Nazionale avversa l'estensione di istituti come il matrimonio e l'adozione",
+   "fonte": "Base Ideologica e Programmatica di Futuro Nazionale (copia su Energia Oltre)",
+   "url": "https://energiaoltre.it/wp-content/uploads/2026/08/GIUSTIFICATO_SLOT-1-e-2_Base-Programmatica-di-Futuro-Nazionale-24-agosto-2026-2.pdf",
+   "data": "2026-08-24"
+  },
+  {
+   "partito": "fn",
+   "domanda": "X1",
+   "posizione": "no",
+   "nota": "Il documento programmatico critica l'invio di armi a oltranza senza una strategia diplomatica.",
+   "citazione": "senza una strategia diplomatica di pace è un errore che danneggia l'Italia",
+   "fonte": "Base Ideologica e Programmatica di Futuro Nazionale (copia su Energia Oltre)",
+   "url": "https://energiaoltre.it/wp-content/uploads/2026/08/GIUSTIFICATO_SLOT-1-e-2_Base-Programmatica-di-Futuro-Nazionale-24-agosto-2026-2.pdf",
+   "data": "2026-08-24"
+  },
+  {
+   "partito": "fn",
+   "domanda": "X2",
+   "posizione": "no",
+   "nota": "Il documento programmatico respinge l'obiettivo del 5% del Pil.",
+   "citazione": "Rigettiamo con fermezza il piano di aumento della spesa militare al 5% del PIL",
+   "fonte": "Base Ideologica e Programmatica di Futuro Nazionale (copia su Energia Oltre)",
+   "url": "https://energiaoltre.it/wp-content/uploads/2026/08/GIUSTIFICATO_SLOT-1-e-2_Base-Programmatica-di-Futuro-Nazionale-24-agosto-2026-2.pdf",
+   "data": "2026-08-24"
+  },
+  {
+   "partito": "fn",
+   "domanda": "X5",
+   "posizione": "si",
+   "nota": "Il documento programmatico chiede di riaprire gli acquisti di gas dalla Russia.",
+   "citazione": "È importante riaprire i canali di acquisto di gas dalla Russia",
+   "fonte": "Base Ideologica e Programmatica di Futuro Nazionale (copia su Energia Oltre)",
+   "url": "https://energiaoltre.it/wp-content/uploads/2026/08/GIUSTIFICATO_SLOT-1-e-2_Base-Programmatica-di-Futuro-Nazionale-24-agosto-2026-2.pdf",
+   "data": "2026-08-24"
+  },
+  {
+   "partito": "pd",
+   "domanda": "F1",
+   "posizione": "si",
+   "nota": "Il programma comune del 22 dicembre prevede un contributo sui patrimoni oltre 30 milioni. Schlein preferiva una tassa europea.",
+   "citazione": "Noi siamo favorevoli a una tassazione dei super ricchi",
+   "fonte": "Affaritaliani (Elly Schlein all'assemblea Cgil)",
+   "url": "https://www.affaritaliani.it/politica/campo-largo-nuovo-scontro-conte-no-alla-patrimoniale-due-cose-in-passato-non-hanno-funzionato-ma-schlein-la-vuole.html",
+   "data": "2026-11-06",
+   "comune": true
+  },
+  {
+   "partito": "pd",
+   "domanda": "F4",
+   "posizione": "si",
+   "nota": "Il programma comune fissa la soglia a 10 euro l'ora.",
+   "citazione": "Introdurre il salario minimo legale",
+   "fonte": "Il Foglio (discorso di Schlein alla Direzione Pd, in 105 punti)",
+   "url": "https://www.ilfoglio.it/politica/2026/11/07/news/si-esiste-il-programma-del-pd-lagenda-schlein-in-105-punti--412937",
+   "data": "2026-11-07",
+   "comune": true
+  },
+  {
+   "partito": "pd",
+   "domanda": "F5",
+   "posizione": "cond",
+   "nota": "Solo per una categoria: il ripristino di Opzione donna. Nessuna proposta di uscita anticipata per tutti.",
+   "citazione": "Riattivare lo strumento di pensionamento anticipato per le lavoratrici",
+   "fonte": "Il Foglio (discorso di Schlein alla Direzione Pd, in 105 punti)",
+   "url": "https://www.ilfoglio.it/politica/2026/11/07/news/si-esiste-il-programma-del-pd-lagenda-schlein-in-105-punti--412937",
+   "data": "2026-11-07",
+   "condizione": "solo Opzione donna"
+  },
+  {
+   "partito": "pd",
+   "domanda": "F6",
+   "posizione": "si",
+   "nota": "Dal programma comune sottoscritto il 22 dicembre: misura nazionale contro la povertà affidata ai comuni.",
+   "citazione": "reddito minimo garantito",
+   "fonte": "Today (programma comune del centrosinistra)",
+   "url": "https://www.today.it/politica/programma-centrosinistra-elezioni-2027-accordo-campo-largo-conte-schlein-bonelli-fratoianni.html",
+   "data": "2026-12-22",
+   "comune": true
+  },
+  {
+   "partito": "pd",
+   "domanda": "E2",
+   "posizione": "no",
+   "nota": "",
+   "citazione": "Fermare il progetto del Ponte sullo Stretto",
+   "fonte": "Il Foglio (discorso di Schlein alla Direzione Pd, in 105 punti)",
+   "url": "https://www.ilfoglio.it/politica/2026/11/07/news/si-esiste-il-programma-del-pd-lagenda-schlein-in-105-punti--412937",
+   "data": "2026-11-07"
+  },
+  {
+   "partito": "pd",
+   "domanda": "I1",
+   "posizione": "no",
+   "nota": "",
+   "citazione": "Superare il progetto dei centri",
+   "fonte": "Il Foglio (discorso di Schlein alla Direzione Pd, in 105 punti)",
+   "url": "https://www.ilfoglio.it/politica/2026/11/07/news/si-esiste-il-programma-del-pd-lagenda-schlein-in-105-punti--412937",
+   "data": "2026-11-07"
+  },
+  {
+   "partito": "pd",
+   "domanda": "I2",
+   "posizione": "si",
+   "nota": "Dal programma comune: ius scholae per i nati all'estero e ius soli temperato per i nati in Italia.",
+   "citazione": "la possibilità di diventare italiani dopo aver completato un ciclo scolastico",
+   "fonte": "Today (programma comune del centrosinistra)",
+   "url": "https://www.today.it/politica/programma-centrosinistra-elezioni-2027-accordo-campo-largo-conte-schlein-bonelli-fratoianni.html",
+   "data": "2026-12-22",
+   "comune": true
+  },
+  {
+   "partito": "pd",
+   "domanda": "D1",
+   "posizione": "si",
+   "nota": "Il testo Pd (Bazoli) regola la morte medicalmente assistita, non l'eutanasia attiva.",
+   "citazione": "Una legge nazionale sul fine vita",
+   "fonte": "Il Foglio (discorso di Schlein alla Direzione Pd, in 105 punti)",
+   "url": "https://www.ilfoglio.it/politica/2026/11/07/news/si-esiste-il-programma-del-pd-lagenda-schlein-in-105-punti--412937",
+   "data": "2026-11-07"
+  },
+  {
+   "partito": "pd",
+   "domanda": "D2",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "Approvare il matrimonio egualitario",
+   "fonte": "Il Foglio (discorso di Schlein alla Direzione Pd, in 105 punti)",
+   "url": "https://www.ilfoglio.it/politica/2026/11/07/news/si-esiste-il-programma-del-pd-lagenda-schlein-in-105-punti--412937",
+   "data": "2026-11-07"
+  },
+  {
+   "partito": "pd",
+   "domanda": "D4",
+   "posizione": "no",
+   "nota": "",
+   "citazione": "Contrastare il premierato",
+   "fonte": "Il Foglio (discorso di Schlein alla Direzione Pd, in 105 punti)",
+   "url": "https://www.ilfoglio.it/politica/2026/11/07/news/si-esiste-il-programma-del-pd-lagenda-schlein-in-105-punti--412937",
+   "data": "2026-11-07"
+  },
+  {
+   "partito": "pd",
+   "domanda": "X1",
+   "posizione": "si",
+   "nota": "Il programma comune non prende posizione sulle armi e parla solo di aiuti alla popolazione civile.",
+   "citazione": "Armi a Kyiv? Sì e lo dico con convinzione",
+   "fonte": "Il Foglio (Elly Schlein)",
+   "url": "https://www.ilfoglio.it/politica/2026/07/23/news/calenda-a-schlein-bene-la-posizione-sullucraina-ora-serve-una-scelta-di-campo-laspettiamo-al-centro-europeista--403016",
+   "data": "2026-07-23",
+   "comune": true
+  },
+  {
+   "partito": "pd",
+   "domanda": "X2",
+   "posizione": "no",
+   "nota": "",
+   "citazione": "Contrastare l'obiettivo della spesa militare al 5 per cento del Pil",
+   "fonte": "Il Foglio (discorso di Schlein alla Direzione Pd, in 105 punti)",
+   "url": "https://www.ilfoglio.it/politica/2026/11/07/news/si-esiste-il-programma-del-pd-lagenda-schlein-in-105-punti--412937",
+   "data": "2026-11-07"
+  },
+  {
+   "partito": "pd",
+   "domanda": "X3",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "Riconoscere lo stato di Palestina accanto a Israele",
+   "fonte": "Il Foglio (discorso di Schlein alla Direzione Pd, in 105 punti)",
+   "url": "https://www.ilfoglio.it/politica/2026/11/07/news/si-esiste-il-programma-del-pd-lagenda-schlein-in-105-punti--412937",
+   "data": "2026-11-07"
+  },
+  {
+   "partito": "pd",
+   "domanda": "X4",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "Una difesa comune, non 27 riarmi separati",
+   "fonte": "Il Foglio (discorso di Schlein alla Direzione Pd, in 105 punti)",
+   "url": "https://www.ilfoglio.it/politica/2026/11/07/news/si-esiste-il-programma-del-pd-lagenda-schlein-in-105-punti--412937",
+   "data": "2026-11-07"
+  },
+  {
+   "partito": "pd",
+   "domanda": "X5",
+   "posizione": "no",
+   "nota": "Intervista di Schlein alla Stampa riportata da QuiFinanza.",
+   "citazione": "Ora non si può pensare che la soluzione sia il gas russo",
+   "fonte": "QuiFinanza (Elly Schlein alla Stampa)",
+   "url": "https://quifinanza.it/politica/gas-petrolio-russi-politici-italiani/995766/",
+   "data": "2026-05-28"
+  },
+  {
+   "partito": "m5s",
+   "domanda": "F1",
+   "posizione": "si",
+   "nota": "Dal programma comune sottoscritto il 22 dicembre. A novembre Conte era contrario a una patrimoniale nazionale.",
+   "citazione": "contributo minimo integrativo per gli ultra-ricchi",
+   "fonte": "Today (programma comune del centrosinistra)",
+   "url": "https://www.today.it/politica/programma-centrosinistra-elezioni-2027-accordo-campo-largo-conte-schlein-bonelli-fratoianni.html",
+   "data": "2026-12-22",
+   "comune": true
+  },
+  {
+   "partito": "m5s",
+   "domanda": "F3",
+   "posizione": "si",
+   "nota": "Propone un'Irpef più progressiva e una no tax area più ampia.",
+   "citazione": "Meno tasse sui redditi bassi e medi",
+   "fonte": "M5S, risultati votazione Nova 2026",
+   "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Sanita-welfare-lavoro-ed-economia.pdf",
+   "data": "2026-09-20"
+  },
+  {
+   "partito": "m5s",
+   "domanda": "F4",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "Salario minimo legale",
+   "fonte": "M5S, risultati votazione Nova 2026",
+   "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Sanita-welfare-lavoro-ed-economia.pdf",
+   "data": "2026-09-20"
+  },
+  {
+   "partito": "m5s",
+   "domanda": "F5",
+   "posizione": "cond",
+   "nota": "Solo per alcune categorie: donne e lavori gravosi.",
+   "citazione": "Ripristinare Opzione Donna e rafforzare l'Ape sociale",
+   "fonte": "M5S, risultati votazione Nova 2026",
+   "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Sanita-welfare-lavoro-ed-economia.pdf",
+   "data": "2026-09-20",
+   "condizione": "solo per alcune categorie"
+  },
+  {
+   "partito": "m5s",
+   "domanda": "F6",
+   "posizione": "si",
+   "nota": "Propone una nuova versione del reddito di cittadinanza, chiamata Reddito 2.0.",
+   "citazione": "Un welfare che non abbandona: Reddito 2.0",
+   "fonte": "M5S, risultati votazione Nova 2026",
+   "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Sanita-welfare-lavoro-ed-economia.pdf",
+   "data": "2026-09-20"
+  },
+  {
+   "partito": "m5s",
+   "domanda": "E1",
+   "posizione": "no",
+   "nota": "Voto contrario alla legge delega. Conte si dice favorevole alla sola ricerca sulla fusione.",
+   "citazione": "il nucleare è la fonte meno adatta ad integrare le rinnovabili",
+   "fonte": "Camera dei deputati, dichiarazione di voto di Enrico Cappelletti (M5S)",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0669/stenografico.htm",
+   "data": "2026-06-04"
+  },
+  {
+   "partito": "m5s",
+   "domanda": "E2",
+   "posizione": "no",
+   "nota": "",
+   "citazione": "No al Ponte sullo Stretto, Sì al Ponte sul futuro",
+   "fonte": "M5S, risultati votazione Nova 2026",
+   "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Ambiente-energia-casa-scuola-informazione-e-digitale.pdf",
+   "data": "2026-09-20"
+  },
+  {
+   "partito": "m5s",
+   "domanda": "I1",
+   "posizione": "no",
+   "nota": "",
+   "citazione": "Chiudere il fallimentare modello Albania",
+   "fonte": "M5S, risultati votazione Nova 2026",
+   "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Giustizia-sicurezza-esteri-immigrazione-democraziapartecipazione-e-diritti.pdf",
+   "data": "2026-09-20"
+  },
+  {
+   "partito": "m5s",
+   "domanda": "I2",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "deve poter diventare cittadino italiano",
+   "fonte": "M5S, risultati votazione Nova 2026 (Ius scholae)",
+   "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Giustizia-sicurezza-esteri-immigrazione-democraziapartecipazione-e-diritti.pdf",
+   "data": "2026-09-20"
+  },
+  {
+   "partito": "m5s",
+   "domanda": "D1",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "Introdurre una legge sul fine vita",
+   "fonte": "M5S, risultati votazione Nova 2026",
+   "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Giustizia-sicurezza-esteri-immigrazione-democraziapartecipazione-e-diritti.pdf",
+   "data": "2026-09-20"
+  },
+  {
+   "partito": "m5s",
+   "domanda": "D2",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "Matrimonio egualitario",
+   "fonte": "M5S, risultati votazione Nova 2026",
+   "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Giustizia-sicurezza-esteri-immigrazione-democraziapartecipazione-e-diritti.pdf",
+   "data": "2026-09-20"
+  },
+  {
+   "partito": "m5s",
+   "domanda": "D4",
+   "posizione": "no",
+   "nota": "Conte contesta alla legge elettorale di introdurre di fatto il premierato.",
+   "citazione": "con questa legge, state introducendo un premierato mascherato",
+   "fonte": "Camera dei deputati, dichiarazione di voto di Giuseppe Conte",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0691/stenografico.htm",
+   "data": "2026-07-16"
+  },
+  {
+   "partito": "m5s",
+   "domanda": "X1",
+   "posizione": "no",
+   "nota": "",
+   "citazione": "Continuare a inviare armi significa allontanare la pace",
+   "fonte": "M5S, risultati votazione Nova 2026",
+   "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Giustizia-sicurezza-esteri-immigrazione-democraziapartecipazione-e-diritti.pdf",
+   "data": "2026-09-20"
+  },
+  {
+   "partito": "m5s",
+   "domanda": "X2",
+   "posizione": "no",
+   "nota": "",
+   "citazione": "No all'innalzamento della spesa per la difesa al 5% del Pil",
+   "fonte": "M5S, risultati votazione Nova 2026",
+   "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Giustizia-sicurezza-esteri-immigrazione-democraziapartecipazione-e-diritti.pdf",
+   "data": "2026-09-20"
+  },
+  {
+   "partito": "m5s",
+   "domanda": "X3",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "Riconoscere lo Stato di Palestina",
+   "fonte": "M5S, risultati votazione Nova 2026",
+   "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Giustizia-sicurezza-esteri-immigrazione-democraziapartecipazione-e-diritti.pdf",
+   "data": "2026-09-20"
+  },
+  {
+   "partito": "m5s",
+   "domanda": "X4",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "accompagnata da una difesa comune europea",
+   "fonte": "M5S, risultati votazione Nova 2026",
+   "url": "https://www.movimento5stelle.eu/wp-content/uploads/2026/09/Giustizia-sicurezza-esteri-immigrazione-democraziapartecipazione-e-diritti.pdf",
+   "data": "2026-09-20"
+  },
+  {
+   "partito": "m5s",
+   "domanda": "X5",
+   "posizione": "cond",
+   "nota": "Dopo un accordo di pace: a marzo Conte aveva detto di non comprarlo «fino a quando non ci sarà un trattato di pace».",
+   "citazione": "dobbiamo comprare il gas russo ed è più conveniente per le nostre imprese",
+   "fonte": "QuiFinanza (Giuseppe Conte a Open)",
+   "url": "https://quifinanza.it/politica/gas-petrolio-russi-politici-italiani/995766/",
+   "data": "2026-05-28",
+   "condizione": "solo dopo un accordo di pace"
+  },
+  {
+   "partito": "avs",
+   "domanda": "F1",
+   "posizione": "si",
+   "nota": "Chiedeva una soglia di 5,4 milioni. Il programma comune la fissa a 30 milioni.",
+   "citazione": "serve una patrimoniale sui super ricchi",
+   "fonte": "Alleanza Verdi e Sinistra (Angelo Bonelli)",
+   "url": "https://verdisinistra.it/manovra-bonelli-avs-rapina-sociale-sul-ceto-medio-serve-una-patrimoniale-sui-super-ricchi-senza-non-saremmo-progressisti/",
+   "data": "2026-11-30"
+  },
+  {
+   "partito": "avs",
+   "domanda": "F2",
+   "posizione": "no",
+   "nota": "Chiede l'abolizione della flat tax.",
+   "citazione": "abolizione della flat tax",
+   "fonte": "Alleanza Verdi e Sinistra (Marco Grimaldi)",
+   "url": "https://verdisinistra.it/fisco-grimaldi-avs-30-degli-italiani-paga-quasi-79-imposta-stop-flat-tax-un-profilo-continuo-con-restituzione-fiscale-renderebbe-il-fisco-piu-giusto/",
+   "data": "2026-11-23"
+  },
+  {
+   "partito": "avs",
+   "domanda": "F3",
+   "posizione": "si",
+   "nota": "Con la proposta di Restituzione fiscale, che secondo Avs alleggerisce il 98% dei contribuenti.",
+   "citazione": "Questo strumento ridurrebbe il carico fiscale al 98% dei contribuenti",
+   "fonte": "Alleanza Verdi e Sinistra (Marco Grimaldi)",
+   "url": "https://verdisinistra.it/fisco-grimaldi-avs-in-40-anni-il-fisco-e-diventato-sempre-piu-ingiusto-ora-serve-una-restituzione-fiscale-a-chi-ha-poco-o-paga-sempre-la-proposta-di-avs-riduce-il-carico-fiscale-al-98-dei-contri/",
+   "data": "2026-10-05"
+  },
+  {
+   "partito": "avs",
+   "domanda": "F4",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "servono salario minimo e contributo dai grandi patrimoni",
+   "fonte": "Alleanza Verdi e Sinistra",
+   "url": "https://verdisinistra.it/il-60-rapporto-censis-fotografa-un-paese-che-il-governo-si-ostina-a-non-vedere-il-5-delle-famiglie-piu-ricche-possiede-ormai-il-50-della-ricchezza-nazionale-quando-nel-2011-ne-deteneva-il-40/",
+   "data": "2026-12-04"
+  },
+  {
+   "partito": "avs",
+   "domanda": "F6",
+   "posizione": "si",
+   "nota": "Dal programma comune sottoscritto il 22 dicembre: misura nazionale contro la povertà affidata ai comuni.",
+   "citazione": "reddito minimo garantito",
+   "fonte": "Today (programma comune del centrosinistra)",
+   "url": "https://www.today.it/politica/programma-centrosinistra-elezioni-2027-accordo-campo-largo-conte-schlein-bonelli-fratoianni.html",
+   "data": "2026-12-22",
+   "comune": true
+  },
+  {
+   "partito": "avs",
+   "domanda": "E1",
+   "posizione": "no",
+   "nota": "",
+   "citazione": "scelta sbagliata e costosa, no a delega in bianco",
+   "fonte": "Alleanza Verdi e Sinistra (Peppe De Cristofaro)",
+   "url": "https://verdisinistra.it/nucleare-de-cristofaro-avs-scelta-sbagliata-e-costosa-no-a-delega-in-bianco/",
+   "data": "2026-09-16"
+  },
+  {
+   "partito": "avs",
+   "domanda": "E2",
+   "posizione": "no",
+   "nota": "",
+   "citazione": "il no al Ponte sullo Stretto di Messina",
+   "fonte": "Alleanza Verdi e Sinistra (Angelo Bonelli)",
+   "url": "https://verdisinistra.it/bonelli-avs-opposizione-unita-pronti-a-sfidare-meloni-grazie-ad-avs-si-al-contributo-dagli-ultraricchi-e-no-al-ponte/",
+   "data": "2026-12-22"
+  },
+  {
+   "partito": "avs",
+   "domanda": "I1",
+   "posizione": "no",
+   "nota": "",
+   "citazione": "Questi numeri certificano il fallimento politico del modello Albania",
+   "fonte": "Alleanza Verdi e Sinistra (Angelo Bonelli)",
+   "url": "https://verdisinistra.it/migranti-bonelli-il-grande-affare-dei-centri-in-albania50-milioni-per-100-rimpatri-lalbania-e-un-buco-nero-di-soldi-pubblici/",
+   "data": "2026-09-30"
+  },
+  {
+   "partito": "avs",
+   "domanda": "I2",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "nostro emendamento per ius scholae",
+   "fonte": "Alleanza Verdi e Sinistra (Filiberto Zaratti)",
+   "url": "https://verdisinistra.it/cittadinanza-avs-nostro-emendamento-per-ius-scholae/",
+   "data": "2026-09-16"
+  },
+  {
+   "partito": "avs",
+   "domanda": "I3",
+   "posizione": "no",
+   "nota": "Bonelli parla delle persone che la destra vorrebbe «remigrare».",
+   "citazione": "È una propaganda cinica",
+   "fonte": "Alleanza Verdi e Sinistra (Angelo Bonelli)",
+   "url": "https://verdisinistra.it/bonelli-un-altro-morto-nel-foggiano-la-destra-parla-di-remigrazione-per-chi-porta-frutta-e-verdura-nelle-nostre-case/",
+   "data": "2026-08-10"
+  },
+  {
+   "partito": "avs",
+   "domanda": "D1",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "una legge per la dignità delle persone dovrà essere uno dei primi impegni",
+   "fonte": "Alleanza Verdi e Sinistra (Nicola Fratoianni)",
+   "url": "https://verdisinistra.it/fine-vita-veneto-fratoianni-avs-una-destra-oscurantista-non-si-ferma-davanti-a-nulla-per-noi-una-legge-per-la-dignita-delle-persone-dovra-essere-uno-dei-primi-impegni-quando-saremo-al-governo-d/",
+   "data": "2026-11-06"
+  },
+  {
+   "partito": "avs",
+   "domanda": "D2",
+   "posizione": "si",
+   "nota": "Dal programma comune sottoscritto il 22 dicembre.",
+   "citazione": "Nel capitolo dedicato ai diritti trovano spazio il matrimonio egualitario",
+   "fonte": "Today (programma comune del centrosinistra)",
+   "url": "https://www.today.it/politica/programma-centrosinistra-elezioni-2027-accordo-campo-largo-conte-schlein-bonelli-fratoianni.html",
+   "data": "2026-12-22",
+   "comune": true
+  },
+  {
+   "partito": "avs",
+   "domanda": "D3",
+   "posizione": "si",
+   "nota": "Il programma comune prevede solo di ripristinare la cannabis light.",
+   "citazione": "Legalizzare la cannabis è patrimoniale contro le mafie",
+   "fonte": "Alleanza Verdi e Sinistra (Angelo Bonelli)",
+   "url": "https://verdisinistra.it/bonelliavs-legalizzare-la-cannabis-e-patrimoniale-contro-le-mafie/",
+   "data": "2026-04-28",
+   "comune": true
+  },
+  {
+   "partito": "avs",
+   "domanda": "X1",
+   "posizione": "no",
+   "nota": "",
+   "citazione": "noi diciamo no all'invio delle armi",
+   "fonte": "Alleanza Verdi e Sinistra (Nicola Fratoianni)",
+   "url": "https://verdisinistra.it/ucraina-fratoianni-avs-ce-un-nodo-politico-fra-noi-ed-e-linvio-delle-armi-ma-una-sintesi-e-possibile-costruirla/",
+   "data": "2026-08-06"
+  },
+  {
+   "partito": "avs",
+   "domanda": "X2",
+   "posizione": "no",
+   "nota": "Chiede di revocare l'impegno Nato al primo Consiglio dei ministri.",
+   "citazione": "dovrà essere revocato l'accordo preso dall'Italia con la Nato",
+   "fonte": "Alleanza Verdi e Sinistra (Nicola Fratoianni)",
+   "url": "https://verdisinistra.it/centrosinistra-fratoianni-avs-se-vinciamo-al-primo-cdm-revoca-dellaumento-spese-militari-e-riconoscimento-stato-di-palestina/",
+   "data": "2026-10-12"
+  },
+  {
+   "partito": "avs",
+   "domanda": "X3",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "riconoscimento Stato di Palestina",
+   "fonte": "Alleanza Verdi e Sinistra (Nicola Fratoianni)",
+   "url": "https://verdisinistra.it/centrosinistra-fratoianni-avs-se-vinciamo-al-primo-cdm-revoca-dellaumento-spese-militari-e-riconoscimento-stato-di-palestina/",
+   "data": "2026-10-12"
+  },
+  {
+   "partito": "avs",
+   "domanda": "X4",
+   "posizione": "si",
+   "nota": "Difesa comune, ma no al riarmo.",
+   "citazione": "serve un'Europa con una politica estera e di difesa comune",
+   "fonte": "Alleanza Verdi e Sinistra (Angelo Bonelli)",
+   "url": "https://verdisinistra.it/bonelli-no-al-riarmo-serve-uneuropa-con-una-politica-estera-e-di-difesa-comune/",
+   "data": "2026-07-30"
+  },
+  {
+   "partito": "avs",
+   "domanda": "X5",
+   "posizione": "no",
+   "nota": "",
+   "citazione": "Chi oggi chiede di riaprire al gas russo sbaglia",
+   "fonte": "Alleanza Verdi e Sinistra (Angelo Bonelli)",
+   "url": "https://verdisinistra.it/bonelli-sbaglia-chi-chiede-di-riaprire-al-gas-russo-sanzioni-vanno-rispettate-e-serve-liberarsi-dal-gas-con-le-rinnovabili/",
+   "data": "2026-03-14"
+  },
+  {
+   "partito": "iv",
+   "domanda": "F4",
+   "posizione": "si",
+   "nota": "La proposta è condivisa con le altre opposizioni.",
+   "citazione": "abbiamo già presentato proposte condivise su start tax, salario minimo, congedi parentali",
+   "fonte": "Quotidiano Nazionale (Maria Elena Boschi)",
+   "url": "https://www.quotidiano.net/politica/boschi-italia-viva-intervista-rq9in6vn",
+   "data": "2026-07-04"
+  },
+  {
+   "partito": "iv",
+   "domanda": "F6",
+   "posizione": "si",
+   "nota": "Dal programma comune sottoscritto il 22 dicembre: misura nazionale contro la povertà affidata ai comuni. Non trovata una dichiarazione propria.",
+   "citazione": "reddito minimo garantito",
+   "fonte": "Today (programma comune del centrosinistra)",
+   "url": "https://www.today.it/politica/programma-centrosinistra-elezioni-2027-accordo-campo-largo-conte-schlein-bonelli-fratoianni.html",
+   "data": "2026-12-22",
+   "comune": true
+  },
+  {
+   "partito": "iv",
+   "domanda": "E1",
+   "posizione": "si",
+   "nota": "Si è astenuta sulla legge delega del governo, giudicata vuota.",
+   "citazione": "è chiaro che noi siamo favorevoli al nucleare",
+   "fonte": "Camera dei deputati, dichiarazione di voto di Mauro Del Barba (Iv)",
+   "url": "https://documenti.camera.it/leg19/resoconti/assemblea/html/sed0669/stenografico.htm",
+   "data": "2026-06-04"
+  },
+  {
+   "partito": "iv",
+   "domanda": "E2",
+   "posizione": "no",
+   "nota": "Dal programma comune sottoscritto il 22 dicembre. Non trovata una dichiarazione propria.",
+   "citazione": "Nel testo trovano spazio anche lo stop al Ponte sullo Stretto",
+   "fonte": "Virgilio Notizie (programma comune del centrosinistra)",
+   "url": "https://www.virgilio.it/notizie/campo-largo-programma-approvato-dopo-riunione-notturna-intesa-su-ucraina-patrimoniale-e-ponte-sullo-stretto-1804752",
+   "data": "2026-12-22",
+   "comune": true
+  },
+  {
+   "partito": "iv",
+   "domanda": "I2",
+   "posizione": "si",
+   "nota": "Dal programma comune sottoscritto il 22 dicembre. Non trovata una dichiarazione propria.",
+   "citazione": "la possibilità di diventare italiani dopo aver completato un ciclo scolastico",
+   "fonte": "Today (programma comune del centrosinistra)",
+   "url": "https://www.today.it/politica/programma-centrosinistra-elezioni-2027-accordo-campo-largo-conte-schlein-bonelli-fratoianni.html",
+   "data": "2026-12-22",
+   "comune": true
+  },
+  {
+   "partito": "iv",
+   "domanda": "D2",
+   "posizione": "si",
+   "nota": "Dal programma comune sottoscritto il 22 dicembre. Non trovata una dichiarazione propria.",
+   "citazione": "Nel capitolo dedicato ai diritti trovano spazio il matrimonio egualitario",
+   "fonte": "Today (programma comune del centrosinistra)",
+   "url": "https://www.today.it/politica/programma-centrosinistra-elezioni-2027-accordo-campo-largo-conte-schlein-bonelli-fratoianni.html",
+   "data": "2026-12-22",
+   "comune": true
+  },
+  {
+   "partito": "iv",
+   "domanda": "D3",
+   "posizione": "no",
+   "nota": "Boschi ha posto il veto al tavolo del programma comune. La citazione viene dall'edizione inglese del Foglio.",
+   "citazione": "Italia Viva isn't concerned with cannabis",
+   "fonte": "Il Foglio, edizione inglese (Italia Viva)",
+   "url": "https://www.ilfoglio.it/en/politics/2026/11/24/news/the-broad-coalition-is-also-at-loggerheads-over-cannabis-italia-vivas-opposition-and-pressure-from-piu-europa--414650",
+   "data": "2026-11-24"
+  },
+  {
+   "partito": "iv",
+   "domanda": "X1",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "Senza armi non ci sarebbe più Kiev",
+   "fonte": "Agi (Matteo Renzi alla Leopolda)",
+   "url": "https://www.agi.it/politica/news/2026-10-04/leopolda-italia-viva-renzi-39380048/",
+   "data": "2026-10-04"
+  },
+  {
+   "partito": "iv",
+   "domanda": "X2",
+   "posizione": "no",
+   "nota": "Dal programma comune sottoscritto il 22 dicembre. Non trovata una dichiarazione propria.",
+   "citazione": "La coalizione si oppone anche all'obiettivo di destinare il 5 per cento",
+   "fonte": "Today (programma comune del centrosinistra)",
+   "url": "https://www.today.it/politica/programma-centrosinistra-elezioni-2027-accordo-campo-largo-conte-schlein-bonelli-fratoianni.html",
+   "data": "2026-12-22",
+   "comune": true
+  },
+  {
+   "partito": "iv",
+   "domanda": "X3",
+   "posizione": "si",
+   "nota": "Dal programma comune sottoscritto il 22 dicembre. Non trovata una dichiarazione propria.",
+   "citazione": "riconoscere lo Stato di Palestina già nel primo Consiglio dei ministri",
+   "fonte": "Today (programma comune del centrosinistra)",
+   "url": "https://www.today.it/politica/programma-centrosinistra-elezioni-2027-accordo-campo-largo-conte-schlein-bonelli-fratoianni.html",
+   "data": "2026-12-22",
+   "comune": true
+  },
+  {
+   "partito": "iv",
+   "domanda": "X4",
+   "posizione": "si",
+   "nota": "Dal programma comune sottoscritto il 22 dicembre. Non trovata una dichiarazione propria.",
+   "citazione": "In Europa l'obiettivo è arrivare a una difesa comune",
+   "fonte": "Today (programma comune del centrosinistra)",
+   "url": "https://www.today.it/politica/programma-centrosinistra-elezioni-2027-accordo-campo-largo-conte-schlein-bonelli-fratoianni.html",
+   "data": "2026-12-22",
+   "comune": true
+  },
+  {
+   "partito": "iv",
+   "domanda": "X5",
+   "posizione": "no",
+   "nota": "Alla domanda se tornare a comprare gas da Putin, Renzi risponde «No». Apre alla fine delle sanzioni solo dopo il ritiro russo.",
+   "citazione": "si possono togliere le sanzioni. Non oggi perché l'Iran ha chiuso Hormuz",
+   "fonte": "QuiFinanza (Matteo Renzi a Repubblica)",
+   "url": "https://quifinanza.it/politica/gas-petrolio-russi-politici-italiani/995766/",
+   "data": "2026-05-28"
+  },
+  {
+   "partito": "pe",
+   "domanda": "E2",
+   "posizione": "no",
+   "nota": "Dal programma comune, su cui +Europa ha espresso riserve legate all'Ucraina. Non trovata una dichiarazione propria del 2026.",
+   "citazione": "Nel testo trovano spazio anche lo stop al Ponte sullo Stretto",
+   "fonte": "Virgilio Notizie (programma comune del centrosinistra)",
+   "url": "https://www.virgilio.it/notizie/campo-largo-programma-approvato-dopo-riunione-notturna-intesa-su-ucraina-patrimoniale-e-ponte-sullo-stretto-1804752",
+   "data": "2026-12-22",
+   "comune": true
+  },
+  {
+   "partito": "pe",
+   "domanda": "I1",
+   "posizione": "no",
+   "nota": "Magi giudica il modello un fallimento e uno spreco di risorse.",
+   "citazione": "è stata un flop, con pochi ospiti",
+   "fonte": "+Europa (Riccardo Magi)",
+   "url": "https://www.piueuropa.eu/migranti_magi_ricetta_albania_inutile_per_ceuta_meloni_dica_verit",
+   "data": "2026-08-11"
+  },
+  {
+   "partito": "pe",
+   "domanda": "I2",
+   "posizione": "si",
+   "nota": "Il referendum del 2025 proponeva di dimezzare da 10 a 5 gli anni di residenza.",
+   "citazione": "Noi stiamo dall'altra parte: quella del referendum del 2025",
+   "fonte": "+Europa (Riccardo Magi)",
+   "url": "https://www.piueuropa.eu/cittadinanza_magi_legge_illiberale_processo_diventa_pena",
+   "data": "2026-10-19"
+  },
+  {
+   "partito": "pe",
+   "domanda": "D1",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "Una legge l'abbiamo depositata anche noi alla Camera",
+   "fonte": "+Europa (Riccardo Magi)",
+   "url": "https://piueuropa.eu/fine_vita_magi_opinioni_la_russa_non_ci_interessano_presidente_senato_calendarizzi_pdl_popolare",
+   "data": "2026-12-17"
+  },
+  {
+   "partito": "pe",
+   "domanda": "D3",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "presenteremo un emendamento per legalizzare la cannabis",
+   "fonte": "+Europa (Riccardo Magi)",
+   "url": "https://www.piueuropa.eu/manovra_magi_legalizzare_cannabis_invece_di_tagliare_a_scuola_e_sanit_sia_punto_programma_csx",
+   "data": "2026-11-02"
+  },
+  {
+   "partito": "pe",
+   "domanda": "D4",
+   "posizione": "no",
+   "nota": "",
+   "citazione": "quel disegno plebiscitario di Meloni che parte dalla riforma del premierato",
+   "fonte": "+Europa (Riccardo Magi)",
+   "url": "https://www.piueuropa.eu/l_elettorale_magi_indicazione_premier_disegno_plebiscitario_meloni_per_intaccare_prerogative_capo_stato",
+   "data": "2026-05-31"
+  },
+  {
+   "partito": "pe",
+   "domanda": "X1",
+   "posizione": "si",
+   "nota": "Deciderà dopo le primarie se restare nella coalizione, proprio su questo punto.",
+   "citazione": "il sostegno a Kyiv, anche militare, non può diventare materia di propaganda",
+   "fonte": "Open (Matteo Hallissey, +Europa)",
+   "url": "https://www.open.online/2026/12/22/campo-largo-testo-intesa-ucraina-patrimoniale/",
+   "data": "2026-12-22"
+  },
+  {
+   "partito": "pe",
+   "domanda": "X4",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "roadmap verso la creazione di una Forza Armata Europea",
+   "fonte": "+Europa",
+   "url": "https://www.piueuropa.eu/ue_europa_a_congresso_alde_l_ora_della_difesa_europea",
+   "data": "2026-07-05"
+  },
+  {
+   "partito": "pe",
+   "domanda": "X5",
+   "posizione": "no",
+   "nota": "Magi chiede a Meloni di escludere gli acquisti.",
+   "citazione": "dica con chiarezza che non acquisteremo petrolio e gas dalla Russia",
+   "fonte": "+Europa (Riccardo Magi)",
+   "url": "https://www.piueuropa.eu/iran_magi_meloni_dica_chiaramente_che_non_acquisteremo_petrolio_e_gas_da_russia",
+   "data": "2026-03-15"
+  },
+  {
+   "partito": "az",
+   "domanda": "F2",
+   "posizione": "no",
+   "nota": "Propone però un'Irpef al 5% per i lavoratori dipendenti fino a 36 anni.",
+   "citazione": "La flat tax per gli autonomi fino a 100.000 euro non ha giustificazione",
+   "fonte": "Azione, modifiche alla legge di bilancio 2027",
+   "url": "https://www.azione.it/le-nostre-modifiche-alla-legge-di-bilancio-2027/",
+   "data": "2026-12-09"
+  },
+  {
+   "partito": "az",
+   "domanda": "F5",
+   "posizione": "no",
+   "nota": "",
+   "citazione": "Salvaguardare i principi di sostenibilità della Legge Fornero",
+   "fonte": "Azione, modifiche alla legge di bilancio 2027",
+   "url": "https://www.azione.it/le-nostre-modifiche-alla-legge-di-bilancio-2027/",
+   "data": "2026-12-09"
+  },
+  {
+   "partito": "az",
+   "domanda": "F6",
+   "posizione": "no",
+   "nota": "Calenda si riferisce al programma del M5S.",
+   "citazione": "Un programma folle: rilancia il reddito di cittadinanza",
+   "fonte": "Azione (Carlo Calenda)",
+   "url": "https://www.azione.it/perche-e-necessario-superare-questo-bipolarismo-immorale/",
+   "data": "2026-11-03"
+  },
+  {
+   "partito": "az",
+   "domanda": "E1",
+   "posizione": "si",
+   "nota": "Ha votato a favore della legge delega.",
+   "citazione": "Azione è fortemente favorevole al nucleare di nuova generazione",
+   "fonte": "Azione",
+   "url": "https://www.azione.it/transizione-energetica-serve-una-politica-industriale-non-uno-slogan/",
+   "data": "2026-12-17"
+  },
+  {
+   "partito": "az",
+   "domanda": "I1",
+   "posizione": "no",
+   "nota": "Propone al suo posto centri di detenzione e rimpatrio in ogni regione italiana.",
+   "citazione": "superando il modello Albania e l'inefficacia dei fogli di via",
+   "fonte": "Azione, piano immigrazione",
+   "url": "https://www.azione.it/le-nostre-proposte-immigrazione/",
+   "data": "2026-09-02"
+  },
+  {
+   "partito": "az",
+   "domanda": "D1",
+   "posizione": "si",
+   "nota": "Suicidio medicalmente assistito a carico del servizio sanitario, con requisiti e commissione medica.",
+   "citazione": "Recepire a livello nazionale la disciplina introdotta dalla Toscana sul fine vita",
+   "fonte": "Azione, proposta sul fine vita",
+   "url": "https://www.azione.it/fine-vita/",
+   "data": "2026-04-14"
+  },
+  {
+   "partito": "az",
+   "domanda": "X1",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "dobbiamo continuare a dare le armi a Kiev",
+   "fonte": "Azione (Carlo Calenda)",
+   "url": "https://www.azione.it/pensioni-un-provvedimento-demenziale-e-su-stellantis-il-governo-si-svegli/",
+   "data": "2026-12-17"
+  },
+  {
+   "partito": "az",
+   "domanda": "X4",
+   "posizione": "si",
+   "nota": "",
+   "citazione": "uno scatto verso la difesa unica europea",
+   "fonte": "Il Foglio (Carlo Calenda)",
+   "url": "https://www.ilfoglio.it/politica/2026/07/14/news/linea-calenda-destra-e-sinistra-sono-incapaci-di-dire-al-paese-la-verita-su-ucraina-ed-europa--402133",
+   "data": "2026-07-14"
+  }
+ ]
+}

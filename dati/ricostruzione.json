@@ -1,0 +1,611 @@
+[
+ {
+  "anno": 2006,
+  "premio": null,
+  "quote": {
+   "csx": [
+    49.79,
+    49.16
+   ],
+   "cdx": [
+    49.69,
+    49.87
+   ]
+  },
+  "camera": {
+   "ulivo": 150,
+   "prc": 28,
+   "rnp": 13,
+   "fi": 95,
+   "an": 50,
+   "udc": 27,
+   "lega": 18,
+   "dc": 3
+  },
+  "senato": {
+   "ulivo": 1,
+   "ds": 38,
+   "dl": 26,
+   "prc": 16,
+   "idv": 5,
+   "insieme": 8,
+   "fi": 48,
+   "an": 27,
+   "udc": 11,
+   "lega": 9
+  },
+  "di": {
+   "ulivo": "csx",
+   "ds": "csx",
+   "dl": "csx",
+   "prc": "csx",
+   "rnp": "csx",
+   "pdci": "csx",
+   "idv": "csx",
+   "verdi": "csx",
+   "udeur": "csx",
+   "insieme": "csx",
+   "pens": "csx",
+   "svp": "csx",
+   "socialisti": "csx",
+   "consumatori": "csx",
+   "ala": "csx",
+   "lfv": "csx",
+   "psdi": "csx",
+   "mre": "csx",
+   "fi": "cdx",
+   "an": "cdx",
+   "udc": "cdx",
+   "lega": "cdx",
+   "dc": "cdx",
+   "as": "cdx",
+   "ft": "cdx",
+   "noeuro": "cdx",
+   "pu": "cdx",
+   "ambienta": "cdx",
+   "pli": "cdx",
+   "sos": "cdx",
+   "pri": "cdx",
+   "nsic": "cdx",
+   "patto": "cdx",
+   "pce": "cdx",
+   "rif": "cdx"
+  },
+  "tetto": [
+   false,
+   false
+  ],
+  "eletti_at": {},
+  "coalizioni": {
+   "csx": [
+    191,
+    94
+   ],
+   "cdx": [
+    193,
+    95
+   ]
+  },
+  "senza_premio": {
+   "csx": [
+    191,
+    94
+   ],
+   "cdx": [
+    193,
+    95
+   ]
+  }
+ },
+ {
+  "anno": 2008,
+  "premio": "cdx",
+  "quote": {
+   "cdx": [
+    46.76,
+    46.95
+   ],
+   "csx": [
+    37.55,
+    37.9
+   ],
+   "udc": [
+    5.61,
+    5.69
+   ],
+   "sa": [
+    3.08,
+    3.27
+   ],
+   "destra": [
+    2.42,
+    2.11
+   ]
+  },
+  "camera": {
+   "pdl": 120,
+   "lega": 26,
+   "mpa": 4,
+   "pd": 118,
+   "idv": 15,
+   "udc": 20,
+   "sa": 11
+  },
+  "senato": {
+   "pdl": 63,
+   "lega": 14,
+   "mpa": 1,
+   "pd": 56,
+   "idv": 7,
+   "udc": 10,
+   "sa": 3
+  },
+  "di": {
+   "pdl": "cdx",
+   "lega": "cdx",
+   "mpa": "cdx",
+   "pd": "csx",
+   "idv": "csx",
+   "udc": "udc",
+   "sa": "sa",
+   "destra": "destra"
+  },
+  "tetto": [
+   true,
+   true
+  ],
+  "eletti_at": {},
+  "coalizioni": {
+   "cdx": [
+    220,
+    113
+   ],
+   "csx": [
+    133,
+    63
+   ],
+   "udc": [
+    20,
+    10
+   ],
+   "sa": [
+    11,
+    3
+   ],
+   "destra": [
+    0,
+    0
+   ]
+  },
+  "senza_premio": {
+   "cdx": [
+    193,
+    96
+   ],
+   "csx": [
+    155,
+    78
+   ],
+   "udc": [
+    23,
+    10
+   ],
+   "sa": [
+    13,
+    5
+   ],
+   "destra": [
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "anno": 2013,
+  "premio": null,
+  "quote": {
+   "csx": [
+    29.53,
+    31.98
+   ],
+   "cdx": [
+    29.14,
+    30.43
+   ],
+   "monti": [
+    10.54,
+    8.99
+   ],
+   "m5s": [
+    25.54,
+    23.64
+   ],
+   "rc": [
+    2.25,
+    1.8
+   ],
+   "fare": [
+    1.12,
+    0.92
+   ]
+  },
+  "camera": {
+   "pd": 103,
+   "sel": 13,
+   "cd": 2,
+   "pdl": 93,
+   "lega": 17,
+   "fdi": 9,
+   "sc": 35,
+   "udc": 8,
+   "m5s": 104
+  },
+  "senato": {
+   "pd": 57,
+   "sel": 4,
+   "pdl": 52,
+   "lega": 8,
+   "fdi": 2,
+   "sc": 17,
+   "m5s": 49
+  },
+  "di": {
+   "pd": "csx",
+   "sel": "csx",
+   "cd": "csx",
+   "svp": "csx",
+   "megafono": "csx",
+   "psi": "csx",
+   "moderati": "csx",
+   "pdl": "cdx",
+   "lega": "cdx",
+   "fdi": "cdx",
+   "destra": "cdx",
+   "gsud": "cdx",
+   "mir": "cdx",
+   "pens": "cdx",
+   "intesa": "cdx",
+   "equa": "cdx",
+   "mpa": "cdx",
+   "cantiere": "cdx",
+   "tasse": "cdx",
+   "sc": "monti",
+   "udc": "monti",
+   "fli": "monti",
+   "m5s": "m5s",
+   "rc": "rc",
+   "fare": "fare"
+  },
+  "tetto": [
+   false,
+   false
+  ],
+  "eletti_at": {},
+  "coalizioni": {
+   "csx": [
+    118,
+    61
+   ],
+   "cdx": [
+    119,
+    62
+   ],
+   "monti": [
+    43,
+    17
+   ],
+   "m5s": [
+    104,
+    49
+   ],
+   "rc": [
+    0,
+    0
+   ],
+   "fare": [
+    0,
+    0
+   ]
+  },
+  "senza_premio": {
+   "csx": [
+    118,
+    61
+   ],
+   "cdx": [
+    119,
+    62
+   ],
+   "monti": [
+    43,
+    17
+   ],
+   "m5s": [
+    104,
+    49
+   ],
+   "rc": [
+    0,
+    0
+   ],
+   "fare": [
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "anno": 2018,
+  "premio": null,
+  "quote": {
+   "cdx": [
+    36.96,
+    37.45
+   ],
+   "csx": [
+    22.81,
+    22.95
+   ],
+   "m5s": [
+    32.66,
+    32.2
+   ],
+   "leu": [
+    3.39,
+    3.27
+   ],
+   "pap": [
+    1.14,
+    1.06
+   ],
+   "casapound": [
+    0.95,
+    0.86
+   ]
+  },
+  "camera": {
+   "lega": 69,
+   "fi": 57,
+   "fdi": 18,
+   "nci": 5,
+   "pd": 79,
+   "pe": 11,
+   "m5s": 132,
+   "leu": 13
+  },
+  "senato": {
+   "lega": 35,
+   "fi": 32,
+   "fdi": 8,
+   "pd": 39,
+   "pe": 3,
+   "m5s": 65,
+   "leu": 7
+  },
+  "di": {
+   "lega": "cdx",
+   "fi": "cdx",
+   "fdi": "cdx",
+   "nci": "cdx",
+   "pd": "csx",
+   "pe": "csx",
+   "insieme": "csx",
+   "cp": "csx",
+   "svp": "csx",
+   "m5s": "m5s",
+   "leu": "leu",
+   "pap": "pap",
+   "casapound": "casapound"
+  },
+  "tetto": [
+   false,
+   false
+  ],
+  "eletti_at": {},
+  "coalizioni": {
+   "cdx": [
+    149,
+    75
+   ],
+   "csx": [
+    90,
+    42
+   ],
+   "m5s": [
+    132,
+    65
+   ],
+   "leu": [
+    13,
+    7
+   ],
+   "pap": [
+    0,
+    0
+   ],
+   "casapound": [
+    0,
+    0
+   ]
+  },
+  "senza_premio": {
+   "cdx": [
+    149,
+    75
+   ],
+   "csx": [
+    90,
+    42
+   ],
+   "m5s": [
+    132,
+    65
+   ],
+   "leu": [
+    13,
+    7
+   ],
+   "pap": [
+    0,
+    0
+   ],
+   "casapound": [
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "anno": 2022,
+  "premio": "cdx",
+  "quote": {
+   "cdx": [
+    43.76,
+    43.7
+   ],
+   "csx": [
+    26.07,
+    26.01
+   ],
+   "m5s": [
+    15.41,
+    15.35
+   ],
+   "aziv": [
+    7.77,
+    7.61
+   ],
+   "italexit": [
+    1.9,
+    1.83
+   ],
+   "up": [
+    1.44,
+    1.36
+   ],
+   "isp": [
+    1.25,
+    1.16
+   ],
+   "scn": [
+    0.76,
+    0.97
+   ]
+  },
+  "camera": {
+   "fdi": 87,
+   "lega": 29,
+   "fi": 28,
+   "nm": 3,
+   "pd": 66,
+   "avs": 12,
+   "pe": 10,
+   "m5s": 53,
+   "aziv": 26
+  },
+  "senato": {
+   "fdi": 46,
+   "lega": 16,
+   "fi": 11,
+   "pd": 33,
+   "avs": 6,
+   "pe": 2,
+   "m5s": 28,
+   "aziv": 12
+  },
+  "di": {
+   "fdi": "cdx",
+   "lega": "cdx",
+   "fi": "cdx",
+   "nm": "cdx",
+   "pd": "csx",
+   "avs": "csx",
+   "pe": "csx",
+   "ic": "csx",
+   "m5s": "m5s",
+   "aziv": "aziv",
+   "italexit": "italexit",
+   "up": "up",
+   "isp": "isp",
+   "scn": "scn"
+  },
+  "tetto": [
+   true,
+   false
+  ],
+  "eletti_at": {
+   "cdx": [
+    3,
+    3
+   ]
+  },
+  "coalizioni": {
+   "cdx": [
+    217,
+    108
+   ],
+   "csx": [
+    88,
+    41
+   ],
+   "m5s": [
+    53,
+    28
+   ],
+   "aziv": [
+    26,
+    12
+   ],
+   "italexit": [
+    0,
+    0
+   ],
+   "up": [
+    0,
+    0
+   ],
+   "isp": [
+    0,
+    0
+   ],
+   "scn": [
+    0,
+    0
+   ]
+  },
+  "senza_premio": {
+   "cdx": [
+    181,
+    87
+   ],
+   "csx": [
+    107,
+    52
+   ],
+   "m5s": [
+    64,
+    37
+   ],
+   "aziv": [
+    32,
+    13
+   ],
+   "italexit": [
+    0,
+    0
+   ],
+   "up": [
+    0,
+    0
+   ],
+   "isp": [
+    0,
+    0
+   ],
+   "scn": [
+    0,
+    0
+   ]
+  }
+ }
+]
