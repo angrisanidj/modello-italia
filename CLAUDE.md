@@ -10,6 +10,7 @@ Testi, commenti e nomi in italiano. Stile e struttura vengono da `modello-franci
 - Dopo ogni modifica a js, css o html: `python scripts/versioni.py`.
 - A mano, solo se cambiano dati o metodo: `taratura.py` (errori dei sondaggi dal 2001), `regioni.py`, `risultati.py` e `ricostruisci.py` (politiche 2006-2022 con la legge di oggi), `posizioni.py verifica` (ricontrolla le citazioni; `--rete` riscarica le pagine), `comuni_istat.py`, `confini.py`, `storia.py` (accetta gli anni: `storia.py 1948 1953`).
 - Domande, documenti e posizioni stanno tutti in `dati/posizioni.json`; le fonti scartate in `dati/posizioni_scartate.json`.
+- Simboli dei partiti: `python scripts/loghi.py`, a mano. La tabella in cima dice quale file di Wikimedia Commons vale per quale lista e per quali anni; autori e licenze finiscono in `dati/loghi.json` e in fondo alle pagine. Solo licenze libere o pubblico dominio, e solo se il simbolo è quello dell'epoca: nel dubbio resta il cerchio colorato.
 - `cache/` contiene i file scaricati e resta fuori dal repository.
 
 ## Che cosa cambiare quando cambia la realtà

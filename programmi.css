@@ -1,6 +1,6 @@
 /* solo pagina dei programmi */
 .gbox .w{border-radius:6px}.griglia{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;min-width:860px}.griglia th,.griglia td{white-space:normal;text-align:center;padding:4px;border-bottom:1px solid var(--line)}
-.griglia thead th{font:600 13.5px/1.25 var(--sans);color:var(--fg);vertical-align:bottom;padding:0 4px 10px}.griglia thead th:first-child{width:250px}.griglia thead i{display:block;width:12px;height:12px;border-radius:3px;margin:0 auto 6px;background:var(--c)}
+.griglia thead th{font:600 13.5px/1.25 var(--sans);color:var(--fg);vertical-align:bottom;padding:0 4px 10px}.griglia thead th:first-child{width:250px}.griglia thead .lg{display:block;width:36px;height:36px;margin:0 auto 6px}
 .griglia tbody th{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;font-weight:600;color:var(--fg);font-size:15px;line-height:1.3;padding:8px 10px 8px 0}.griglia thead th:first-child{position:sticky;left:0;background:var(--card);z-index:1}
 .griglia .sez th{color:var(--mut);font-size:14px;padding-top:18px}
 .pos{display:grid;place-items:center;width:100%;min-height:42px;padding:0;background:none;border:0;border-radius:4px;position:relative}.pos[aria-expanded=true]{background:var(--su);box-shadow:inset 0 0 0 1px var(--line2)}
