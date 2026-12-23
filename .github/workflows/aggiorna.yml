@@ -14,7 +14,7 @@ concurrency:
 jobs:
   aggiorna:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     defaults:
       run: {shell: bash}    # con pipefail: un errore prima di una | non passa inosservato
     env:
@@ -55,3 +55,15 @@ jobs:
             { echo 'Da più di 30 ore non si riescono a leggere i sondaggi di doppiacifra. La pagina usa gli ultimi dati buoni e ogni tre ore si riprova; questo avviso si chiude da solo.'; echo; echo '```'; tail -n 15 /tmp/raccolta.txt; echo '```'; } > /tmp/avviso.md
             gh issue create --label sondaggi --assignee "${{ github.repository_owner }}" --title "Sondaggi fermi ($(date +%F))" --body-file /tmp/avviso.md
           fi
+      # per ultimo: se non riesce, pagina e avvisi sono gia' a posto e il giro risulta fallito. Senza la chiave non fa nulla
+      - name: Pannello riservato
+        if: steps.c.outputs.fase == 'attiva'
+        env:
+          MODELLO_CHIAVE: ${{ secrets.MODELLO_CHIAVE }}
+          DA_FARE: ${{ steps.c.outputs.serve == 'si' || github.event_name == 'workflow_dispatch' }}
+        run: |
+          [ -n "$MODELLO_CHIAVE" ] || { echo 'MODELLO_CHIAVE non impostata: pannello non aggiornato'; exit 0; }
+          [ "$DA_FARE" = true ] || [ ! -f riservato/dati.json ] || { echo 'gia aggiornato'; exit 0; }
+          pip install -q -r requirements.txt
+          python3 scripts/pannello.py
+          bash scripts/salva.sh "Pannello: aggiornamento $(date +%F)" riservato/dati.json

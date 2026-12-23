@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it" data-base="../"><head><meta charset="utf-8"><meta name="versione" content="6e7faffe"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0a1812"><title>Pannello</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath d='M0 0h1v3H0z' fill='%23009246'/%3E%3Cpath d='M1 0h1v3H1z' fill='%23fff'/%3E%3Cpath d='M2 0h1v3H2z' fill='%23ce2b37'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500..700&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="../comune.css?v=db3e14b9"><style>
+#porta{max-width:420px;margin:12vh auto 0}#porta label{display:block;margin-bottom:4px}#porta input{width:100%;margin-bottom:12px}
+.av{display:grid;gap:10px}.av>div{border-left:3px solid var(--c);padding:2px 0 2px 14px}.av p{margin:2px 0 0;color:var(--mut)}.av b{display:block}
+.int{--c:var(--int)}.att{--c:var(--att)}.ok{--c:var(--line2)}td.sin,th.sin{text-align:left}
+.risp{font:600 21px/1.35 var(--serif);margin:0 0 8px;max-width:38em}
+@media(max-width:560px){.lib td:first-child,.lib th:first-child{white-space:normal;min-width:130px}th,td{padding:8px 7px}.card{padding:16px}}
+</style></head><body><main>
+<form id="porta" hidden><h1>Pannello</h1><label class="m" for="ch">Chiave</label><input id="ch" type="password" autocomplete="current-password" required><button id="ap">Apri</button><p class="m" style="margin-top:12px">Questo browser la ricorderà, finché non cancelli i dati del sito.</p><p class="m" id="er" role="alert"></p></form>
+<div id="dentro" hidden>
+<header><p class="sopra">Pannello riservato</p><h1>Come sta andando il modello</h1><p class="m" id="agg"></p></header>
+<h2>Avvisi</h2><p class="m">Dicono dove guardare. Il modello non cambia mai da solo.</p><section class="card"><div class="av" id="avv"></div></section>
+<h2>La stessa previsione con altri metodi</h2><p class="m">Alleanze di oggi, legge in vigore. Cambia solo il modo di passare dai sondaggi alla stima di partenza. Chi aveva ragione lo dirà il voto.</p>
+<section class="card"><p class="risp" id="vr"></p><div id="vt"></div></section>
+<section class="card"><div class="f" style="margin-top:0"><label>Maggioranza<select id="vs"></select></label></div><div class="l" id="vl"></div><div id="vg"></div><p class="m" id="vn" style="margin-top:12px"></p></section>
+<h2>Il modello alla prova dei sondaggi nuovi</h2><p class="m">Ogni sondaggio si confronta con ciò che ci aspettavamo due settimane prima che cominciasse, già contando le abitudini dell’istituto. Dice chi anticipa meglio i sondaggi, non chi indovina il voto: se tutti gli istituti sbagliano insieme, qui non si vede.</p>
+<section class="card"><p class="risp" id="gr"></p><div id="gt"></div><p class="m" id="gn" style="margin-top:12px"></p></section>
+<section class="card"><div class="f" style="margin-top:0"><label>Lista<select id="ps"></select></label></div><div id="pg"></div><p class="m" style="margin-top:8px">Sopra lo zero la lista è andata meglio di quanto ci aspettavamo, sotto peggio. I cerchi vuoti sono fuori dal margine.</p><details><summary>I sondaggi uno per uno</summary><div id="pt"></div></details></section>
+<h2>Gli istituti</h2><p class="m">Ultimi 90 giorni. L’errore è lo scarto medio per lista da ciò che ci aspettavamo da quell’istituto. «Pende» è di quanti punti tende a dare al centrosinistra (con il M5S) più della media degli altri; con il segno meno, al centrodestra.</p><section class="card"><div id="it"></div></section>
+<h2>L’archivio delle previsioni</h2><p class="m" id="an"></p><section class="card"><div id="at"></div></section>
+<footer><button id="esci" type="button">Dimentica la chiave in questo browser</button></footer>
+</div></main><script src="../comune.js?v=ebb7f8fc"></script><script>
+// accesso: come nel pannello del modello Francia. La chiave non lascia mai il browser; si conserva un oggetto che apre il file ma da cui non si puo' rileggere
+const U=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+const importa=p=>crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
+const memoria=(modo,f)=>new Promise((ok,no)=>{const r=indexedDB.open('pannello-italia',1);r.onupgradeneeded=()=>r.result.createObjectStore('chiave');r.onerror=()=>no(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction('chiave',modo),q=f(t.objectStore('chiave'));t.oncomplete=()=>{d.close();ok(q.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}}});
+const ricorda=k=>memoria('readwrite',o=>o.put(k,'k')).catch(()=>{}),ricordata=()=>memoria('readonly',o=>o.get('k')).catch(()=>null),dimentica=()=>memoria('readwrite',o=>o.delete('k')).catch(()=>{});
+async function apri(base){
+  const j=await fetch('dati.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status==404?'manca':'file');return r.json()});
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:U(j.sale),iterations:j.giri},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const x=await crypto.subtle.decrypt({name:'AES-GCM',iv:U(j.iv)},k,U(j.dati));
+  return JSON.parse(await new Response(new Blob([x]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+const errore=(x,salvata)=>{$('porta').hidden=false;$('er').textContent=x.message=='manca'?'Il pannello non è ancora pronto: si crea al primo aggiornamento dopo l’inserimento della chiave su GitHub.':x.message=='file'?'Il pannello non è disponibile in questo momento.':x.name=='OperationError'?(salvata?'La chiave salvata in questo browser non vale più: inserisci quella nuova.':'Chiave sbagliata.'):'Non riesco ad aprire il pannello: '+x.message};
+const entra=J=>{$('ch').value='';$('er').textContent='';$('porta').hidden=true;$('dentro').hidden=false;try{mostra(J)}catch(e){console.error(e);$('agg').textContent='Una parte del pannello non si è caricata. Ricarica la pagina tra qualche minuto.'}};
+$('porta').addEventListener('submit',async e=>{e.preventDefault();$('er').textContent='Apro…';$('ap').disabled=true;let J;
+  try{const k=await importa($('ch').value.trim());J=await apri(k);await ricorda(k)}catch(x){errore(x)}
+  $('ap').disabled=false;if(J)entra(J)});
+$('esci').onclick=async()=>{await dimentica();location.reload()};
+(async()=>{const k=await ricordata();let J;if(k)try{J=await apri(k)}catch(x){if(x.name=='OperationError')await dimentica();errore(x,true);return}
+  if(J)entra(J);else $('porta').hidden=false})();
+// ---------- contenuto ----------
+const segno=(x,d=1)=>Math.abs(x)<.5/10**d?num(0,d):(x>0?'+':'−')+num(Math.abs(x),d);
+Object.assign(COL,{ufficiale:'#f3f9f5',senza:'#3fc4c0',libera:'#e070b4',ultimi:'#f3c824'});Object.assign(TRATTO,{senza:'6 4',ultimi:'3 4'});
+const CORTI={ufficiale:'Ufficiale',senza:'Senza corr.',libera:'Corr. libera',ultimi:'Ultimi 5'};
+function mostra(J){
+  const A=J.archivio,H=A.storia,ult=H.at(-1),V=ult.var;let ora=new Date(J.ora);
+  $('agg').textContent=`Previsione del ${lungo(J.data)}. Pannello aggiornato il ${ora.toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}.`;
+  $('avv').replaceChildren(...(J.avvisi.length?J.avvisi:[{livello:'ok',titolo:'Niente da segnalare',testo:'Nessun controllo ha superato le soglie.'}]).map(a=>{const d=el('div',null,a.livello);d.append(el('b',a.titolo),el('p',a.testo));return d}));
+  // varianti
+  const S=Object.keys(V).map(k=>V[k].p[1]),C=Object.keys(V).map(k=>V[k].p[0]),da=(v)=>`da ${su100(Math.min(...v))} a ${su100(Math.max(...v))}`;
+  $('vr').textContent=`Secondo il metodo, la maggioranza va al centrosinistra ${da(S)} volte su 100 e al centrodestra ${da(C)}.`;
+  tabella($('vt'),['Metodo','Centrosinistra','Centrodestra','Nessuna','Voti csx','Voti cdx','M5S','PD','FdI'],Object.entries(V).map(([k,v])=>[J.varianti[k],su100(v.p[1]),su100(v.p[0]),su100(v.p[2]),num(v.v[1]),num(v.v[0]),...['m5s','pd','fdi'].map(l=>v.liste[l]==null?'–':num(v.liste[l]))]),'lib');
+  scelta($('vs'),[['1','al centrosinistra'],['0','al centrodestra'],['2','a nessuno']],'1');
+  $('vl').replaceChildren(...Object.keys(J.varianti).map(k=>{const s=el('span',J.varianti[k]);s.style.setProperty('--c',COL[k]);return s}));
+  const gv=()=>linee($('vg'),H.map(r=>r.data),Object.fromEntries(Object.keys(J.varianti).map(k=>[k,H.map(r=>r.var[k]?.p[+$('vs').value]??null)])),CORTI,{min:0,max:100,dec:0});
+  const ric=H.filter(r=>r.ric).at(-1);$('vn').textContent=ric?`I punti fino al ${lungo(ric.data)} sono ricostruiti, uno a settimana, con i soli sondaggi noti a quella data ma con le regole di oggi, scelte dopo.`:'';
+  // giudizio
+  const G=J.giudizio,m=G.metodi.find(x=>x.id==G.migliore);
+  $('gr').textContent=!G.sondaggi||G.stato=='pochi'?`Ancora pochi sondaggi per dire quale metodo li anticipa meglio: ${G.sondaggi}, ne servono almeno ${G.minimo[0]} su ${G.minimo[1]} settimane.`:G.stato=='altro'?`«${m.nome}» anticipa i sondaggi meglio della nostra stima, più di quanto spieghi il caso.`:G.stato=='stima'?'La nostra stima anticipa i sondaggi meglio degli altri metodi, più di quanto spieghi il caso.':'Finora nessun metodo anticipa i sondaggi meglio degli altri: le differenze rientrano nel caso.';
+  if(G.sondaggi){tabella($('gt'),['Metodo','Errore medio','Differenza','Margine del caso','Fa meglio in'],G.metodi.map((x,i)=>[x.nome,num(x.errore,2),i?segno(x.differenza,2):'–',i?'±'+num(x.margine,2):'–',i?`${x.meglio} su ${G.sondaggi}`:'–']),'lib');
+    $('gn').textContent=`Punti per lista, tra le liste sopra il 3%, su ${G.sondaggi} sondaggi dal ${lungo(G.dal)}${G.ricostruiti?`; ${G.ricostruiti==G.sondaggi?'tutti':G.ricostruiti} con attese ricostruite dopo`:''}. Nel nostro margine al 90% sono caduti ${num(G.dentro,0)} valori su 100${G.dentro>95?': più del previsto, perché i sondaggi si somigliano più di quanto il caso permetterebbe. Non vuol dire che siano più vicini al voto':''}. La correzione per gli errori passati qui non c’è, perché serve a prevedere il voto e non i sondaggi.`}
+  // lista per lista
+  const Y=A.verifica,L=Object.keys(P).filter(l=>Y.some(r=>r.y[l]));scelta($('ps'),L.map(l=>[l,P[l][0]]),L[0]);
+  const punti=()=>{const l=$('ps').value,v=Y.filter(r=>r.y[l]).map(r=>{const y=r.y[l];return{r,o:y[0],a:y[1],d:y[0]-y[1],fuori:Math.abs(y[0]-y[1])>1.645*y.at(-1)}}),box=$('pg'),W=larga(box),Z=230,sx=34,t=v.map(x=>+new Date(x.r.al+'T12:00')),mx=Math.max(2,Math.ceil(Math.max(...v.map(x=>Math.abs(x.d))))),X=q=>sx+(q-t[0])/Math.max(1,t.at(-1)-t[0])*(W-sx-12),T=d=>12+(1-(d+mx)/2/mx)*(Z-40),s=sv('svg',{viewBox:`0 0 ${W} ${Z}`,role:'img','aria-label':'Scarto tra sondaggi e attese. I valori sono nella tabella.'}),g=el('div',null,'g');
+    [-mx,0,mx].forEach(d=>s.append(sv('line',{x1:sx,x2:W-6,y1:T(d),y2:T(d),stroke:d?'var(--line)':'var(--line2)'}),sv('text',{x:sx-6,y:T(d)+4,'text-anchor':'end'},d?segno(d,0):'0')));
+    const n=W<500?3:5;for(let i=0;i<n;i++){const q=t[0]+i*(t.at(-1)-t[0])/(n-1);s.append(sv('text',{x:X(q),y:Z-6,'text-anchor':i==0?'start':i==n-1?'end':'middle'},gm(new Date(q).toISOString().slice(0,10))))}
+    v.forEach((x,i)=>{const c=sv('circle',{cx:X(t[i]),cy:T(x.d),r:5,fill:x.fuori?'var(--card)':colore(l),stroke:colore(l),'stroke-width':2,'fill-opacity':x.fuori?1:.7});tocca(c,e=>fumetto(g,e,[x.r.ist,`chiuso il ${lungo(x.r.al)}`,`sondaggio ${num(x.o)}%, atteso ${num(x.a)}%`],null),()=>via(g));s.append(c)});
+    g.append(s);box.replaceChildren(g);const b=$('pt');b.replaceChildren();tabella(b,['Chiuso il','Istituto','Sondaggio','Atteso','Scarto'],v.slice().reverse().map(x=>[gm(x.r.al),x.r.ist,num(x.o),num(x.a),segno(x.d)+(x.fuori?' *':'')]),'t2');b.append(el('p','* fuori dal margine','m'))};
+  tabella($('it'),['Istituto','Sondaggi','Errore','Pende'],J.istituti.map(x=>[x.nome,x.sondaggi,num(x.errore,2),x.pende==null?'–':segno(x.pende)]));
+  $('an').textContent=`${H.length} date. Dopo il voto servirà a confrontare quello che il modello diceva con il risultato.`;
+  tabella($('at'),['Data','Centrosinistra','Centrodestra','Nessuna','Voti csx','Voti cdx'],H.slice().reverse().map(r=>{const u=r.var.ufficiale;return[gm(r.data,{day:'numeric',month:'short',year:'numeric'})+(r.ric?' (ricostruita)':''),su100(u.p[1]),su100(u.p[0]),su100(u.p[2]),num(u.v[1]),num(u.v[0])]}));
+  gv();punti();$('vs').onchange=gv;$('ps').onchange=punti;let w=innerWidth,f;addEventListener('resize',()=>{if(innerWidth==w)return;w=innerWidth;clearTimeout(f);f=setTimeout(()=>{gv();punti()},150)})}
+</script></body></html>

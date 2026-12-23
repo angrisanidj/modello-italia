@@ -251,6 +251,20 @@
     "libero": true
    }
   ],
+  "Blocco Nazionale": [
+   {
+    "file": "blocco-nazionale.webp",
+    "v": "b8731369",
+    "dal": 1948,
+    "al": 1948,
+    "oggi": false,
+    "autore": "autore non indicato",
+    "licenza": "pubblico dominio",
+    "licenza_url": "",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Blocco_Nazionale.jpg",
+    "libero": true
+   }
+  ],
   "Partito Socialdemocratico (PSDI)": [
    {
     "file": "logo-of-the-psdi-1948-1966-1969-1983.webp",
@@ -514,7 +528,7 @@
    {
     "file": "democrazia-proletaria.webp",
     "v": "e0bcae6b",
-    "dal": 1983,
+    "dal": 1976,
     "al": 1987,
     "oggi": false,
     "autore": "Linea Libera",
@@ -542,7 +556,7 @@
    {
     "file": "partito-pensionati.webp",
     "v": "a070aacf",
-    "dal": 2006,
+    "dal": 1992,
     "al": 2006,
     "oggi": false,
     "autore": "Bruce The Deus",
@@ -686,6 +700,18 @@
     "licenza_url": "",
     "pagina": "https://commons.wikimedia.org/wiki/File:Biancofiore_CCD_CDU.svg",
     "libero": true
+   },
+   {
+    "file": "ccd-cdu-1996-m.webp",
+    "v": "cfba1b5d",
+    "dal": 1996,
+    "al": 1996,
+    "oggi": false,
+    "autore": "autore non indicato",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "",
+    "libero": false
    }
   ],
   "Democrazia Europea": [
@@ -852,6 +878,20 @@
     "licenza_url": "",
     "pagina": "https://commons.wikimedia.org/wiki/File:Sud_chiama_Nord.png",
     "libero": true
+   }
+  ],
+  "Partito Monarchico Popolare": [
+   {
+    "file": "en-partito-monarchico-popolare-emblem-m.webp",
+    "v": "8c5cbe86",
+    "dal": 1958,
+    "al": 1958,
+    "oggi": false,
+    "autore": "Wikipedia in inglese",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://en.wikipedia.org/wiki/File:Partito_Monarchico_Popolare_(emblem).png",
+    "libero": false
    }
   ],
   "Fratelli d’Italia": [
@@ -1111,6 +1151,18 @@
   ],
   "Verdi": [
    {
+    "file": "it-lista-verde-italia-1986-1990-m.webp",
+    "v": "ecde6c8b",
+    "dal": 1987,
+    "al": 1987,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Lista_verde_(Italia,1986-1990).svg",
+    "libero": false
+   },
+   {
     "file": "it-verdi-politica-m.webp",
     "v": "ec987137",
     "dal": 1992,
@@ -1140,7 +1192,7 @@
     "file": "it-partito-radicale-m.webp",
     "v": "a1262418",
     "dal": 1976,
-    "al": 1983,
+    "al": 1987,
     "oggi": false,
     "autore": "Wikipedia in italiano",
     "licenza": "marchio del partito",
@@ -1174,6 +1226,18 @@
     "pagina": "https://it.wikipedia.org/wiki/File:Lista_Emma_Bonino_-_Simbolo_(Italia,_2001).png",
     "libero": false,
     "nota": "Lista Emma Bonino"
+   },
+   {
+    "file": "lista-pannella-sgarbi-1996-m.webp",
+    "v": "2b202807",
+    "dal": 1996,
+    "al": 1996,
+    "oggi": false,
+    "autore": "autore non indicato",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "",
+    "libero": false
    }
   ],
   "La Rete": [
@@ -1369,6 +1433,48 @@
     "licenza": "marchio del partito",
     "licenza_url": "",
     "pagina": "https://it.wikipedia.org/wiki/File:Logo_Fare_per_fermare_il_declino.png",
+    "libero": false
+   }
+  ],
+  "Partito Nazionale Monarchico": [
+   {
+    "file": "stella-e-corona-m.webp",
+    "v": "8d6acdb2",
+    "dal": 1948,
+    "al": 1958,
+    "oggi": false,
+    "autore": "autore non indicato",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "",
+    "libero": false
+   }
+  ],
+  "Monarchici (PDIUM)": [
+   {
+    "file": "stella-e-corona-m.webp",
+    "v": "8d6acdb2",
+    "dal": 1963,
+    "al": 1968,
+    "oggi": false,
+    "autore": "autore non indicato",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "",
+    "libero": false
+   }
+  ],
+  "Il Girasole": [
+   {
+    "file": "il-girasole-2001-m.webp",
+    "v": "6f50b8f3",
+    "dal": 2001,
+    "al": 2001,
+    "oggi": false,
+    "autore": "autore non indicato",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "",
     "libero": false
    }
   ]

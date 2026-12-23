@@ -13,11 +13,12 @@ const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElemen
 const sv=(t,a,x)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
 // simboli dei partiti (dati/loghi.json, preparato da scripts/loghi.py): dal nome della lista e dall'anno al file. Dove manca un simbolo
 // sicuro resta un cerchio del colore della lista: mai il simbolo di un altro partito o di un'altra epoca
-let LOGHI={};const caricaLoghi=fetch('dati/loghi.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{loghi:{}}).then(j=>LOGHI=j.loghi).catch(()=>{});
+const BASE=document.documentElement.dataset.base||'';   // il pannello riservato sta in una cartella sua
+let LOGHI={};const caricaLoghi=fetch(BASE+'dati/loghi.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{loghi:{}}).then(j=>LOGHI=j.loghi).catch(()=>{});
 function logo(nome,c,anno){const l=(LOGHI[nome]||[]).find(x=>anno?anno>=x.dal&&anno<=x.al:x.oggi),v=el('i',null,'lg vuoto');v.style.setProperty('--c',c);if(!l)return v;
-  const i=el('img',null,'lg');i.alt='';i.width=i.height=28;i.onerror=()=>i.replaceWith(v);i.src=`immagini/loghi/${l.file}?v=${l.v}`;return i}
+  const i=el('img',null,'lg');i.alt='';i.width=i.height=28;i.onerror=()=>i.replaceWith(v);i.src=`${BASE}immagini/loghi/${l.file}?v=${l.v}`;return i}
 function crediti(box,scegli){const f=new Map();Object.entries(LOGHI).forEach(([n,a])=>a.filter(scegli).forEach(x=>f.set(x.file,[n,x])));
-  box.replaceChildren(...[...f.values()].sort((a,b)=>b[1].libero-a[1].libero||a[0].localeCompare(b[0],'it')).map(([n,x])=>{const l=el('li',`${n}${x.nota?` (${x.nota})`:''}: `),a=el('a',x.autore);a.href=x.pagina;l.append(a,', ');const z=el(x.licenza_url?'a':'span',x.licenza);if(x.licenza_url)z.href=x.licenza_url;l.append(z);return l}))}
+  box.replaceChildren(...[...f.values()].sort((a,b)=>b[1].libero-a[1].libero||a[0].localeCompare(b[0],'it')).map(([n,x])=>{const l=el('li',`${n}${x.nota?` (${x.nota})`:''}: `),a=el(x.pagina?'a':'span',x.autore);if(x.pagina)a.href=x.pagina;l.append(a,', ');const z=el(x.licenza_url?'a':'span',x.licenza);if(x.licenza_url)z.href=x.licenza_url;l.append(z);return l}))}
 const num=(x,d=1)=>Number(x).toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'});const mil=x=>Number(x).toLocaleString('it-IT',{useGrouping:'always'});   // 'always': in italiano Intl non mette il punto nei numeri di quattro cifre (1414)
 const gm=(d,o={day:'numeric',month:'short'})=>new Date(d+'T12:00').toLocaleDateString('it-IT',o).replace(/^1 /,'1º '),lungo=d=>gm(d,{day:'numeric',month:'long',year:'numeric'});
 const pre=(p,d)=>/^(8|11) /.test(d)?({al:"all’",dal:"dall’",Dal:"Dall’",del:"dell’",il:"l’"})[p]+d:p+' '+d;        // al 7, all'8

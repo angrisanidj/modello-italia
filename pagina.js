@@ -29,8 +29,15 @@ function campo(R){
   $('csc').textContent=`${J.scenari.scenari[S.sc].nome} · ${S.le=='180-2026'?'legge in vigore':'senza premio'} · ${S.qu=='oggi'?'se si votasse oggi':'voto il '+lungo(dataDi(S.qu))}`;
   $('cat').textContent=n>=60?`In ${su(n)} su 100 nessuna coalizione ha la maggioranza in tutte e due le Camere. Il ${primo} ce la fa in ${m}, il ${altro} in ${q}.`:Math.abs(a-b)<=6?`Testa a testa: il ${primo} ha la maggioranza in ${su(m)} su 100, il ${altro} in ${q}. In ${n} non ce l’ha nessuno.`:`Il ${primo} è avanti: ha la maggioranza in ${su(m)} su 100. Il ${altro} ce l’ha in ${q}, nessuno in ${n}.`}
 
+// quanto conta la data: la stessa ipotesi con un'altra data del voto. Senza questa riga, quando i numeri arrotondati coincidono, sembra che il comando non funzioni
+function effettoData(R){
+  const k=S.qu=='voto'?(J.giorni.scadenza!=null?'scadenza':'oggi'):'voto',A=J.risultati[`${S.sc}|${S.le}|${k}`],n=$('cdata');if(!A||!J.giorni[k]&&k!='oggi'){n.textContent='';return}
+  const t=r=>{const g=conta(r);return['csx','cdx','nessuno'].map(c=>g[c].length)},a=t(R),b=t(A),f=r=>`${num(r.coalizioni.cdx.voti[1])}–${num(r.coalizioni.cdx.voti[2])}%`,uguali=Math.max(...a.map((x,i)=>Math.abs(x-b[i])))<2;
+  const elenco=`${b[0]} per il centrosinistra, ${b[1]} per il centrodestra, ${b[2]} senza maggioranza`;
+  n.textContent=`${k=='oggi'?'Se si votasse oggi':`Con il voto ${pre('il',lungo(dataDi(k)))}`} i numeri sarebbero ${uguali?'quasi gli stessi: ':''}${elenco}. Più il voto è lontano, più i sondaggi possono sbagliare, ${uguali?'ma in tutte e due le direzioni: cambia la forchetta dei voti più del risultato':'e il vantaggio di oggi conta meno'} (centrodestra ${f(A)}, invece di ${f(R)}).`}
+
 function previsione(){
-  const R=ora(),sce=J.scenari.scenari[S.sc],K=Object.keys(R.coalizioni);campo(R);fatti();tappe();mettiAllaProva();andamento();prova();
+  const R=ora(),sce=J.scenari.scenari[S.sc],K=Object.keys(R.coalizioni);campo(R);effettoData(R);fatti();tappe();mettiAllaProva();andamento();prova();
   $('scn').textContent=sce.testo;
   const forc=(id,campo,max,riga,passo)=>forchette($(id),K.filter(k=>R.coalizioni[k][campo]&&k!='altri').map(k=>{const v=R.coalizioni[k][campo];return{nome:B[k]?.[0]=='Movimento 5 Stelle'?'M5S':B[k]?.[0]=='Futuro Nazionale'?'Futuro Naz.':blocco(k),c:colore(k),min90:v[1],max90:v[2],mediana:v[0],fumetto:[blocco(k),`in media ${num(v[0],campo=='voti'?1:0)}`,`nove volte su dieci: da ${num(v[1],campo=='voti'?1:0)} a ${num(v[2],campo=='voti'?1:0)}`]}}),{min:0,max,riga,passo});
   forc('cv','voti',60,S.le=='180-2026'?42:null,20);forc('cc','camera',250,201,50);forc('cs','senato',125,101,25);
