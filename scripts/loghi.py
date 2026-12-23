@@ -47,6 +47,33 @@ T=[('Movimento 5 Stelle','MoVimento 5 Stelle logo.png',2013,2013,0),('Movimento 
 ('Sinistra Ecologia Libertà','it:Sinistra Ecologia Libertà.svg',2013,2013,0),('Rivoluzione Civile','it:Rivoluzione Civile.svg',2013,2013,0),('Fare per Fermare il Declino','it:Logo Fare per fermare il declino.png',2013,2013,0)]
 # simboli forniti da Daniele, in immagini/loghi/originali: di questi non conosciamo un file su Commons o Wikipedia
 PROPRI=[('Partito Nazionale Monarchico','stella-e-corona.png',1948,1958),('Monarchici (PDIUM)','stella-e-corona.png',1963,1968),('Lista Pannella','lista-pannella-sgarbi-1996.png',1996,1996),('CCD-CDU','ccd-cdu-1996.png',1996,1996),('Il Girasole','il-girasole-2001.png',2001,2001)]
+# contrassegni ufficiali visti nell'archivio storico delle elezioni del Ministero dell'Interno (elezionistorico.interno.gov.it), abbinati alle liste per numero di voti; ritagliati in originali/ministero
+MINISTERO=[('Südtiroler Volkspartei', 'sudtiroler-volkspartei-1948.png', 1948, 1948), ('Südtiroler Volkspartei', 'sudtiroler-volkspartei-1953.png', 1953, 1992), ('Südtiroler Volkspartei', 'sudtiroler-volkspartei-1994.png', 1994, 1994),
+    ('Südtiroler Volkspartei', 'sudtiroler-volkspartei-2001.png', 2001, 2001), ('Südtiroler Volkspartei', 'sudtiroler-volkspartei-2006.png', 2006, 2006), ('Südtiroler Volkspartei', 'sudtiroler-volkspartei-2008.png', 2008, 2008),
+    ('Südtiroler Volkspartei', 'sudtiroler-volkspartei-2013.png', 2013, 2013), ('Südtiroler Volkspartei', 'sudtiroler-volkspartei-2018.png', 2018, 2018), ('Südtiroler Volkspartei', 'sudtiroler-volkspartei-2022.png', 2022, 2022),
+    ('SVP con il centrosinistra', 'svp-con-il-centrosinistra-1996.png', 1996, 1996), ('SVP con il centrosinistra', 'svp-con-il-centrosinistra-2001.png', 2001, 2001), ('Partito dei Contadini', 'partito-dei-contadini-1948.png', 1948, 1948),
+    ('Unione Socialista Indipendente', 'unione-socialista-indipendente-1953.png', 1953, 1953), ('Unità Popolare', 'unita-popolare-1953.png', 1953, 1953), ('Alleanza Democratica Nazionale', 'alleanza-democratica-nazionale-1953.png', 1953, 1953),
+    ('PRI-Radicali', 'pri-radicali-1958.png', 1958, 1958), ('Comunità', 'comunita-1958.png', 1958, 1958), ('Il Manifesto', 'il-manifesto-1972.png', 1972, 1972),
+    ('Nuova Sinistra Unita', 'nuova-sinistra-unita-1979.png', 1979, 1979), ('Democrazia Nazionale', 'democrazia-nazionale-1979.png', 1979, 1979), ('Partito Pensionati', 'partito-pensionati-1983.png', 1983, 1983),
+    ('Liga Veneta', 'liga-veneta-1987.png', 1987, 1987), ('Lega Nord', 'lega-nord-1987.png', 1987, 1987), ('Lega Nord', 'lega-nord-1992.png', 1992, 1992),
+    ('Lega Nord', 'lega-nord-1994.png', 1994, 1994), ('Lega Nord', 'lega-nord-1996.png', 1996, 1996), ('Partito Sardo d’Azione', 'partito-sardo-d-azione-1987.png', 1987, 1987),
+    ('Lista Pannella', 'lista-pannella-1992.png', 1992, 1992), ('Lista Referendum', 'lista-referendum-1992.png', 1992, 1992), ('Cpa', 'cpa-1992.png', 1992, 1992),
+    ('Socialdemocrazia', 'socialdemocrazia-1994.png', 1994, 1994), ('Socialista', 'socialista-1996.png', 1996, 1996), ('Comunisti Italiani', 'comunisti-italiani-2001.png', 2001, 2001),
+    ('Nuovo PSI', 'nuovo-psi-2001.png', 2001, 2001), ('Nuovo PSI', 'nuovo-psi-2006.png', 2006, 2006), ('Alternativa Sociale Mussolini', 'alternativa-sociale-mussolini-2006.png', 2006, 2006),
+    ('Fiamma Tricolore', 'fiamma-tricolore-2006.png', 2006, 2006), ('I Socialisti', 'i-socialisti-2006.png', 2006, 2006), ('Partito Socialista', 'partito-socialista-2008.png', 2008, 2008),
+    ('Partito Comunista dei Lavoratori', 'partito-comunista-dei-lavoratori-2008.png', 2008, 2008), ('Sinistra Critica', 'sinistra-critica-2008.png', 2008, 2008), ('La Destra', 'la-destra-2013.png', 2013, 2013),
+    ('Centro Democratico', 'centro-democratico-2013.png', 2013, 2013), ('Futuro e Liberta’', 'futuro-e-liberta-2013.png', 2013, 2013), ('Grande Sud - Mpa', 'grande-sud-mpa-2013.png', 2013, 2013),
+    ('Grande Sud', 'grande-sud-2013.png', 2013, 2013), ('Il Megafono', 'il-megafono-2013.png', 2013, 2013), ('CasaPound', 'casapound-2018.png', 2018, 2018),
+    ('Il Popolo della Famiglia', 'il-popolo-della-famiglia-2018.png', 2018, 2018), ('Italia Europa Insieme', 'italia-europa-insieme-2018.png', 2018, 2018), ('Civica Popolare Lorenzin', 'civica-popolare-lorenzin-2018.png', 2018, 2018),
+    ('Italia Agli Italiani', 'italia-agli-italiani-2018.png', 2018, 2018), ('Noi con l’Italia / Noi Moderati', 'noi-con-l-italia-noi-moderati-2022.png', 2022, 2022), ('Sud chiama Nord', 'sud-chiama-nord-2022.png', 2022, 2022),
+    ('Vita', 'vita-2022.png', 2022, 2022), ('Impegno Civico', 'impegno-civico-2022.png', 2022, 2022), ('Unità Socialista-PRI', 'unita-socialista-pri-1948.png', 1948, 1948),
+    ('MSI-Monarchici', 'msi-monarchici-1958.png', 1958, 1958), ('MSI-Monarchici', 'msi-monarchici-1963.png', 1963, 1963), ('MSI-Monarchici', 'msi-monarchici-1968.png', 1968, 1968),
+    ('PCI-PSI', 'pci-psi-1958.png', 1958, 1958), ('DC-PRI', 'dc-pri-1963.png', 1963, 1963), ('PCI-PSIUP', 'pci-psiup-1968.png', 1968, 1972),
+    ('PCI-PSIUP-Partito Sardo d’Azione', 'pci-psiup-partito-sardo-d-azione-1972.png', 1972, 1972), ('PLI-PRI-PSDI', 'pli-pri-psdi-1976.png', 1976, 1983), ('PLI-PRI', 'pli-pri-1983.png', 1983, 1983),
+    ('PSI-PSDI-Radicali', 'psi-psdi-radicali-1987.png', 1987, 1987), ('Per la Calabria', 'per-la-calabria-1992.png', 1992, 1992), ('La Lega CAS-Pens.', 'la-lega-cas-pens-1992.png', 1992, 1992),
+    ('Polo delle Libertà', 'polo-delle-liberta-1994.png', 1994, 1994), ('Lega Alpina Lumbarda', 'lega-alpina-lumbarda-1994.png', 1994, 1994), ('Fi-Ccd', 'fi-ccd-1994.png', 1994, 1994),
+    ('Progressisti (Rifondazione)', 'progressisti-rifondazione-1996.png', 1996, 1996), ('L’Ulivo-Partito Sardo d’Azione', 'l-ulivo-partito-sardo-d-azione-1996.png', 1996, 1996), ('Alleanza Lombarda Autonomia', 'alleanza-lombarda-autonomia-2001.png', 2001, 2001),
+    ('Liga Fronte Veneto', 'liga-fronte-veneto-2001.png', 2001, 2001)]
 PIENI={'LpSP Political Logo.png','Blocco Nazionale.jpg'}                                   # rettangolari per scelta del partito: niente fondo bianco tondo
 AUTORI={'PartitoDemocratico logo.png':'Nicola Storto','Forza Italia - Electoral logo (Italy, 1994).svg':'Cesare Priori, vettoriale di Bruce The Deus'}   # dove il testo di Commons e' confuso
 LIBERE=re.compile(r'^(Public domain|CC0|CC BY(-SA)? [\d.]+)$')
@@ -108,8 +135,12 @@ def main():
         else:im=im.crop((2,2,im.width-2,im.height-2));m=Image.new('L',(im.width*4,im.height*4),0);ImageDraw.Draw(m).ellipse((4,4,m.width-5,m.height-5),fill=255);im.putalpha(m.resize(im.size,Image.LANCZOS))
         im.resize((LATO,LATO),Image.LANCZOS).save(OUT/f,'WEBP',quality=88,method=6);v=hashlib.sha256((OUT/f).read_bytes()).hexdigest()[:8];file[f]=(f,v)
         L.setdefault(l,[]).append(dict(file=f,v=v,dal=dal,al=al,oggi=False,autore='autore non indicato',licenza='marchio del partito',licenza_url='',pagina='',libero=False))
+    for l,n,dal,al in MINISTERO:
+        f='min-'+n[:-4]+'.webp';Image.open(OUT/'originali'/'ministero'/n).resize((LATO,LATO),Image.LANCZOS).save(OUT/f,'WEBP',quality=88,method=6);v=hashlib.sha256((OUT/f).read_bytes()).hexdigest()[:8];file[f]=(f,v)
+        assert not any(x['dal']<=al and dal<=x['al'] for x in L.get(l,[])),(l,dal)
+        L.setdefault(l,[]).append(dict(file=f,v=v,dal=dal,al=al,oggi=False,autore='archivio del Ministero dell’Interno',licenza='marchio del partito',licenza_url='',pagina='https://elezionistorico.interno.gov.it/',libero=False))
     for v in OUT.glob('*.webp'):
         if v.name not in {f for f,_ in file.values()}:v.unlink()
-    (R/'dati'/'loghi.json').write_text(json.dumps(dict(fonte='Wikimedia Commons e Wikipedia',loghi=L),ensure_ascii=False,indent=1),'utf-8',newline='\n')
+    (R/'dati'/'loghi.json').write_text(json.dumps(dict(fonte='Wikimedia Commons, Wikipedia e archivio elettorale del Ministero dell’Interno',loghi=L),ensure_ascii=False,indent=1),'utf-8',newline='\n')
     print(len(file),'simboli per',len(L),'liste;',round(sum(v.stat().st_size for v in OUT.glob('*.webp'))/1024),'KB')
 if __name__=='__main__':main()

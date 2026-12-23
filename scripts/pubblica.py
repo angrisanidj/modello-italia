@@ -19,7 +19,7 @@ def main():
     # l'effetto dei partiti in ascesa: sondaggi, nostra stima e risultato in quattro casi, a 16 e a 150 giorni; e gli scarti da provare con «metti alla prova»
     er={(r['lista'],r['data'][:4],int(r['giorni'])):r for r in righe('errori_storici.csv')};casi=[('m5s','2013'),('m5s','2018'),('m5s','2022'),('fdi','2022')]
     prova['ascesa']=[dict(l=l,anno=a,**{f'g{g}':[float(er[l,a,g][k]) for k in('curva','media')] for g in(150,16)},v=float(er[l,a,16]['risultato'])) for l,a in casi]
-    prova['regole']=CF['regole'];simula=dict(V['prova'],partenza=V['partenza'],esempi=[[l,a,round(2*(float(er[l,a,150]['risultato'])-float(er[l,a,150]['media'])))/2] for l,a in(('m5s','2018'),('fdi','2022'))])
+    prova['regole']=CF['regole'];prova['altri']=j('metodi.json');simula=dict(V['prova'],partenza=V['partenza'],esempi=[[l,a,round(2*(float(er[l,a,150]['risultato'])-float(er[l,a,150]['media'])))/2] for l,a in(('m5s','2018'),('fdi','2022'))])
     ist={}
     for r in righe('effetti_istituto.csv'):
         if int(r['sondaggi'])>=5:ist.setdefault(r['istituto'],{})[r['partito']]=[float(r['effetto']),float(r['errore']),int(r['sondaggi'])]

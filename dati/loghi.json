@@ -1,5 +1,5 @@
 {
- "fonte": "Wikimedia Commons e Wikipedia",
+ "fonte": "Wikimedia Commons, Wikipedia e archivio elettorale del Ministero dell’Interno",
  "loghi": {
   "Movimento 5 Stelle": [
    {
@@ -167,6 +167,18 @@
     "licenza_url": "",
     "pagina": "https://commons.wikimedia.org/wiki/File:Logo_Noi_con_l%27Italia.svg",
     "libero": true
+   },
+   {
+    "file": "min-noi-con-l-italia-noi-moderati-2022.webp",
+    "v": "950cac45",
+    "dal": 2022,
+    "al": 2022,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
    }
   ],
   "Azione": [
@@ -564,6 +576,18 @@
     "licenza_url": "",
     "pagina": "https://commons.wikimedia.org/wiki/File:Partito_pensionati.svg",
     "libero": true
+   },
+   {
+    "file": "min-partito-pensionati-1983.webp",
+    "v": "e904aedc",
+    "dal": 1983,
+    "al": 1983,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
    }
   ],
   "Rifondazione Comunista": [
@@ -754,6 +778,18 @@
     "licenza_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "pagina": "https://commons.wikimedia.org/wiki/File:PdCI_2004.png",
     "libero": true
+   },
+   {
+    "file": "min-comunisti-italiani-2001.webp",
+    "v": "6458255a",
+    "dal": 2001,
+    "al": 2001,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
    }
   ],
   "UDC": [
@@ -890,6 +926,18 @@
     "licenza_url": "",
     "pagina": "https://commons.wikimedia.org/wiki/File:Sud_chiama_Nord.png",
     "libero": true
+   },
+   {
+    "file": "min-sud-chiama-nord-2022.webp",
+    "v": "f45a91a6",
+    "dal": 2022,
+    "al": 2022,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
    }
   ],
   "Partito Monarchico Popolare": [
@@ -1121,6 +1169,54 @@
     "licenza_url": "",
     "pagina": "https://it.wikipedia.org/wiki/File:Lega_Nord.svg",
     "libero": false
+   },
+   {
+    "file": "min-lega-nord-1987.webp",
+    "v": "b675a595",
+    "dal": 1987,
+    "al": 1987,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   },
+   {
+    "file": "min-lega-nord-1992.webp",
+    "v": "6597baf4",
+    "dal": 1992,
+    "al": 1992,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   },
+   {
+    "file": "min-lega-nord-1994.webp",
+    "v": "697d7d78",
+    "dal": 1994,
+    "al": 1994,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   },
+   {
+    "file": "min-lega-nord-1996.webp",
+    "v": "b492df3e",
+    "dal": 1996,
+    "al": 1996,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
    }
   ],
   "Italia dei Valori": [
@@ -1250,6 +1346,18 @@
     "licenza_url": "",
     "pagina": "",
     "libero": false
+   },
+   {
+    "file": "min-lista-pannella-1992.webp",
+    "v": "a2ec5772",
+    "dal": 1992,
+    "al": 1992,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
    }
   ],
   "La Rete": [
@@ -1320,6 +1428,18 @@
     "licenza_url": "",
     "pagina": "https://it.wikipedia.org/wiki/File:Fiamma_Tricolore_(1995).png",
     "libero": false
+   },
+   {
+    "file": "min-fiamma-tricolore-2006.webp",
+    "v": "526b976e",
+    "dal": 2006,
+    "al": 2006,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
    }
   ],
   "La Rosa nel Pugno": [
@@ -1389,6 +1509,18 @@
     "licenza": "marchio del partito",
     "licenza_url": "",
     "pagina": "https://it.wikipedia.org/wiki/File:La_Destra.PNG",
+    "libero": false
+   },
+   {
+    "file": "min-la-destra-2013.webp",
+    "v": "2c12447c",
+    "dal": 2013,
+    "al": 2013,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
     "libero": false
    }
   ],
@@ -1487,6 +1619,892 @@
     "licenza": "marchio del partito",
     "licenza_url": "",
     "pagina": "",
+    "libero": false
+   }
+  ],
+  "Südtiroler Volkspartei": [
+   {
+    "file": "min-sudtiroler-volkspartei-1948.webp",
+    "v": "d62c9115",
+    "dal": 1948,
+    "al": 1948,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   },
+   {
+    "file": "min-sudtiroler-volkspartei-1953.webp",
+    "v": "811652c8",
+    "dal": 1953,
+    "al": 1992,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   },
+   {
+    "file": "min-sudtiroler-volkspartei-1994.webp",
+    "v": "5594c41b",
+    "dal": 1994,
+    "al": 1994,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   },
+   {
+    "file": "min-sudtiroler-volkspartei-2001.webp",
+    "v": "d2e755f5",
+    "dal": 2001,
+    "al": 2001,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   },
+   {
+    "file": "min-sudtiroler-volkspartei-2006.webp",
+    "v": "f77fee93",
+    "dal": 2006,
+    "al": 2006,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   },
+   {
+    "file": "min-sudtiroler-volkspartei-2008.webp",
+    "v": "8e1c05ce",
+    "dal": 2008,
+    "al": 2008,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   },
+   {
+    "file": "min-sudtiroler-volkspartei-2013.webp",
+    "v": "b552ab63",
+    "dal": 2013,
+    "al": 2013,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   },
+   {
+    "file": "min-sudtiroler-volkspartei-2018.webp",
+    "v": "b1ffd7e8",
+    "dal": 2018,
+    "al": 2018,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   },
+   {
+    "file": "min-sudtiroler-volkspartei-2022.webp",
+    "v": "0cde1e7c",
+    "dal": 2022,
+    "al": 2022,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "SVP con il centrosinistra": [
+   {
+    "file": "min-svp-con-il-centrosinistra-1996.webp",
+    "v": "ae32eec4",
+    "dal": 1996,
+    "al": 1996,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   },
+   {
+    "file": "min-svp-con-il-centrosinistra-2001.webp",
+    "v": "6b725c05",
+    "dal": 2001,
+    "al": 2001,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Partito dei Contadini": [
+   {
+    "file": "min-partito-dei-contadini-1948.webp",
+    "v": "8068e131",
+    "dal": 1948,
+    "al": 1948,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Unione Socialista Indipendente": [
+   {
+    "file": "min-unione-socialista-indipendente-1953.webp",
+    "v": "d9875e45",
+    "dal": 1953,
+    "al": 1953,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Unità Popolare": [
+   {
+    "file": "min-unita-popolare-1953.webp",
+    "v": "32626c98",
+    "dal": 1953,
+    "al": 1953,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Alleanza Democratica Nazionale": [
+   {
+    "file": "min-alleanza-democratica-nazionale-1953.webp",
+    "v": "ae6e1d45",
+    "dal": 1953,
+    "al": 1953,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "PRI-Radicali": [
+   {
+    "file": "min-pri-radicali-1958.webp",
+    "v": "d7807b83",
+    "dal": 1958,
+    "al": 1958,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Comunità": [
+   {
+    "file": "min-comunita-1958.webp",
+    "v": "0a9b3a6e",
+    "dal": 1958,
+    "al": 1958,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Il Manifesto": [
+   {
+    "file": "min-il-manifesto-1972.webp",
+    "v": "b8de2e4d",
+    "dal": 1972,
+    "al": 1972,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Nuova Sinistra Unita": [
+   {
+    "file": "min-nuova-sinistra-unita-1979.webp",
+    "v": "e15b75b5",
+    "dal": 1979,
+    "al": 1979,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Democrazia Nazionale": [
+   {
+    "file": "min-democrazia-nazionale-1979.webp",
+    "v": "2d088844",
+    "dal": 1979,
+    "al": 1979,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Liga Veneta": [
+   {
+    "file": "min-liga-veneta-1987.webp",
+    "v": "0b42c47a",
+    "dal": 1987,
+    "al": 1987,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Partito Sardo d’Azione": [
+   {
+    "file": "min-partito-sardo-d-azione-1987.webp",
+    "v": "41447246",
+    "dal": 1987,
+    "al": 1987,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Lista Referendum": [
+   {
+    "file": "min-lista-referendum-1992.webp",
+    "v": "cacf16d7",
+    "dal": 1992,
+    "al": 1992,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Cpa": [
+   {
+    "file": "min-cpa-1992.webp",
+    "v": "fd3f443a",
+    "dal": 1992,
+    "al": 1992,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Socialdemocrazia": [
+   {
+    "file": "min-socialdemocrazia-1994.webp",
+    "v": "64eaafdd",
+    "dal": 1994,
+    "al": 1994,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Socialista": [
+   {
+    "file": "min-socialista-1996.webp",
+    "v": "39978a33",
+    "dal": 1996,
+    "al": 1996,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Nuovo PSI": [
+   {
+    "file": "min-nuovo-psi-2001.webp",
+    "v": "f8a43f97",
+    "dal": 2001,
+    "al": 2001,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   },
+   {
+    "file": "min-nuovo-psi-2006.webp",
+    "v": "a0653d9f",
+    "dal": 2006,
+    "al": 2006,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Alternativa Sociale Mussolini": [
+   {
+    "file": "min-alternativa-sociale-mussolini-2006.webp",
+    "v": "bc1ec076",
+    "dal": 2006,
+    "al": 2006,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "I Socialisti": [
+   {
+    "file": "min-i-socialisti-2006.webp",
+    "v": "c3cf5481",
+    "dal": 2006,
+    "al": 2006,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Partito Socialista": [
+   {
+    "file": "min-partito-socialista-2008.webp",
+    "v": "139d72e1",
+    "dal": 2008,
+    "al": 2008,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Partito Comunista dei Lavoratori": [
+   {
+    "file": "min-partito-comunista-dei-lavoratori-2008.webp",
+    "v": "8a698fe4",
+    "dal": 2008,
+    "al": 2008,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Sinistra Critica": [
+   {
+    "file": "min-sinistra-critica-2008.webp",
+    "v": "7fe02187",
+    "dal": 2008,
+    "al": 2008,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Centro Democratico": [
+   {
+    "file": "min-centro-democratico-2013.webp",
+    "v": "fa5fe933",
+    "dal": 2013,
+    "al": 2013,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Futuro e Liberta’": [
+   {
+    "file": "min-futuro-e-liberta-2013.webp",
+    "v": "6fe0b974",
+    "dal": 2013,
+    "al": 2013,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Grande Sud - Mpa": [
+   {
+    "file": "min-grande-sud-mpa-2013.webp",
+    "v": "7fa4f31e",
+    "dal": 2013,
+    "al": 2013,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Grande Sud": [
+   {
+    "file": "min-grande-sud-2013.webp",
+    "v": "bfe2d466",
+    "dal": 2013,
+    "al": 2013,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Il Megafono": [
+   {
+    "file": "min-il-megafono-2013.webp",
+    "v": "1ae44914",
+    "dal": 2013,
+    "al": 2013,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "CasaPound": [
+   {
+    "file": "min-casapound-2018.webp",
+    "v": "58a78f50",
+    "dal": 2018,
+    "al": 2018,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Il Popolo della Famiglia": [
+   {
+    "file": "min-il-popolo-della-famiglia-2018.webp",
+    "v": "1786576b",
+    "dal": 2018,
+    "al": 2018,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Italia Europa Insieme": [
+   {
+    "file": "min-italia-europa-insieme-2018.webp",
+    "v": "bb28230a",
+    "dal": 2018,
+    "al": 2018,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Civica Popolare Lorenzin": [
+   {
+    "file": "min-civica-popolare-lorenzin-2018.webp",
+    "v": "46622b3c",
+    "dal": 2018,
+    "al": 2018,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Italia Agli Italiani": [
+   {
+    "file": "min-italia-agli-italiani-2018.webp",
+    "v": "1b13e81a",
+    "dal": 2018,
+    "al": 2018,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Vita": [
+   {
+    "file": "min-vita-2022.webp",
+    "v": "6c8974ca",
+    "dal": 2022,
+    "al": 2022,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Impegno Civico": [
+   {
+    "file": "min-impegno-civico-2022.webp",
+    "v": "c800d004",
+    "dal": 2022,
+    "al": 2022,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Unità Socialista-PRI": [
+   {
+    "file": "min-unita-socialista-pri-1948.webp",
+    "v": "3601efc3",
+    "dal": 1948,
+    "al": 1948,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "MSI-Monarchici": [
+   {
+    "file": "min-msi-monarchici-1958.webp",
+    "v": "88c11401",
+    "dal": 1958,
+    "al": 1958,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   },
+   {
+    "file": "min-msi-monarchici-1963.webp",
+    "v": "fa77056d",
+    "dal": 1963,
+    "al": 1963,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   },
+   {
+    "file": "min-msi-monarchici-1968.webp",
+    "v": "c0663b07",
+    "dal": 1968,
+    "al": 1968,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "PCI-PSI": [
+   {
+    "file": "min-pci-psi-1958.webp",
+    "v": "be4389c1",
+    "dal": 1958,
+    "al": 1958,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "DC-PRI": [
+   {
+    "file": "min-dc-pri-1963.webp",
+    "v": "4dc64314",
+    "dal": 1963,
+    "al": 1963,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "PCI-PSIUP": [
+   {
+    "file": "min-pci-psiup-1968.webp",
+    "v": "9ef229bd",
+    "dal": 1968,
+    "al": 1972,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "PCI-PSIUP-Partito Sardo d’Azione": [
+   {
+    "file": "min-pci-psiup-partito-sardo-d-azione-1972.webp",
+    "v": "fbfc9d7d",
+    "dal": 1972,
+    "al": 1972,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "PLI-PRI-PSDI": [
+   {
+    "file": "min-pli-pri-psdi-1976.webp",
+    "v": "9945f5a2",
+    "dal": 1976,
+    "al": 1983,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "PLI-PRI": [
+   {
+    "file": "min-pli-pri-1983.webp",
+    "v": "f858e446",
+    "dal": 1983,
+    "al": 1983,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "PSI-PSDI-Radicali": [
+   {
+    "file": "min-psi-psdi-radicali-1987.webp",
+    "v": "028802c5",
+    "dal": 1987,
+    "al": 1987,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Per la Calabria": [
+   {
+    "file": "min-per-la-calabria-1992.webp",
+    "v": "267f265f",
+    "dal": 1992,
+    "al": 1992,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "La Lega CAS-Pens.": [
+   {
+    "file": "min-la-lega-cas-pens-1992.webp",
+    "v": "fca343a8",
+    "dal": 1992,
+    "al": 1992,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Polo delle Libertà": [
+   {
+    "file": "min-polo-delle-liberta-1994.webp",
+    "v": "0e5925c4",
+    "dal": 1994,
+    "al": 1994,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Lega Alpina Lumbarda": [
+   {
+    "file": "min-lega-alpina-lumbarda-1994.webp",
+    "v": "107e6587",
+    "dal": 1994,
+    "al": 1994,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Fi-Ccd": [
+   {
+    "file": "min-fi-ccd-1994.webp",
+    "v": "9b4eb672",
+    "dal": 1994,
+    "al": 1994,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Progressisti (Rifondazione)": [
+   {
+    "file": "min-progressisti-rifondazione-1996.webp",
+    "v": "3dbc1284",
+    "dal": 1996,
+    "al": 1996,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "L’Ulivo-Partito Sardo d’Azione": [
+   {
+    "file": "min-l-ulivo-partito-sardo-d-azione-1996.webp",
+    "v": "b192f55d",
+    "dal": 1996,
+    "al": 1996,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Alleanza Lombarda Autonomia": [
+   {
+    "file": "min-alleanza-lombarda-autonomia-2001.webp",
+    "v": "931043d6",
+    "dal": 2001,
+    "al": 2001,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Liga Fronte Veneto": [
+   {
+    "file": "min-liga-fronte-veneto-2001.webp",
+    "v": "ab32a10e",
+    "dal": 2001,
+    "al": 2001,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
     "libero": false
    }
   ]
