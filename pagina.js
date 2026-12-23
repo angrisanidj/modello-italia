@@ -32,11 +32,11 @@ function campo(R){
 // quanto conta la data: la stessa ipotesi con un'altra data del voto. Senza questa riga, quando i numeri arrotondati coincidono, sembra che il comando non funzioni
 function effettoData(R){
   const k=S.qu=='voto'?(J.giorni.scadenza!=null?'scadenza':'oggi'):'voto',A=J.risultati[`${S.sc}|${S.le}|${k}`],n=$('cdata');if(!A||!J.giorni[k]&&k!='oggi'){n.textContent='';return}
-  const t=r=>{const g=conta(r);return['csx','cdx','nessuno'].map(c=>g[c].length)},a=t(R),b=t(A),f=r=>`${num(r.coalizioni.cdx.voti[1])}–${num(r.coalizioni.cdx.voti[2])}%`,uguali=Math.max(...a.map((x,i)=>Math.abs(x-b[i])))<2;
+  const t=r=>{const g=conta(r);return['csx','cdx','nessuno'].map(c=>g[c].length)},a=t(R),b=t(A),f=(r,q)=>`tra ${num(r.coalizioni.cdx.voti[1])} e ${num(r.coalizioni.cdx.voti[2])}% ${q=='oggi'?'se si votasse oggi':pre('il',lungo(dataDi(q)))}`,uguali=Math.max(...a.map((x,i)=>Math.abs(x-b[i])))<2;
   const elenco=`${b[0]} per il centrosinistra, ${b[1]} per il centrodestra, ${b[2]} senza maggioranza`;
   const lontano=(J.giorni[k]||0)>(J.giorni[S.qu]||0),v=(lontano?R:A).senza_premio_perche,l=(lontano?A:R).senza_premio_perche;                    // v: la data piu' vicina delle due, l: la piu' lontana
   const perche=uguali&&S.le=='180-2026'&&v&&l&&v.sotto42<l.sotto42&&v.divise>l.divise?` Anche i casi senza maggioranza restano simili, perché due effetti si compensano: con il voto più vicino è più raro che nessuna coalizione arrivi al 42% (${num(v.sotto42,0)} simulazioni su 100 invece di ${num(l.sotto42,0)}), ma è più facile che le due Camere premino coalizioni diverse (${num(v.divise,0)} invece di ${num(l.divise,0)}).`:'';
-  n.textContent=`${k=='oggi'?'Se si votasse oggi':`Con il voto ${pre('il',lungo(dataDi(k)))}`} i numeri sarebbero ${uguali?'quasi gli stessi: ':''}${elenco}. Più il voto è lontano, più i sondaggi possono sbagliare, ${uguali?'ma in tutte e due le direzioni: cambia la forchetta dei voti più del risultato':'e il vantaggio di oggi conta meno'} (centrodestra ${f(A)}, invece di ${f(R)}).${perche}`}
+  n.textContent=`${k=='oggi'?'Se si votasse oggi':`Con il voto ${pre('il',lungo(dataDi(k)))}`} i numeri sarebbero ${uguali?'quasi gli stessi: ':''}${elenco}. Più il voto è lontano, più i sondaggi possono sbagliare, ${uguali?'ma in tutte e due le direzioni: cambia la forchetta dei voti più del risultato':'e il vantaggio di oggi conta meno'}. Il centrodestra, per esempio, nove volte su dieci sta ${f(lontano?R:A,lontano?S.qu:k)} e ${f(lontano?A:R,lontano?k:S.qu)}.${perche}`}
 
 function previsione(){
   const R=ora(),sce=J.scenari.scenari[S.sc],K=Object.keys(R.coalizioni);campo(R);effettoData(R);fatti();tappe();mettiAllaProva();andamento();prova();
