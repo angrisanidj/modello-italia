@@ -20,7 +20,7 @@ def main():
     # l'effetto dei partiti in ascesa: sondaggi, nostra stima e risultato in quattro casi, a 16 e a 150 giorni; e gli scarti da provare con «metti alla prova»
     er={(r['lista'],r['data'][:4],int(r['giorni'])):r for r in righe('errori_storici.csv')};casi=[('m5s','2013'),('m5s','2018'),('m5s','2022'),('fdi','2022')]
     prova['ascesa']=[dict(l=l,anno=a,**{f'g{g}':[float(er[l,a,g][k]) for k in('curva','media')] for g in(150,16)},v=float(er[l,a,16]['risultato'])) for l,a in casi]
-    prova['regole']=CF['regole'];prova['altri']=j('metodi.json');simula=dict(errori={})
+    prova['regole']=CF['regole'];prova['altri']=j('metodi.json');prova['pesi']=[{k:m[k] for k in('id','nome','errore','meglio')} for m in j('pesi.json')['metodi']];simula=dict(errori={})
     # «se si ripetesse l'errore del 2018 o del 2022»: per ogni data possibile, gli sbagli dei sondaggi su tutte le liste alla stessa distanza dal voto, sulle radici come in media.con_memoria.
     # Si riparte dalla stima senza memoria: quella corretta contiene gia' una parte degli stessi errori. sposta = differenza dalla stima di partenza; allora = punti sbagliati quella volta
     for k in V['giorni']:
