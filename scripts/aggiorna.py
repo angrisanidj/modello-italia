@@ -2,14 +2,14 @@
 """Scarica i sondaggi nazionali di doppiacifra.it (Lorenzo Ruffino, licenza CC BY-NC 4.0) e li scrive in dati/.
 
 sondaggi.csv   sondaggi dal 1 gennaio 2025: servono alla media di oggi
-storico.csv    sondaggi degli ultimi 320 giorni prima di ogni elezione nazionale dal 2001: servono a misurare quanto sbagliano
+storico.csv    sondaggi degli ultimi 600 giorni prima di ogni elezione nazionale dal 2001: servono a misurare quanto sbagliano
 elezioni.json  risultati ufficiali di quelle elezioni, con gli stessi nomi di lista dei sondaggi
 fonte.json     quando e' stata letta la fonte e la loro media, per confronto
 
 Se la fonte non risponde, cambia forma o perde sondaggi, si ferma e i file di prima restano come sono."""
 import argparse,csv,datetime as dt,json,sys,urllib.request
 from pathlib import Path
-Q=Path(__file__).resolve().parent.parent;D=Q/'dati';BASE='https://doppiacifra.it/dati/';DAL='2025-01-01';PRIMA=320
+Q=Path(__file__).resolve().parent.parent;D=Q/'dati';BASE='https://doppiacifra.it/dati/';DAL='2025-01-01';PRIMA=600
 for x in(sys.stdout,sys.stderr):x.reconfigure(encoding='utf-8')
 CAMPI='codice istituto istituto_id committente inizio fine pubblicazione campione metodo valori'.split()
 

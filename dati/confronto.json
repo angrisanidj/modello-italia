@@ -1,0 +1,159 @@
+{
+ "elezioni": [
+  "2001-05-13",
+  "2004-06-12",
+  "2006-04-09",
+  "2008-04-13",
+  "2009-06-06",
+  "2013-02-24",
+  "2014-05-25",
+  "2018-03-04",
+  "2019-05-26",
+  "2022-09-25",
+  "2024-06-09"
+ ],
+ "distanze": [
+  16,
+  30,
+  60,
+  90,
+  120,
+  150,
+  180,
+  240,
+  300,
+  360
+ ],
+ "altri_modelli": 127,
+ "forme": 192,
+ "regole": [
+  {
+   "id": "curva",
+   "nome": "La nostra media dei sondaggi, da sola",
+   "errore": 2.53,
+   "diff_errore": [
+    0.03,
+    -0.0,
+    0.07
+   ],
+   "punteggio": [
+    -0.024,
+    -0.053,
+    0.007
+   ],
+   "meglio": 4
+  },
+  {
+   "id": "ultimi",
+   "nome": "La media semplice degli ultimi cinque sondaggi",
+   "errore": 2.5,
+   "diff_errore": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "punteggio": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "meglio": 0
+  },
+  {
+   "id": "nuova",
+   "nome": "Una via di mezzo tra le due, più un quarto del movimento degli ultimi 90 giorni",
+   "errore": 2.48,
+   "diff_errore": [
+    -0.02,
+    -0.06,
+    0.01
+   ],
+   "punteggio": [
+    0.021,
+    -0.018,
+    0.061
+   ],
+   "meglio": 6
+  },
+  {
+   "id": "memoria",
+   "nome": "La stessa, più una parte degli errori passati (la regola scelta)",
+   "errore": 2.35,
+   "diff_errore": [
+    -0.15,
+    -0.27,
+    -0.04
+   ],
+   "punteggio": [
+    0.086,
+    -0.005,
+    0.178
+   ],
+   "meglio": 7
+  },
+  {
+   "id": "onda",
+   "nome": "La stessa, premiando chi è cresciuto dalle elezioni precedenti",
+   "errore": 2.43,
+   "diff_errore": [
+    -0.07,
+    -0.17,
+    0.03
+   ],
+   "punteggio": [
+    -0.023,
+    -0.153,
+    0.106
+   ],
+   "meglio": 5
+  },
+  {
+   "id": "prima",
+   "nome": "La stessa, premiando solo il partito più cresciuto",
+   "errore": 2.45,
+   "diff_errore": [
+    -0.05,
+    -0.14,
+    0.04
+   ],
+   "punteggio": [
+    -0.027,
+    -0.15,
+    0.096
+   ],
+   "meglio": 6
+  },
+  {
+   "id": "opposizione",
+   "nome": "La stessa, premiando chi è all’opposizione",
+   "errore": 2.53,
+   "diff_errore": [
+    0.03,
+    -0.03,
+    0.09
+   ],
+   "punteggio": [
+    -0.063,
+    -0.155,
+    0.023
+   ],
+   "meglio": 4
+  },
+  {
+   "id": "salita",
+   "nome": "La stessa, ma seguendo solo i movimenti in salita",
+   "errore": 2.47,
+   "diff_errore": [
+    -0.02,
+    -0.08,
+    0.02
+   ],
+   "punteggio": [
+    0.006,
+    -0.054,
+    0.066
+   ],
+   "meglio": 7
+  }
+ ]
+}

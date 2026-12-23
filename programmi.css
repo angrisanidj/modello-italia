@@ -7,6 +7,6 @@
 .leg{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;font-size:15px;color:var(--mut)}.leg span{display:inline-flex;align-items:center;gap:8px}.leg .seg{font-style:normal}
 .det blockquote{margin:8px 0;font:500 21px/1.35 var(--serif)}.det .cap{display:flex;align-items:center;gap:10px;font-weight:600;margin:0 0 6px}.det .cap i{font-style:normal}
 #doc>div{padding:12px 0;border-top:1px solid var(--line)}#doc>div:first-child{border:0;padding-top:0}#doc p{margin:2px 0 0}
-.porte{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.porte{grid-template-columns:minmax(0,1fr);gap:0}}
+.porte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media(max-width:900px){.porte{grid-template-columns:minmax(0,1fr);gap:0}}
 @media(max-width:560px){.griglia{min-width:720px}.griglia thead th:first-child{width:150px}.griglia tbody th{font-size:14px}.det blockquote{font-size:18px}}
 .griglia .rdet td{padding:0;text-align:left;background:var(--su)}.det{position:sticky;left:0;padding:14px 16px}.det p{margin:0 0 8px}.det p:last-child{margin:0}

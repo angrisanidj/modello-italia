@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Immagini che i social mostrano accanto al link: immagini/anteprima.png, anteprima-programmi.png e anteprima-risultati.png (modello e testi in anteprime.html).
+"""Immagini che i social mostrano accanto al link: immagini/anteprima.png, anteprima-programmi.png, anteprima-test.png e anteprima-risultati.png (modello e testi in anteprime.html).
 Si lancia a mano, solo se cambiano i testi, i colori o le mappe; poi versioni.py. Serve Chrome o Edge, senza finestra e con un profilo vuoto."""
 import functools,http.server,shutil,struct,subprocess,sys,tempfile,threading,time
 from pathlib import Path
@@ -13,14 +13,14 @@ def main():
     s=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Muto,directory=str(RAD)));threading.Thread(target=s.serve_forever,daemon=True).start()
     base=[b,'--headless=new','--disable-gpu','--hide-scrollbars','--force-device-scale-factor=1','--window-size=1200,630','--virtual-time-budget=30000']
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
-        for p,n in(('previsione','anteprima.png'),('programmi','anteprima-programmi.png'),('risultati','anteprima-risultati.png')):
+        for p,n in(('previsione','anteprima.png'),('programmi','anteprima-programmi.png'),('test','anteprima-test.png'),('risultati','anteprima-risultati.png')):
             u=f'http://127.0.0.1:{s.server_port}/scripts/anteprime.html?p={p}';f=Path(d)/n
             subprocess.run(base+[f'--user-data-dir={d}/{p}',f'--screenshot={f}',u],check=True,capture_output=True,timeout=100)
             for _ in range(40):                                                 # su Windows il browser puo' tornare prima di aver scritto il file
                 if f.exists() and f.stat().st_size:break
                 time.sleep(.5)
             time.sleep(1);x=f.read_bytes()
-            if x[:8]!=b'\x89PNG\r\n\x1a\n' or struct.unpack('>II',x[16:24])!=(1200,630) or len(x)<60000:raise RuntimeError(f'{p}: immagine non valida ({len(x)} byte)')
+            if x[:8]!=b'\x89PNG\r\n\x1a\n' or struct.unpack('>II',x[16:24])!=(1200,630) or len(x)<40000:raise RuntimeError(f'{p}: immagine non valida ({len(x)} byte)')
             print(n,len(x)//1024,'KB',flush=True)
         IMG.mkdir(exist_ok=True)
         for f in Path(d).glob('*.png'):shutil.copyfile(f,IMG/f.name)

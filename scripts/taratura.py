@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Quanto sbagliano i sondaggi italiani: media calcolata come la nostra a 16-180 giorni da ogni elezione nazionale dal 2001, contro il risultato.
+"""Quanto sbagliano i sondaggi italiani: stima di partenza calcolata come la nostra (media.partenza e media.con_memoria) a 16-360 giorni da ogni elezione nazionale dal 2001, contro il risultato.
 
 Solo sondaggi gia' pubblicati quel giorno. Negli ultimi 15 giorni la legge vieta di pubblicarne: 16 e' la distanza minima possibile.
 Errore sulle radici delle quote: varianza = a^2 + b^2 * giorni/100, code di Student. a, b e il legame tra partiti dello stesso blocco ('insieme')
@@ -10,7 +10,7 @@ import argparse,collections as C,concurrent.futures as F,csv,datetime as dt,iter
 import media as M
 import numpy as np
 Q,D=M.Q,M.D
-DISTANZE=(16,30,60,90,120,150,180);GL=8;FINESTRA=200;MINIMI=4
+DISTANZE=(16,30,60,90,120,150,180,240,300,360);GL=8;FINESTRA=200;MINIMI=4
 def liste():return {k:v for k,v in json.loads((D/'liste_storiche.json').read_text(encoding='utf-8')).items() if k!='nota'}
 def valore(y,regola):
     """'a|b+c': a se c'e', altrimenti b+c; di una somma basta la prima voce"""
@@ -24,15 +24,22 @@ def una(x):
         O=[(p,q) for p in P for q in [valore(p['y'],regola)] if q]
         rec=[(p,q) for p,q in O if p['al']>=T-45]
         if len(O)<MINIMI or len(rec)<3 or l not in ris:continue                 # lista non ancora sondata: a quella distanza non esisteva
-        k=M.curva(O);m,e=k.media(T);ult=[q for p,q in sorted(O,key=lambda z:z[0]['al'])[-5:]]
-        out.append(dict(data=data,tipo=L['tipo'],giorni=g,lista=l,blocco=b,media=round(max(.1,float(m[0])),2),grezza=round(float(np.mean(ult)),2),risultato=ris[l],sondaggi=len(O)))
+        k=M.curva(O);m=M.partenza(k,O,T);ult=[q for p,q in sorted(O,key=lambda z:z[0]['al'])[-5:]]
+        out.append(dict(data=data,tipo=L['tipo'],giorni=g,lista=l,blocco=b,media=0.,senza_memoria=round(m,2),curva=round(max(.1,float(k.media(T)[0][0])),2),grezza=round(float(np.mean(ult)),2),risultato=ris[l],sondaggi=len(O)))
     return out
+def memoria(R,lista,tipo,prima_di='9999'):
+    """{elezione: errore medio dei sondaggi sulla lista negli ultimi 60 giorni, sulle radici}, solo elezioni dello stesso tipo e gia' avvenute"""
+    d=C.defaultdict(list)
+    for r in R:
+        if r['lista']==lista and r['tipo']==tipo and r['data']<prima_di and r['giorni']<=M.GIORNI_MEMORIA:d[r['data']].append(r['risultato']**.5-r['senza_memoria']**.5)
+    return {k:float(np.mean(v)) for k,v in d.items()}
 def errori():
     P=M.carica(D/'storico.csv');lav=[]
     for e in liste():
-        v=dt.date.fromisoformat(e).toordinal();p=[x for x in P if v-400<x['al']<v];lav+=[(e,g,p) for g in DISTANZE]
+        v=dt.date.fromisoformat(e).toordinal();p=[x for x in P if v-600<x['al']<v];lav+=[(e,g,p) for g in DISTANZE]
     with F.ProcessPoolExecutor(min(8,os.cpu_count() or 2)) as ex:R=[r for x in ex.map(una,sorted(lav,key=lambda x:x[1])) for r in x]
     R.sort(key=lambda r:(r['data'],r['giorni'],-r['risultato']))
+    for r in R:r['media']=round(M.con_memoria(r['senza_memoria'],list(memoria(R,r['lista'],r['tipo'],r['data']).values())),2)
     with (D/'errori_storici.csv').open('w',newline='',encoding='utf-8') as o:w=csv.DictWriter(o,list(R[0]),lineterminator='\n');w.writeheader();w.writerows(R)
     return R
 # ---------- verosimiglianza ----------
@@ -70,7 +77,7 @@ def controllo(R,rhos=(-.45,-.3,-.15,0,.15,.3)):
     return par,B,L
 def main():
     a=argparse.ArgumentParser();a.add_argument('--rileggi',action='store_true',help='usa errori_storici.csv gia calcolato');a=a.parse_args()
-    if a.rileggi:R=[dict(r,giorni=int(r['giorni']),media=float(r['media']),grezza=float(r['grezza']),risultato=float(r['risultato'])) for r in csv.DictReader((D/'errori_storici.csv').open(encoding='utf-8'))]
+    if a.rileggi:R=[dict(r,giorni=int(r['giorni']),media=float(r['media']),senza_memoria=float(r['senza_memoria']),curva=float(r['curva']),grezza=float(r['grezza']),risultato=float(r['risultato'])) for r in csv.DictReader((D/'errori_storici.csv').open(encoding='utf-8'))]
     else:R=errori()
     par,B,L=controllo(R);media=lambda v:float(np.mean(list(v)))
     def per_el(X,f):                                                            # media delle medie per elezione
@@ -83,11 +90,11 @@ def main():
     T=[]
     for g in DISTANZE:
         l=[r for r in L if r['giorni']==g];c=[r for r in B[rho] if r['giorni']==g];gr=[r for r in l if r['risultato']>=3 or r['media']>=3]
-        T.append(dict(giorni=g,elezioni=len({r['data'] for r in l}),liste=len(l),errore_medio=per_el(gr,lambda r:abs(r['risultato']-r['media'])),errore_grezza=per_el(gr,lambda r:abs(r['risultato']-r['grezza'])),dentro_liste=media(r['dentro'] for r in l),coalizioni=len(c),errore_coalizioni=per_el(c,lambda r:abs(r['vero']-r['media'])),dentro_coalizioni=media(r['dentro'] for r in c)));print({k:round(v,3) for k,v in T[-1].items()})
+        T.append(dict(giorni=g,elezioni=len({r['data'] for r in l}),liste=len(l),errore_medio=per_el(gr,lambda r:abs(r['risultato']-r['media'])),errore_grezza=per_el(gr,lambda r:abs(r['risultato']-r['grezza'])),errore_curva=per_el(gr,lambda r:abs(r['risultato']-r['curva'])),dentro_liste=media(r['dentro'] for r in l),coalizioni=len(c),errore_coalizioni=per_el(c,lambda r:abs(r['vero']-r['media'])),dentro_coalizioni=media(r['dentro'] for r in c)));print({k:round(v,3) for k,v in T[-1].items()})
     print('liste dentro il 90%:',round(media(r['dentro'] for r in L),3),'coalizioni:',{x:round(media(r['dentro'] for r in v),3) for x,v in B.items()})
     for r in sorted(B[rho],key=lambda r:(r['data'],r['giorni'])):
         if r['giorni'] in(16,150) :print(r['data'],r['giorni'],r['blocco'],round(r['media'],1),'vero',round(r['vero'],1),f"[{r['min']:.1f}-{r['max']:.1f}]",'' if r['dentro'] else 'FUORI')
-    (D/'taratura.json').write_text(json.dumps(dict(a=ab[0],b=ab[1],legame=rho,gradi=GL,elezioni=sorted({r['data'] for r in R}),fatta=str(dt.date.today())),indent=1),encoding='utf-8')
+    (D/'taratura.json').write_text(json.dumps(dict(a=ab[0],b=ab[1],legame=rho,gradi=GL,elezioni=sorted({r['data'] for r in R}),memoria={l:{k:round(x,3) for k,x in v.items()} for l in M.PARTITI for v in [memoria(R,l,'politiche')] if v},fatta=str(dt.date.today())),indent=1),encoding='utf-8')
     t=lambda r:{k:(round(v,2) if isinstance(v,float) else v) for k,v in r.items()}
     (D/'test.json').write_text(json.dumps(dict(distanze=[{k:(round(v,3) if isinstance(v,float) else v) for k,v in x.items()} for x in T],coalizioni=[t(r) for r in B[rho]],liste=[t(r) for r in L]),ensure_ascii=False),encoding='utf-8')
 if __name__=='__main__':

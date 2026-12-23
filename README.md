@@ -2,8 +2,9 @@
 
 Sondaggi, seggi e probabilità per le prossime elezioni politiche italiane, i programmi dei partiti e tutte le mappe del voto dal 1948.
 
-- `index.html`: la previsione, con le alleanze, la legge elettorale e la data da cambiare; la prova sulle elezioni passate; «Come sarebbe andata».
+- `index.html`: la previsione, con le alleanze, la legge elettorale e la data da cambiare; l'andamento, gli ultimi sondaggi, le date da ricordare, «Metti alla prova la previsione»; la prova sulle elezioni passate; «Come sarebbe andata».
 - `programmi.html`: le posizioni di undici partiti su 21 temi, con la frase originale e la fonte.
+- `test.html`: «Con chi sei più d'accordo?», le stesse 21 domande con le risposte di chi legge. Non salva e non invia nulla.
 - `risultati.html`: politiche 1948-2022, Camera e Senato, per comune, provincia, regione e circoscrizione.
 
 Per vederlo sul proprio computer: `python -m http.server 8031` in questa cartella, poi `http://localhost:8031`.

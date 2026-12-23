@@ -39,11 +39,11 @@ jobs:
         run: |
           python3 scripts/serve.py | tee -a "$GITHUB_OUTPUT"
       - name: Media, previsione e pagina
-        if: steps.c.outputs.serve == 'si' || github.event_name == 'workflow_dispatch'
+        if: steps.c.outputs.serve == 'si' || (github.event_name == 'workflow_dispatch' && steps.c.outputs.fase == 'attiva')
         run: |
           pip install -q -r requirements.txt
           python3 scripts/tutto.py media
-          bash scripts/salva.sh "Previsione: aggiornamento $(date +%F)" dati index.html programmi.html risultati.html
+          bash scripts/salva.sh "Previsione: aggiornamento $(date +%F)" dati index.html programmi.html test.html risultati.html
       - name: Avviso
         if: steps.raccolta.outcome == 'success' || steps.c.outputs.ferma == 'si'
         run: |

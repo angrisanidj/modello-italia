@@ -1,7 +1,62 @@
 {
  "voto": "2027-05-30",
  "ufficiale": false,
- "nota": "Data non ufficiale: e' quella di cui parla la stampa. Quando il Presidente della Repubblica scioglie le Camere e il governo fissa la data, correggere 'voto' e mettere 'ufficiale' a true.",
+ "chiusura": null,
+ "nota": "'voto' e' la data che la pagina mostra per prima, 'ipotesi' le altre. Con il decreto: correggere 'voto', mettere 'ufficiale' a true e in 'chiusura' l'ora in cui chiudono i seggi (per esempio 2027-05-31T15:00).",
+ "ipotesi": {
+  "scadenza": {
+   "data": "2027-10-17",
+   "perche": "La legislatura finisce il 13 ottobre 2027 e si puo' votare fino al 22 dicembre: il 17 ottobre e' la prima domenica dopo la scadenza."
+  }
+ },
  "fine_legislatura": "2027-10-13",
- "ultima_data_possibile": "2027-12-22"
+ "ultima_data_possibile": "2027-12-22",
+ "tappe": [
+  {
+   "data": "2027-02-28",
+   "quando": "Febbraio 2027",
+   "circa": true,
+   "titolo": "Le primarie del centrosinistra",
+   "testo": "Per scegliere il candidato premier. Le date di cui si parla sono il 14 e il 28 febbraio, ma non c’è ancora nulla di ufficiale.",
+   "fonte": "https://www.ilpoliticoweb.it/primarie-campo-largo-date-regole-chi-vota/"
+  },
+  {
+   "data": "2027-02-28",
+   "quando": "Da fissare",
+   "circa": true,
+   "titolo": "La Corte costituzionale sulla legge elettorale",
+   "testo": "Deve decidere sulle quattro questioni sollevate dal Tribunale di Torino, tra cui il premio di maggioranza. Una data non c’è.",
+   "fonte": "https://www.ilpoliticoweb.it/legge-elettorale-consulta-giudice-torino-cosa-succede/"
+  },
+  {
+   "data": "2027-04-15",
+   "quando": "Entro il 15 aprile 2027",
+   "solo": "voto",
+   "titolo": "Scioglimento delle Camere, se si vota il 30 maggio",
+   "testo": "Il decreto che convoca gli elettori va pubblicato almeno 45 giorni prima del voto.",
+   "fonte": "https://www.ilpoliticoweb.it/quando-si-vota-nel-2027-ipotesi-fine-maggio/"
+  },
+  {
+   "data": "2027-06-15",
+   "quando": "Primavera 2027",
+   "circa": true,
+   "titolo": "Le elezioni comunali",
+   "testo": "Votano anche Roma, Milano, Torino e Napoli. Potrebbero tenersi insieme alle politiche.",
+   "fonte": "https://www.quotidiano.net/politica/elezioni-2027-quando-si-vota-le-ipotesi-tra-maggio-e-novembre-hf7mgc1d"
+  },
+  {
+   "data": "2027-10-13",
+   "quando": "13 ottobre 2027",
+   "titolo": "La fine naturale della legislatura",
+   "testo": "Cinque anni dopo la prima riunione delle Camere elette nel 2022.",
+   "fonte": "https://www.ilpoliticoweb.it/quando-si-vota-nel-2027-ipotesi-fine-maggio/"
+  },
+  {
+   "data": "2027-12-22",
+   "quando": "22 dicembre 2027",
+   "titolo": "L’ultimo giorno possibile per votare",
+   "testo": "La Costituzione concede al massimo settanta giorni dalla fine delle Camere precedenti.",
+   "fonte": "https://www.senato.it/istituzione/la-costituzione/parte-ii/titolo-i/sezione-i/articolo-61"
+  }
+ ]
 }

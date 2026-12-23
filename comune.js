@@ -93,6 +93,23 @@ function forchette(box,righe,{min=0,max,riga,passo=10,segno,L=112}={}){
   g.append(s);box.replaceChildren(g)}
 
 
+// barre orizzontali in SVG (servono anche per le immagini): righe {nome,c,v,nota,testo}
+function colonnine(box,righe,max){
+  const W=larga(box),P=W<500?38:34,L=W<500?104:150,R=W<500?104:150,H=righe.length*P,s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':righe.map(r=>`${r.nome} ${r.testo} ${r.nota||''}`).join('; ')});max??=Math.max(...righe.map(r=>r.v));
+  righe.forEach((r,i)=>{const y=i*P+P/2,w=Math.max(2,r.v/max*(W-L-R));s.append(sv('text',{x:0,y:y+5,class:'n'},r.nome),sv('rect',{x:L,y:y-8,width:W-L-R,height:16,rx:3,fill:'var(--trk)'}),sv('rect',{x:L,y:y-8,width:w,height:16,rx:3,fill:r.c}),sv('text',{x:W-R+12,y:y+5,class:'n'},r.testo),sv('text',{x:W,y:y+5,'text-anchor':'end'},r.nota||''))});
+  box.classList.add('g');box.replaceChildren(s);return s}
+
+// ---------- date e caricamento ----------
+// attiva, silenzio, votato, scaduto: le stesse regole di scripts/calendario.py, controllate qui con l'orologio del lettore perche' la pagina puo' essere stata preparata prima
+function faseVoto(C,adesso=new Date()){
+  const roma=s=>new Date(s+(s.slice(5,10)>='03-28'&&s.slice(5,10)<'10-31'?'+02:00':'+01:00')),date=[C.voto,...(C.ufficiale?[]:Object.values(C.ipotesi).map(x=>x.data))];
+  if(!C.ufficiale)return date.some(d=>adesso<roma(d+'T00:00'))?'attiva':'scaduto';
+  if(adesso>=roma(C.chiusura||C.voto+'T23:00'))return'votato';
+  return adesso>=+roma(C.voto+'T00:00')-15*864e5?'silenzio':'attiva'}
+// file vecchi e nuovi mescolati nella memoria del browser (subito dopo un caricamento): si riscaricano e la pagina riparte, una volta sola
+async function riparti(e){if(!['TypeError','ReferenceError'].includes(e.name))return false;try{if(Date.now()-(sessionStorage.riparto||0)<6e5)return false;sessionStorage.riparto=Date.now()}catch{return false}
+  await Promise.allSettled([location.pathname,...[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(x=>x.src||x.href).filter(u=>u.startsWith(location.origin))].map(u=>fetch(u,{cache:'reload'})));location.reload();return true}
+
 // ---------- immagini da salvare ----------
 // blocchi: [[titolo o '', svg]]; il colore e i caratteri si copiano dentro l'immagine, che fuori dalla pagina non li troverebbe
 async function immagine(titolo,sotto,blocchi,fonte){

@@ -5,6 +5,7 @@
 html,body{width:1200px;height:630px;overflow:hidden}body{background:linear-gradient(#0f4d31,var(--bg) 92%)}body::before{height:14px}
 #testo{position:absolute;left:64px;top:58px;width:1072px}#sopra{font-size:25px;color:var(--mut);margin:0}h1{font-size:62px;line-height:1.05;margin:14px 0 18px;max-width:none}#sotto{font-size:28px;line-height:1.32;margin:0;color:#dcebe3}
 .previsione h1{white-space:nowrap}#aula{position:absolute;left:190px;bottom:-14px;width:820px}
+.test #testo{width:520px}#qz{position:absolute;right:52px;top:86px;width:500px;display:grid;gap:18px}#qz div{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);font:600 23px/1.2 var(--sans)}#qz span{flex:1}#qz b{padding:8px 16px;border-radius:8px;border:2px solid var(--line2);color:var(--mut)}#qz b.s{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 .programmi #testo,.risultati #testo{width:450px}#gr{position:absolute;right:52px;top:62px;width:590px;display:grid;grid-template-columns:repeat(11,1fr);gap:9px 6px;justify-items:center;align-items:center}#gr b{width:20px;height:20px;border-radius:5px;background:var(--c);margin-bottom:8px}
 #gr .seg{transform:scale(1.35);margin:4px 0}#mappe{position:absolute;right:44px;top:44px;width:640px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px 6px}#mappe div{text-align:center;font:600 20px/1 var(--sans);color:var(--mut)}#mappe canvas{display:block;width:154px;height:250px;margin-bottom:2px}iframe{position:absolute;left:-3000px;width:1200px;height:900px}
 </style></head><body><div id="testo"><p id="sopra">Daniele Angrisani · Sondaggi e proiezioni</p><h1></h1><p id="sotto"></p></div>
@@ -12,6 +13,7 @@ html,body{width:1200px;height:630px;overflow:hidden}body{background:linear-gradi
 const p=new URLSearchParams(location.search).get('p'),T={
  previsione:['Chi avrà la maggioranza in Parlamento?','Le prossime elezioni politiche: sondaggi, seggi e probabilità con la nuova legge.'],
  programmi:['Chi propone cosa','I programmi dei partiti italiani, tema per tema. Ogni posizione ha la frase originale e la fonte.'],
+ test:['Con chi sei più d’accordo?','Rispondi alle stesse domande dei partiti e confronta le posizioni. Non è un consiglio di voto.'],
  risultati:['Come ha votato l’Italia','Tutte le elezioni politiche dal 1948: le mappe di Camera e Senato, dal singolo comune alla regione.']}[p];
 document.body.className=p;document.querySelector('h1').textContent=T[0];$('sotto').textContent=T[1];
 const fatto=()=>document.fonts.ready.then(()=>{document.title='pronta'});
@@ -23,6 +25,7 @@ const fatto=()=>document.fonts.ready.then(()=>{document.title='pronta'});
     // i temi con piu' risposte
     const Q=J.temi.flatMap(t=>t.domande.map(d=>d.q)).map(q=>[q,J.posizioni.filter(r=>r.domanda==q).length]).sort((a,b)=>b[1]-a[1]).slice(0,11).map(x=>x[0]);
     Q.forEach(q=>O.forEach(k=>{const r=J.posizioni.find(r=>r.partito==k&&r.domanda==q)?.posizione||'nd',i=el('i',{si:'✓',no:'✕',cond:'~',nd:'–'}[r],'seg '+(r=='cond'?'mezzo':r));i.style.fontStyle='normal';g.append(i)}));document.body.append(g)}
+  if(p=='test'){const q=el('div');q.id='qz';[['Salario minimo per legge',0],['Ritorno al nucleare',1],['Legge sul fine vita',0],['Difesa comune europea',1],['Premierato',0]].forEach(([t,s])=>{const d=el('div');d.append(el('span',t),el('b','Sì',s?'':'s'),el('b','No',s?'s':''));q.append(d)});document.body.append(q)}
   if(p=='risultati'){   // le mappe le disegna la pagina vera, comune per comune
     const f=el('iframe');f.src='../risultati.html#camera-1948';document.body.append(f);await new Promise(r=>f.onload=r);const w=f.contentWindow,box=el('div');box.id='mappe';while(!w.eval('typeof Q!="undefined"&&!!Q'))await new Promise(r=>setTimeout(r,100));
     for(const a of ['1948','1963','1976','1987','1994','2008','2018','2022']){await w.eval(`S.a='${a}';carica()`);const c=el('canvas');c.width=462;c.height=750;w.X=c.getContext('2d');w.eval(`(()=>{const k=Math.min(462/G.W,750/G.H)*.99,m=V.min;V.min=k;dipingi(X,k,(462-G.W*k)/2,(750-G.H*k)/2,1);V.min=m})()`);const d=el('div');d.append(c,a);box.append(d)}

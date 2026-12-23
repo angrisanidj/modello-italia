@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Dai sondaggi ai seggi: molte elezioni simulate, ognuna con un errore possibile dei sondaggi, contate con la legge.
 
-Per ogni scenario di alleanze (dati/scenari.json), ogni legge (dati/legge.json) e due date (il voto, e 'se si votasse oggi'):
-1. media dei sondaggi di oggi (media.py) + errore storico (taratura.py), tanto piu' grande quanto piu' il voto e' lontano;
+Per ogni scenario di alleanze (dati/scenari.json), ogni legge (dati/legge.json) e ogni data (le ipotesi di dati/calendario.json, e 'se si votasse oggi'):
+1. stima di partenza dai sondaggi di oggi (media.partenza e media.con_memoria) + errore storico (taratura.py), tanto piu' grande quanto piu' il voto e' lontano;
 2. voto del Senato = voto della Camera piu' una differenza piccola (dal 2021 votano le stesse persone);
 3. voti per regione con gli indici di regioni.py;
 4. Valle d'Aosta, Trentino-Alto Adige ed Estero: voti 2022 spostati quanto si e' spostata l'Italia (dati/speciali.json);
@@ -12,7 +12,7 @@ Gli elettori non cambiano idea quando cambiano le alleanze: e' la semplificazion
 Scrive dati/previsione.json. Con --prova scrive dati/prova_legge.json: che cosa avrebbe detto il modello prima delle politiche 2006-2022 sul premio della legge nuova."""
 import argparse,concurrent.futures as F,csv,datetime as dt,json,os,sys
 import numpy as np
-import legge as G,media as M,taratura as T
+import calendario as CAL,legge as G,media as M,taratura as T
 D=G.D;N=20000;PEZZO=2500;REG=G.REGIONI
 J=lambda f:json.loads((D/f).read_text(encoding='utf-8'))
 SENATO=.10                                                                      # differenza Camera-Senato, sulle radici: nel 2022 le liste principali distavano in media 0,1 punti
@@ -90,20 +90,61 @@ def riassunto(nomi,L,o,campione=100):
     return r
 def lavoro(x):
     s,sc,quando,m,L,leggi,t,g,R,n=x;nomi,o=corri(m,L,sc,leggi,t,g,R,n);return {f'{s}|{k}|{quando}':riassunto(nomi,L,o[k]) for k in leggi}
-def principale(oggi,n):
-    P=M.carica(D/'sondaggi.csv');cur=M.di_oggi(P,oggi.toordinal());L=[l for l in M.PARTITI if l in cur];m=np.array([max(.1,float(cur[l].media(oggi.toordinal())[0][0])) for l in L]);t=J('taratura.json');R=J('regioni.json');cal=J('calendario.json');S=J('scenari.json')
-    giorni=max(0,(dt.date.fromisoformat(cal['voto'])-oggi).days);leggi=list(G.L['leggi']);out=dict(oggi=str(oggi),giorni=giorni,simulazioni=n,ultimo_sondaggio=max(str(dt.date.fromordinal(p['al'])) for p in P if p['pub']<=oggi.toordinal()),
-      sondaggi=sum(p['pub']<=oggi.toordinal() for p in P),medie={l:round(float(x),2) for l,x in zip(L,m)},legge=G.L['attiva'],risultati={})
-    lav=[(s,sc,q,m,L,leggi,t,g,R,n) for s,sc in S['scenari'].items() for q,g in(('voto',giorni),('oggi',0))]
-    with F.ProcessPoolExecutor(min(4,os.cpu_count() or 2)) as ex:
-        for x in ex.map(lavoro,lav):out['risultati'].update(x)
-    for s in S['scenari']:
-        r=out['risultati'][f'{s}|{G.L["attiva"]}|voto'];print(f"{s:9} premio {r['premio']} | maggioranza {r['maggioranza']} nessuna {r['nessuna']}");print('   ',{c:(v.get('voti'),v['camera'],v['senato']) for c,v in r['coalizioni'].items()})
-    (D/'previsione.json').write_text(json.dumps(out,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
-    f=D/'registro.csv';righe={r['data']:r for r in csv.DictReader(f.open(encoding='utf-8'))} if f.exists() else {};b=out['risultati'][f"{S['base']}|{G.L['attiva']}|voto"]
-    righe[str(oggi)]=dict(data=str(oggi),legge=G.L['attiva'],premio_cdx=b['premio']['cdx'],premio_csx=b['premio']['csx'],magg_cdx=b['maggioranza']['cdx'],magg_csx=b['maggioranza']['csx'],nessuna=b['nessuna'],voti_cdx=b['coalizioni']['cdx']['voti'][0],voti_csx=b['coalizioni']['csx']['voti'][0])
-    with f.open('w',newline='',encoding='utf-8') as x:w=csv.DictWriter(x,list(next(iter(righe.values()))),lineterminator='\n');w.writeheader();w.writerows(righe[k] for k in sorted(righe))
+def esiti(nomi,o):
+    """probabilita' di maggioranza in tutte e due le Camere: cdx, csx, nessuno"""
+    mag=(o['sc']>=G.L['seggi']['camera']['maggioranza'])&(o['ss']>=G.L['seggi']['senato']['maggioranza']);a,b=(100*float(np.mean(mag[:,nomi.index(c)])) for c in('cdx','csx'));return [a,b,100-a-b]
+# ---------- «metti alla prova»: una lista prende piu' o meno voti di quanto dicono i sondaggi, le altre cedono o guadagnano in proporzione ----------
+PASSI=(-6,-3,0,3,6);MOSSE=['fdi','pd','m5s','fi','lega','avs','fn','az']
+def spostata(m,j,d):
+    q=m.copy();q[j]=max(.3,m[j]+d);r=(100-q[j])/(100-m[j]);q[np.arange(len(m))!=j]*=r;return q
+def mossa(x):
+    s,sc,quando,m,L,leggi,t,g,R,l,d=x;nomi,o=corri(spostata(m,L.index(l),d) if d else m,L,sc,leggi,t,g,R,PEZZO);return (s,quando,l,d),{k:esiti(nomi,o[k]) for k in leggi}
+def griglia(S,dt_,m,L,leggi,t,R,risultati,ex):
+    """{scenario|legge|quando: {lista: [[cdx, csx, nessuno] per ogni passo]}}. Bastano 2.500 simulazioni: contano le differenze, e i numeri a caso sono gli stessi per ogni passo"""
+    q=dict(ex.map(mossa,[(s,sc,k,m,L,leggi,t,g,R,l,d) for s,sc in S.items() for k,g in dt_ for l,d in [(None,0)]+[(l,d) for l in MOSSE if l in L for d in PASSI if d]],chunksize=8));out={}
+    for s in S:
+        for k,_ in dt_:
+            for le in leggi:
+                r=risultati[f'{s}|{le}|{k}'];vero=np.array([r['maggioranza']['cdx'],r['maggioranza']['csx'],r['nessuna']]);z=np.array(q[s,k,None,0][le]);o={}
+                for l in MOSSE:
+                    if l not in L:continue
+                    v=np.array([vero+(np.array(q[s,k,l,d][le])-z if d else 0) for d in PASSI]).clip(0,100);o[l]=(100*v/v.sum(1,keepdims=True)).round(1).tolist()
+                out[f'{s}|{le}|{k}']=o
     return out
+def dati(oggi):
+    P=M.carica(D/'sondaggi.csv');cur=M.di_oggi(P,oggi.toordinal());L=[l for l in M.PARTITI if l in cur];P=[p for p in P if p['pub']<=oggi.toordinal()]
+    t=J('taratura.json')['memoria'];b=np.array([M.partenza(cur[l],[(p,p['y'][l]) for p in P if l in p['y']],oggi.toordinal()) for l in L]);m=np.array([M.con_memoria(x,list(t.get(l,{}).values())) for l,x in zip(L,b)]);return P,L,m,{l:float(cur[l].media(oggi.toordinal())[0][0]) for l in L},b
+def registra(righe):
+    """dati/registro.csv: una riga per giorno e per data del voto, con le alleanze di base e la legge in vigore. ricostruita=1: calcolata dopo, con i soli sondaggi noti quel giorno"""
+    f=D/'registro.csv';v={(r['data'],r['quando']):r for r in csv.DictReader(f.open(encoding='utf-8'))} if f.exists() else {}
+    for r in righe:v[r['data'],r['quando']]=r
+    with f.open('w',newline='',encoding='utf-8') as x:w=csv.DictWriter(x,list(righe[0]),lineterminator='\n');w.writeheader();w.writerows(v[k] for k in sorted(v))
+def riga(oggi,quando,voto,b,ricostruita=0):
+    return dict(data=str(oggi),quando=quando,voto=voto,legge=G.L['attiva'],magg_cdx=b['maggioranza']['cdx'],magg_csx=b['maggioranza']['csx'],nessuna=b['nessuna'],premio_cdx=b['premio']['cdx'],premio_csx=b['premio']['csx'],voti_cdx=b['coalizioni']['cdx']['voti'][0],voti_csx=b['coalizioni']['csx']['voti'][0],ricostruita=ricostruita)
+def quale(cal,k):return cal['voto'] if k=='voto' else cal['ipotesi'][k]['data']
+def principale(oggi,n):
+    cal=CAL.leggi();fase=CAL.fase(cal,dt.datetime.combine(oggi,dt.time(12)))
+    if fase!='attiva':sys.exit(f'fase «{fase}»: nessuna previsione (vedi calendario.py)')
+    P,L,m,medie,base=dati(oggi);t=J('taratura.json');R=J('regioni.json');S=J('scenari.json');leggi=list(G.L['leggi']);giorni=CAL.date(cal,oggi)
+    out=dict(oggi=str(oggi),giorni=giorni,simulazioni=n,ultimo_sondaggio=max(str(dt.date.fromordinal(p['al'])) for p in P),sondaggi=len(P),medie={l:round(x,2) for l,x in medie.items()},partenza={l:round(float(x),2) for l,x in zip(L,m)},senza_memoria={l:round(float(x),2) for l,x in zip(L,base)},legge=G.L['attiva'],risultati={})
+    quando=[*giorni.items(),('oggi',0)];lav=[(s,sc,q,m,L,leggi,t,g,R,n) for s,sc in S['scenari'].items() for q,g in quando]
+    with F.ProcessPoolExecutor(min(8,os.cpu_count() or 2)) as ex:
+        for x in ex.map(lavoro,lav):out['risultati'].update(x)
+        out['prova']=dict(passi=PASSI,griglia=griglia(S['scenari'],list(giorni.items()),m,L,leggi,t,R,out['risultati'],ex))
+    for s in S['scenari']:
+        for k in giorni:r=out['risultati'][f'{s}|{G.L["attiva"]}|{k}'];print(f"{s:9} {k:9} maggioranza {r['maggioranza']} nessuna {r['nessuna']}",{c:(v.get('voti'),v['camera'],v['senato']) for c,v in r['coalizioni'].items() if c in('cdx','csx')})
+    (D/'previsione.json').write_text(json.dumps(out,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    registra([riga(oggi,k,quale(cal,k),out['risultati'][f"{S['base']}|{G.L['attiva']}|{k}"]) for k in giorni]);return out
+def passato(x):
+    oggi,n=x;cal=CAL.leggi();P,L,m,*_=dati(oggi);S=J('scenari.json');sc=S['scenari'][S['base']];sc=dict(sc,coalizioni={k:[l for l in v if l in L] for k,v in sc['coalizioni'].items()});sc['coalizioni']={k:v for k,v in sc['coalizioni'].items() if v};o=[]
+    for k,g in CAL.date(cal,oggi).items():
+        nomi,r=corri(m,L,sc,[G.L['attiva']],J('taratura.json'),g,J('regioni.json'),n);o.append(riga(oggi,k,quale(cal,k),riassunto(nomi,L,r[G.L['attiva']]),1))
+    return o
+def andamento(dal,n):
+    """ricostruisce una data a settimana da 'dal' a ieri. Da rilanciare se cambiano le alleanze di base, la legge, le date del voto o il metodo"""
+    (D/'registro.csv').unlink(missing_ok=True);ieri=dt.date.today()-dt.timedelta(1);v=[ieri-dt.timedelta(7*i) for i in range(200)];v=[(d,n) for d in v if d>=dal];
+    with F.ThreadPoolExecutor(4) as ex:righe=[r for x in ex.map(passato,v) for r in x]
+    registra(righe);print(len(righe),'righe dal',dal)
 def prova():
     """prima di ogni politica dal 2006: probabilita' del premio con la legge nuova, con errori stimati sulle altre elezioni, contro la ricostruzione"""
     R=[dict(r,giorni=int(r['giorni']),media=float(r['media']),grezza=float(r['grezza']),risultato=float(r['risultato'])) for r in csv.DictReader((D/'errori_storici.csv').open(encoding='utf-8'))];ric={str(x['anno']):x for x in J('ricostruzione.json')};rng=np.random.default_rng(7);out=[];leg=J('taratura.json')['legame']
@@ -121,5 +162,5 @@ def prova():
     x=dict(casi=out,brier=m('brier'),brier_secco=m('brier_secco'),brier_ignoranza=round(2/3,3));print({k:v for k,v in x.items() if k!='casi'});(D/'prova_legge.json').write_text(json.dumps(x,ensure_ascii=False),encoding='utf-8')
 if __name__=='__main__':
     for x in(sys.stdout,sys.stderr):x.reconfigure(encoding='utf-8')
-    a=argparse.ArgumentParser();a.add_argument('--oggi');a.add_argument('--prova',action='store_true');a.add_argument('--n',type=int,default=N);a=a.parse_args()
-    prova() if a.prova else principale(dt.date.fromisoformat(a.oggi) if a.oggi else dt.date.today(),a.n)
+    a=argparse.ArgumentParser();a.add_argument('--oggi');a.add_argument('--prova',action='store_true');a.add_argument('--n',type=int,default=N);a.add_argument('--andamento',metavar='DAL',help='ricostruisce dati/registro.csv da questa data');a=a.parse_args()
+    prova() if a.prova else andamento(dt.date.fromisoformat(a.andamento),a.n) if a.andamento else principale(dt.date.fromisoformat(a.oggi) if a.oggi else dt.date.today(),a.n)

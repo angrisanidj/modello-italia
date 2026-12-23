@@ -6,7 +6,7 @@ Variabilita' nel tempo, tra istituti e residua si stimano sui sondaggi stessi, c
 Il margine riguarda la media dei sondaggi, NON il risultato del voto: un errore comune a tutti gli istituti qui non si vede (lo misura simula.py --taratura).
 L'effetto istituto e' lo scarto dalla media degli istituti, non dal valore vero.
 
-Scrive dati/medie.csv (un giorno per riga e partito) e dati/effetti_istituto.csv."""
+Scrive dati/medie.csv (un giorno per riga e partito) e dati/effetti_istituto.csv. partenza() e con_memoria() trasformano la media nella stima da cui parte la previsione."""
 import os
 for x in('OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','OMP_NUM_THREADS'):os.environ.setdefault(x,'1')   # un processo per partito, un filo per processo
 import argparse,concurrent.futures as F,csv,datetime as dt,itertools,sys
@@ -48,6 +48,18 @@ class Curva:
 def curva(O):
     """O: [(sondaggio, valore)]"""
     return Curva([p['t'] for p,_ in O],[v for _,v in O],[p['ist'] for p,_ in O],[p['n'] for p,_ in O],[p['passo'] for p,_ in O])
+ULTIMI5,SPINTA,GIORNI_SPINTA=.5,.25,90                                          # scelti con i backtest di confronto.py
+def partenza(k,O,t):
+    """Da dove parte la previsione del voto: meta' la curva k, meta' la media semplice degli ultimi cinque sondaggi, piu' un quarto del movimento
+    degli ultimi 90 giorni. Nelle undici elezioni passate ha previsto un po' meglio della sola curva, a tutte le distanze dal voto (confronto.py)."""
+    c=k.media(np.arange(t-GIORNI_SPINTA,t+1))[0];eta=t-min(p['t'] for p,_ in O);w=min(GIORNI_SPINTA,eta);u=float(np.mean([v for _,v in sorted(O,key=lambda z:z[0]['al'])[-5:]]))
+    return max(.1,(1-ULTIMI5)*float(c[-1])+ULTIMI5*u+(SPINTA*float(c[-1]-c[-1-int(w)]) if w>=30 else 0.))
+GIORNI_MEMORIA,FRENO=60,4
+def con_memoria(m,errori):
+    """Corregge la stima m con gli errori che i sondaggi hanno fatto sulla stessa lista nelle elezioni precedenti dello stesso tipo (politiche o
+    europee), misurati sulle radici negli ultimi 60 giorni prima del voto. Un'elezione sola pesa 1/5, tre pesano 3/7: poche prove, poca correzione.
+    E' l'effetto dei 5 Stelle, sottostimati in tutte le politiche dal 2013 e sopravvalutati in tutte le europee."""
+    return max(.1,(m**.5+sum(errori)/(len(errori)+FRENO))**2) if errori else m
 def di_oggi(P,oggi,partiti=PARTITI):
     """{partito: Curva} con i sondaggi pubblicati fino a oggi"""
     P=[p for p in P if p['pub']<=oggi];S={c:[(p,p['y'][c]) for p in P if c in p['y']] for c in partiti};S={c:o for c,o in S.items() if len(o)>=8}
