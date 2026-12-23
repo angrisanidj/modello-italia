@@ -15,7 +15,17 @@ import numpy as np
 D=M.D;INIZIO=dt.date(2026,7,1);GIORNI=14;MINIMO=3.;MIN_SONDAGGI=15;MIN_BLOCCHI=4
 T95=(0,38.19,7.65,4.86,3.96,3.53,3.29,3.13,3.02,2.93,2.87,2.82,2.78,2.75,2.72,2.69)
 METODI=dict(stima='La nostra stima, senza la correzione per il voto',curva='La nostra media, da sola',ultimi='Media semplice degli ultimi cinque sondaggi',ferma='Metà e metà, senza seguire il movimento')
-VARIANTI=dict(ufficiale='Previsione ufficiale',senza='Senza la correzione per gli errori passati',libera='Con la correzione che sposta anche le coalizioni',ultimi='Media semplice degli ultimi cinque sondaggi')
+VARIANTI=dict(ufficiale='Previsione ufficiale',senza='Senza la correzione per gli errori passati',libera='Con la correzione che sposta anche le coalizioni',ultimi='Media semplice degli ultimi cinque sondaggi',onda='Con una spinta ai partiti in crescita',governo='Con il recupero di chi governa')
+# due modelli ombra: provati sul passato e non adottati (confronto.py, 23 dicembre 2026), si seguono solo nel pannello. onda: +20% della crescita dall'ultima elezione nazionale,
+# per chi e' sopra il 3%. governo: tra 90 e 180 giorni dal voto il distacco si e' spostato in media di 2,8 punti verso chi governava (8 elezioni): meta' a chi governa, meta' tolta all'altra area
+ONDA=.2;GOVERNO=('fdi','lega','fi','nm');RECUPERO=2.8;QUANDO=(90,180)
+def ombre(L,m,b,giorni):
+    pr={r['id']:r['risultato'] for r in max((e for e in J('elezioni.json')),key=lambda e:e['data'])['liste']};o=np.array([y+ONDA*max(0,y-pr[l]) if y>=3 and pr.get(l) else y for l,y in zip(L,b)]);out=dict(onda=o)
+    if QUANDO[0]<=giorni<=QUANDO[1]:
+        g=np.array(m,float)
+        for i,s in((np.array([l in GOVERNO for l in L]),1),(np.array([M.area(l,S.AREA.get(l))=='csx' for l in L]),-1)):g[i]*=1+s*RECUPERO/2/g[i].sum()
+        out['governo']=g
+    return out
 def J(n):return json.loads((D/n).read_text(encoding='utf-8'))
 def nome(l):return dict(fdi='Fratelli d’Italia',pd='Partito Democratico',m5s='Movimento 5 Stelle',fi='Forza Italia',avs='Alleanza Verdi e Sinistra',fn='Futuro Nazionale',lega='Lega',az='Azione',iv='Italia Viva',pe='+Europa',nm='Noi Moderati').get(l,l.replace('-',' ').capitalize())
 def it(x,d=1,segno=False):
@@ -64,7 +74,7 @@ def varianti(x):
     """{variante: {p: [cdx, csx, nessuna], v: [voti cdx, voti csx], liste}} per la data del voto usata in pagina, alleanze di base, legge in vigore"""
     oggi,n,solo=x;P,L,m,medie,b=S.dati(oggi);t=J('taratura.json');sc=J('scenari.json');sc=sc['scenari'][sc['base']];sc=dict(sc,coalizioni={k:w for k,v in sc['coalizioni'].items() for w in [[l for l in v if l in L]] if w})
     lib=np.array([M.con_memoria(y,list(t['memoria'].get(l,{}).values())) for l,y in zip(L,b)]);ul=np.array([ultimi5([(p,p['y'][l]) for p in P if l in p['y']]) for l in L]);out={};q,g=next(iter(CAL.date(CAL.leggi(),oggi).items()))
-    for k,v in dict(ufficiale=m,senza=b,libera=lib,ultimi=ul).items():
+    for k,v in dict(ufficiale=m,senza=b,libera=lib,ultimi=ul,**ombre(L,m,b,g)).items():
         if k in solo:continue
         nomi,o=S.corri(v,L,sc,[S.G.L['attiva']],t,g,J('regioni.json'),n);o=o[S.G.L['attiva']];out[k]=dict(p=[round(z,1) for z in S.esiti(nomi,o)],v=[round(float(o['qc'][:,nomi.index(c)].mean()),1) for c in('cdx','csx')],liste={l:round(float(y),2) for l,y in zip(L,v)})
     return dict(data=str(oggi),quando=q,var=out)
@@ -74,6 +84,14 @@ def di_oggi(oggi):
 def ricostruisci(oggi):
     v=[oggi-dt.timedelta(7*i) for i in range(1,200)];v=[d for d in v if d>=INIZIO]
     with F.ProcessPoolExecutor(min(6,os.cpu_count() or 2)) as ex:return [dict(r,ric=1) for r in ex.map(varianti,[(d,5000,()) for d in reversed(v)])]
+def completa(storia):
+    """aggiunge alle date gia' in archivio i modelli nati dopo, con i soli sondaggi noti allora; quelli gia' salvati non si toccano. r['dopo']: i modelli aggiunti cosi'"""
+    m=[r for r in storia if 'onda' not in r['var']]
+    if m:
+        with F.ProcessPoolExecutor(min(6,os.cpu_count() or 2)) as ex:
+            for r,x in zip(m,ex.map(varianti,[(dt.date.fromisoformat(r['data']),5000,tuple(r['var'])) for r in m])):
+                n=[k for k in x['var'] if k not in r['var']];r['var'].update({k:x['var'][k] for k in n});r['dopo']=n
+    return storia
 # ---------- 3. avvisi ----------
 TESTA=6;SALTO=10;MOSSA=1.5;STRANO=3.;FERMI=10
 def vince(p):return 'testa a testa' if abs(p[0]-p[1])<=TESTA else 'il centrodestra' if p[0]>p[1] else 'il centrosinistra'
@@ -84,25 +102,25 @@ def avvisi(oggi,righe,storia,g):
         p=u[k]['p'];s=max(abs(p[0]-q[0]),abs(p[1]-q[1]))
         diversa=lambda w:vince(w[k]['p'])!=vince(w['ufficiale']['p']) or max(abs(w[k]['p'][i]-w['ufficiale']['p'][i]) for i in(0,1))>=SALTO
         nota=bool(vecchie) and diversa(vecchie[0]['var'])                     # c'era gia' una settimana fa: si ricorda, non si grida ogni giorno
-        if diversa(u):A.append(dict(livello='ok' if nota else 'int' if vince(p)!=vince(q) and s>=SALTO else 'att',titolo='Differenza tra metodi già nota' if nota else 'Da questa settimana un altro metodo dà un risultato diverso',testo=f"{VARIANTI[k]}: {it(p[1],0)} simulazioni su 100 al centrosinistra e {it(p[0],0)} al centrodestra; l’ufficiale dice {it(q[1],0)} e {it(q[0],0)}. Il risultato dipende dal metodo, non solo dai sondaggi."))
+        if diversa(u):A.append(dict(livello='ok' if nota else 'int' if vince(p)!=vince(q) and s>=SALTO else 'att',titolo='Differenza tra metodi già nota' if nota else 'Da questa settimana un altro metodo dà un risultato diverso',testo=f"{VARIANTI[k]}: {it(p[1],0)} simulazioni su 100 al centrosinistra e {it(p[0],0)} al centrodestra; l’ufficiale dice {it(q[1],0)} e {it(q[0],0)}. Il risultato dipende dal metodo, non solo dai sondaggi.",fare='Guarda la scheda Modelli per capire che cosa cambia. Se scrivi della previsione, di’ che il risultato dipende anche dal metodo.'))
     v=[r for r in storia if giorno(r['data'])>=7]
     if v:
         w=v[-1]['var']['ufficiale']['p'];s=q[1]-w[1];z=q[0]-w[0]
-        if max(abs(s),abs(z))>=SALTO:A.append(dict(livello='att',titolo='La previsione si è mossa in fretta',testo=f"Dal {v[-1]['data'][8:]}/{v[-1]['data'][5:7]} il centrosinistra è passato da {it(w[1],0)} a {it(q[1],0)} simulazioni su 100, il centrodestra da {it(w[0],0)} a {it(q[0],0)}."))
+        if max(abs(s),abs(z))>=SALTO:A.append(dict(livello='att',titolo='La previsione si è mossa in fretta',testo=f"Dal {v[-1]['data'][8:]}/{v[-1]['data'][5:7]} il centrosinistra è passato da {it(w[1],0)} a {it(q[1],0)} simulazioni su 100, il centrodestra da {it(w[0],0)} a {it(q[0],0)}.",fare='Nella scheda Oggi guarda quali partiti si sono mossi, poi nella scheda Sondaggi se lo dicono più istituti o uno solo.'))
     m={}
     for r in csv.DictReader((D/'medie.csv').open(encoding='utf-8')):
         if giorno(r['data']) in(0,30):m.setdefault(r['partito'],{})[giorno(r['data'])]=float(r['media'])
     for l,x in m.items():
-        if len(x)==2 and abs(x[0]-x[30])>=min(MOSSA,max(.8,.2*x[30])):A.append(dict(livello='att',titolo=f'{nome(l)} si muove in fretta',testo=f'In 30 giorni la media è passata da {it(x[30])} a {it(x[0])}%.'))
+        if len(x)==2 and abs(x[0]-x[30])>=min(MOSSA,max(.8,.2*x[30])):A.append(dict(livello='att',titolo=f'{nome(l)} si muove in fretta',testo=f'In 30 giorni la media è passata da {it(x[30])} a {it(x[0])}%.',fare='Controlla che il movimento si veda in più istituti. Se è vero, la previsione lo segue già da sola.'))
     for r in righe:
         if giorno(r['pub'])>14:continue
         for l,x in r['y'].items():
             z=(x[0]-x[1])/x[-1]
-            if x[1]>=MINIMO and abs(z)>=STRANO:A.append(dict(livello='att',titolo=f"{r['ist']} si stacca su {nome(l)}",testo=f"Nel sondaggio chiuso il {r['al'][8:]}/{r['al'][5:7]} è al {it(x[0])}%; ci aspettavamo {it(x[1])}%, già contando le abitudini dell’istituto."))
+            if x[1]>=MINIMO and abs(z)>=STRANO:A.append(dict(livello='att',titolo=f"{r['ist']} si stacca su {nome(l)}",testo=f"Nel sondaggio chiuso il {r['al'][8:]}/{r['al'][5:7]} è al {it(x[0])}%; ci aspettavamo {it(x[1])}%, già contando le abitudini dell’istituto.",fare='Controlla che il dato sia giusto alla fonte. Un caso isolato pesa poco nella media: non serve fare altro.'))
     ult=max((r['pub'] for r in righe),default=None)
-    if ult and giorno(ult)>FERMI:A.append(dict(livello='att',titolo='Nessun sondaggio nuovo',testo=f'L’ultimo è uscito {giorno(ult)} giorni fa: la previsione vale quanto valeva allora.'))
-    if g['stato']=='altro':A.append(dict(livello='int',titolo='Un altro metodo anticipa meglio i sondaggi',testo=f"{METODI[g['migliore']]}: la differenza supera il margine del caso. Prima di cambiare, rifare la prova sulle elezioni passate."))
-    if g['sondaggi']>=MIN_SONDAGGI and g['dentro']<80:A.append(dict(livello='int',titolo='Margini troppo stretti',testo=f"Solo {it(g['dentro'],0)} valori su 100 sono caduti nel margine che doveva contenerne 90."))
+    if ult and giorno(ult)>FERMI:A.append(dict(livello='att',titolo='Nessun sondaggio nuovo',testo=f'L’ultimo è uscito {giorno(ult)} giorni fa: la previsione vale quanto valeva allora.',fare='Nelle feste è normale. Altrimenti controlla che doppiacifra si legga ancora.'))
+    if g['stato']=='altro':A.append(dict(livello='int',titolo='Un altro metodo anticipa meglio i sondaggi',testo=f"{METODI[g['migliore']]}: la differenza supera il margine del caso. Prima di cambiare, rifare la prova sulle elezioni passate.",fare='Chiedi di rifare la prova sul passato con questo metodo. Si cambia solo se migliora anche lì.'))
+    if g['sondaggi']>=MIN_SONDAGGI and g['dentro']<80:A.append(dict(livello='int',titolo='Margini troppo stretti',testo=f"Solo {it(g['dentro'],0)} valori su 100 sono caduti nel margine che doveva contenerne 90.",fare='Chiedi di ricontrollare la taratura: la previsione potrebbe essere troppo sicura di sé.'))
     return sorted(A,key=lambda a:('int','att','ok').index(a['livello']))
 def istituti(righe,oggi):
     """ultimi 90 giorni: quanto si scosta ogni istituto da cio' che ci si aspettava da lui, e verso quale area pende di solito"""

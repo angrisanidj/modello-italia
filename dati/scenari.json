@@ -8,6 +8,8 @@
   "m5s-solo": {"nome": "M5S fuori dal campo largo", "testo": "Il Movimento 5 Stelle corre da solo, come nel 2022. Il resto non cambia.",
    "coalizioni": {"cdx": ["fdi", "lega", "fi", "nm", "sud-chiama-nord"], "csx": ["pd", "avs", "iv", "pe"], "m5s": ["m5s"], "az": ["az"], "fn": ["fn"]}},
   "az-csx": {"nome": "Azione con il campo largo", "testo": "Azione si allea con il centrosinistra. Il resto non cambia.",
-   "coalizioni": {"cdx": ["fdi", "lega", "fi", "nm", "sud-chiama-nord"], "csx": ["pd", "m5s", "avs", "iv", "pe", "az"], "fn": ["fn"]}}
+   "coalizioni": {"cdx": ["fdi", "lega", "fi", "nm", "sud-chiama-nord"], "csx": ["pd", "m5s", "avs", "iv", "pe", "az"], "fn": ["fn"]}},
+  "az-cdx": {"nome": "Azione con il centrodestra", "testo": "Azione si allea con il centrodestra. Il resto non cambia.",
+   "coalizioni": {"cdx": ["fdi", "lega", "fi", "nm", "sud-chiama-nord", "az"], "csx": ["pd", "m5s", "avs", "iv", "pe"], "fn": ["fn"]}}
  }
 }
