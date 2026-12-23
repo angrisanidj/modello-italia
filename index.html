@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><meta name="versione" content="905c4631"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="it"><head><meta charset="utf-8"><meta name="versione" content="0bbe38a3"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elezioni politiche 2027: chi avrà la maggioranza in Parlamento</title>
 <meta name="description" content="Il modello sulle prossime elezioni politiche italiane: sondaggi, seggi di Camera e Senato con la nuova legge elettorale, alleanze e probabilità.">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#0a1812">
@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath d='M0 0h1v3H0z' fill='%23009246'/%3E%3Cpath d='M1 0h1v3H1z' fill='%23fff'/%3E%3Cpath d='M2 0h1v3H2z' fill='%23ce2b37'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500..700&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
-<link rel="stylesheet" href="comune.css?v=a17cf5a8"><link rel="stylesheet" href="pagina.css?v=032fb060"></head><body>
+<link rel="stylesheet" href="comune.css?v=a17cf5a8"><link rel="stylesheet" href="pagina.css?v=374c7943"></head><body>
 <svg class="bandiera" viewBox="0 0 300 180" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="om" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".22" stop-color="#fff" stop-opacity=".12"/><stop offset=".45" stop-color="#000" stop-opacity=".38"/><stop offset=".68" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs><path fill="#009246" d="M0 14Q50-6 100 12V166Q50 148 0 168Z"/><path fill="#e8e4dc" d="M100 12Q150 30 200 14V168Q150 184 100 166Z"/><path fill="#ce2b37" d="M200 14Q250-2 300 14V170Q250 152 200 168Z"/><path fill="url(#om)" d="M0 14Q50-6 100 12Q150 30 200 14Q250-2 300 14V170Q250 152 200 168Q150 184 100 166Q50 148 0 168Z"/></svg>
 <nav class="menu" id="menu" aria-label="Pagine del sito"><div class="mi"><a class="mm" href="./">Modello Italia</a><div class="mp"><a href="./" aria-current="page">Previsione</a><a href="programmi.html">Programmi</a><a href="test.html">Test</a><a href="risultati.html">Mappe</a></div><button type="button" id="mse" aria-expanded="false" aria-controls="mpan">Sezioni</button></div><div class="pann" id="mpan" hidden></div><div id="mip" class="mip" hidden><button type="button" id="mipb" aria-expanded="false" aria-controls="mipan"><span id="mipt"></span><b>Cambia</b></button></div><div class="pann" id="mipan" hidden></div></nav>
 <main>
@@ -21,9 +21,10 @@
 <div id="kpi" class="card"><div class="testa"><div><p class="m" id="csc"></p><h2 id="cat" data-menu="Chi ha la maggioranza"></h2></div><button id="im1" type="button">Salva immagine</button></div><p class="m" id="cdef">Quante simulazioni su 100 danno la maggioranza in tutte e due le Camere.</p><div id="campo"></div><p class="m" id="cdis">Ogni punto è una simulazione. Toccane uno per vedere il suo Parlamento.</p>
 <details id="cdat"><summary id="cdats"></summary><p class="m" id="cdata"></p></details></div>
 <div class="card" id="aula"><div class="testa"><div><h2 class="h3">Il Parlamento, simulazione per simulazione</h2><p class="m" id="aut" role="status"></p></div><button id="im5" type="button">Salva immagine</button></div>
+<div class="gr esiti" id="auk" role="group" aria-label="Quale esito mostrare"></div>
 <div class="passa"><button type="button" id="aum" aria-label="Simulazione precedente">‹</button><div><input type="range" id="aur" min="0" max="99" step="1" aria-label="Simulazione"><div class="sc" aria-hidden="true"><span>più a favore del centrosinistra</span><span>più a favore del centrodestra</span></div></div><button type="button" id="aup" aria-label="Simulazione successiva">›</button><button type="button" id="auc">A caso</button></div>
 <div class="gr cam2" role="group" aria-label="Camera o Senato"></div><div class="aule"><div id="auc1"></div><div id="aus1"></div></div>
-<p class="m" id="aun">Al centro dell’aula ci sono le liste fuori dalle due coalizioni. Gli anelli sono i seggi del premio, i punti più chiari gli eletti all’estero, in Valle d’Aosta e in Trentino-Alto Adige. Tocca un nome per metterlo in evidenza.</p></div>
+<p class="m" id="aun">Per ogni esito mostriamo la simulazione più vicina alla mediana del suo gruppo; con il cursore le vedi tutte e cento. Al centro dell’aula ci sono le liste fuori dalle due coalizioni. Gli anelli sono i seggi del premio, i punti più chiari gli eletti all’estero, in Valle d’Aosta e in Trentino-Alto Adige. Tocca un nome per metterlo in evidenza.</p></div>
 <div class="card fat" id="fatti"></div>
 <div class="card" id="set"><h2 class="h3">Nell’ultima settimana</h2><ul id="setl"></ul><p class="m" id="setd"></p></div>
 <div class="porte tre-p"><a class="rimando" href="programmi.html"><span class="rv scelte" aria-hidden="true"><i class="si">✓ Sì</i><i>No</i></span><span class="rt"><em>I programmi</em><strong>Chi propone cosa</strong><span>Le posizioni degli undici partiti su 21 temi, ognuna con la frase originale e la sua fonte.</span></span><span class="rf" aria-hidden="true">→</span></a>
@@ -71,4 +72,4 @@
 <footer><strong id="condt" style="color:var(--fg)">Condividi la pagina</strong><div class="cond" id="cond" role="group" aria-labelledby="condt"></div><p id="conde" role="status"></p>
 <p style="margin-top:22px">Sondaggi: archivio di <a href="https://www.doppiacifra.it">doppiacifra</a> (Lorenzo Ruffino), licenza <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.it">CC BY-NC 4.0</a>. Risultati elettorali: <a href="https://elezionistorico.interno.gov.it">Ministero dell’Interno</a>. Elaborazione di Daniele Angrisani.</p>
 <p id="versione"><strong style="color:var(--fg)">Versione 1.2</strong>, 23 dicembre 2026. Nuova grafica: i seggi di ogni simulazione, i partiti da spostare tutti insieme, il menu in alto. I calcoli della previsione non cambiano.</p></footer>
-</main><script src="comune.js?v=83a20600"></script><script src="motore.js?v=4a7aaf41"></script><script src="pagina.js?v=06caab7a"></script></body></html>
+</main><script src="comune.js?v=83a20600"></script><script src="motore.js?v=4a7aaf41"></script><script src="pagina.js?v=4e77d323"></script></body></html>

@@ -17,16 +17,21 @@ const ora=()=>J.risultati[`${S.sc}|${S.le}|${S.qu}`];
 function esito(c){return c[4]=='n'?'nessuno':c[4]=='a'?'cdx':c[4]=='b'?'csx':'nessuno'}
 const conLogo=k=>{const s=el('span',null,'cl');s.append(logo(P[k]?.[0]||k,colore(k)),el('span',P[k]?.[0]||k));return s};
 function conta(R){const g={csx:[],nessuno:[],cdx:[]};R.campione.forEach((c,i)=>g[esito(c)].push(Object.assign(c,{i})));return g}
+// la simulazione tipica di un esito: quella con i seggi, di coalizioni e liste nelle due Camere, piu' vicini alla mediana del suo gruppo. La mediana di tutte
+// e cento cadrebbe quasi sempre su un pareggio, che e' l'esito piu' raro: con il premio i risultati stanno in due gruppi lontani
+function tipica(v){const f=c=>[...c.slice(0,4),...c[5],...c[6]],X=v.map(f),m=X[0].map((_,j)=>{const a=X.map(x=>x[j]).sort((p,q)=>p-q),h=a.length>>1;return a.length%2?a[h]:(a[h-1]+a[h])/2}),d=X.map(x=>x.reduce((s,y,j)=>s+Math.abs(y-m[j]),0));return v[d.indexOf(Math.min(...d))].i}
 let PRIMA=null;                                                                  // dov'erano i punti prima dell'ultimo cambiamento: da li' si muovono verso il posto nuovo
 function campo(R){
   const box=$('campo'),W=larga(box),st=W<560,g=conta(R),r=st?4.6:7.5,p=st?12.5:21,cw=W/3,per=Math.max(4,Math.floor((cw-(st?10:40))/p)),alt=Math.max(...Object.values(g).map(v=>Math.ceil(v.length/per)));
   const T=st?62:78,H=T+alt*p+6,s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':Object.entries(g).map(([k,v])=>`${k=='nessuno'?'Nessuna maggioranza':B[k][0]}: ${v.length} simulazioni su 100`).join('; ')}),f=el('div',null,'g'),ora={W,n:{},p:{}},prima=PRIMA?.W==W&&!calmo.matches?PRIMA:null,voli=[];
-  if(S.cs==null)S.cs=49;
+  // all'inizio, e a ogni cambio di ipotesi, si mostra l'esito piu' probabile; se il lettore ne ha scelto uno resta quello
+  const ip=[S.sc,S.le,S.qu].join();S.tip=Object.fromEntries(Object.entries(g).map(([k,v])=>[k,v.length?tipica(v):null]));S.quanti=Object.fromEntries(Object.entries(g).map(([k,v])=>[k,v.length]));
+  if(S.ip!=ip){S.ip=ip;const q={csx:R.maggioranza.csx||0,cdx:R.maggioranza.cdx||0,nessuno:R.nessuna||0},k=S.gr&&g[S.gr].length?S.gr:Object.keys(q).filter(k=>g[k].length).sort((a,b)=>q[b]-q[a])[0];S.cs=S.tip[k]}
   Object.entries(g).forEach(([k,v],i)=>{const x0=i*cw+(i?st?6:20:0),n=sv('text',{x:x0,y:st?48:60,class:'cp'},v.length);ora.n[k]=v.length;ora.p[k]=[];
     s.append(sv('text',{x:x0,y:14,class:'cz'},k=='nessuno'?(st?'Nessuno':'Nessuna maggioranza'):B[k][0]),n);if(prima)contaFino(n,prima.n[k],v.length);
     v.sort((a,b)=>(a.i-b.i)*(k=='cdx'?-1:1)).forEach((c,j)=>{const x=x0+r+j%per*p,y=T+r+Math.floor(j/per)*p,q=sv('circle',{cx:x,cy:y,r,fill:B[k][1],'data-i':c.i});ora.p[k].push([x,y]);
       q.addEventListener('pointermove',e=>{if(e.pointerType=='mouse')fumetto(f,e,[k=='nessuno'?'Nessuna maggioranza':`Maggioranza al ${B[k][0].toLowerCase()}`,`Camera: centrosinistra ${c[1]}, centrodestra ${c[0]}`,`Senato: centrosinistra ${c[3]}, centrodestra ${c[2]}`,'Clic per vedere il Parlamento'],null)});q.addEventListener('pointerleave',()=>via(f));
-      q.addEventListener('click',()=>{S.cs=c.i;parlamento();const b=$('aula').getBoundingClientRect();if(b.top>innerHeight*.55)$('aula').scrollIntoView({block:b.height<innerHeight*.8?'end':'start'})});s.append(q);voli.push([q,k,j,x,y])})});
+      q.addEventListener('click',()=>{S.gr=null;S.cs=c.i;parlamento();const b=$('aula').getBoundingClientRect();if(b.top>innerHeight*.55)$('aula').scrollIntoView({block:b.height<innerHeight*.8?'end':'start'})});s.append(q);voli.push([q,k,j,x,y])})});
   f.append(s);box.replaceChildren(f);
   // chi resta nella stessa colonna scivola al suo posto; chi e' in piu' in una colonna vola in quella che ne ha di meno
   if(prima){const liberi=Object.keys(g).flatMap(k=>prima.p[k].slice(g[k].length).map(q=>[k,...q]));voli.forEach(([q,k,j,x,y],i)=>{const a=j<prima.p[k].length?[k,...prima.p[k][j]]:liberi.shift();if(!a||(a[0]==k&&a[1]==x&&a[2]==y))return;q.animate?.([{transform:`translate(${a[1]-x}px,${a[2]-y}px)`,fill:B[a[0]][1]},{transform:'none',fill:B[k][1]}],{duration:650,delay:a[0]==k?0:Math.min(300,i*6),easing:'cubic-bezier(.4,.1,.2,1)',fill:'backwards'})})}
@@ -50,9 +55,12 @@ function disegnaAule(a,b,nomi,r){                                               
 const elencoSeggi=a=>a.map(x=>{const v={};x.bl.forEach(b=>v[b.sigla]=(v[b.sigla]||0)+b.n);return`${x.t}: ${Object.entries(v).filter(([,n])=>n).sort((p,q)=>q[1]-p[1]).map(([s,n])=>`${s} ${n}`).join(', ')}.`}).join(' ');
 function parlamento(){
   const R=ora(),c=R.campione[S.cs],nomi=Object.keys(J.scenari.scenari[S.sc].coalizioni),k=esito(c);S.aula=disegnaAule('auc1','aus1',nomi,{lc:c[5],ls:c[6],xc:c[7],xs:c[8],premio:c[9]});
-  $('aut').textContent=`Simulazione ${S.cs+1} su 100${S.cs==49?', quella di mezzo':''}: ${k=='nessuno'?'nessuna coalizione ha la maggioranza in tutte e due le Camere':`maggioranza al ${B[k][0].toLowerCase()}`}${c[9]>=0?'':S.le=='180-2026'?' e il premio non scatta':''}.`;
+  gruppo($('auk'),[['csx','Vince il centrosinistra'],['nessuno','Nessuna maggioranza'],['cdx','Vince il centrodestra']],Object.keys(S.tip).find(k=>S.tip[k]==S.cs)||'',x=>{S.gr=x;S.cs=S.tip[x];parlamento()});
+  [...$('auk').children].forEach((b,i)=>{const x=['csx','nessuno','cdx'][i];b.append(el('b',S.quanti[x]));b.disabled=!S.quanti[x]});
+  const volte=quanti(S.quanti[k],'simulazione','simulazioni')+' su 100';
+  $('aut').textContent=S.tip[k]==S.cs?`${k=='nessuno'?'Se nessuno ha la maggioranza in tutte e due le Camere':`Se la maggioranza va al ${B[k][0].toLowerCase()}`}, il Parlamento tipico è questo. Succede in ${volte}.`:`Simulazione ${S.cs+1} su 100: ${k=='nessuno'?'nessuna coalizione ha la maggioranza in tutte e due le Camere':`maggioranza al ${B[k][0].toLowerCase()}`}${c[9]>=0?'':S.le=='180-2026'?' e il premio non scatta':''}.`;
   $('aur').value=S.cs;$('aur').setAttribute('aria-valuetext',$('aut').textContent);$('aum').disabled=S.cs==0;$('aup').disabled=S.cs==99;$('campo').querySelectorAll('circle').forEach(q=>q.classList.toggle('scelto',+q.dataset.i==S.cs))}
-function comandiAula(){document.querySelectorAll('.cam2').forEach(g=>{const a=g.nextElementSibling,m=v=>{a.classList.toggle('sen',v=='s');gruppo(g,[['c','Camera'],['s','Senato']],v,m)};m('c')});const v=n=>{S.cs=Math.max(0,Math.min(99,n));parlamento()};$('aur').oninput=()=>v(+$('aur').value);$('aum').onclick=()=>v(S.cs-1);$('aup').onclick=()=>v(S.cs+1);$('auc').onclick=()=>{let n;do n=Math.floor(Math.random()*100);while(n==S.cs);v(n)};
+function comandiAula(){document.querySelectorAll('.cam2').forEach(g=>{const a=g.nextElementSibling,m=v=>{a.classList.toggle('sen',v=='s');gruppo(g,[['c','Camera'],['s','Senato']],v,m)};m('c')});const v=n=>{S.gr=null;S.cs=Math.max(0,Math.min(99,n));parlamento()};$('aur').oninput=()=>v(+$('aur').value);$('aum').onclick=()=>v(S.cs-1);$('aup').onclick=()=>v(S.cs+1);$('auc').onclick=()=>{let n;do n=Math.floor(Math.random()*100);while(n==S.cs);v(n)};
   salva('im5','parlamento',()=>['Il Parlamento in una simulazione',`${$('aut').textContent} ${$('csc').textContent}. ${elencoSeggi(S.aula)}`,[['Camera (maggioranza 201)',$('auc1').querySelector('svg')],['Senato (maggioranza 101)',$('aus1').querySelector('svg')]]])}
 
 // quanto conta la data: la stessa ipotesi con un'altra data del voto. Senza questa riga, quando i numeri arrotondati coincidono, sembra che il comando non funzioni
