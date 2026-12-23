@@ -240,29 +240,31 @@ function mostraProva(){
 // ---------- date e fatti ----------
 function fatti(){
   const C=J.calendario,q=vq(),box=$('fatti');box.replaceChildren(...[[`Giorni al ${breveData(dataDi(q))}`,J.giorni[q],C.ufficiale?'data ufficiale':q=='voto'?'data non ufficiale':'scadenza naturale'],['Per la maggioranza','201 e 101','deputati e senatori'],['Per il premio','42%','in entrambe le Camere'],['Sondaggi usati',mil(J.sondaggi),'dal gennaio 2025']].map(([k,v,n])=>{const d=el('div');d.append(el('span',k),el('b',v),el('span',n));return d}))}
-// un riquadro per ogni mese con una data, come nel modello Francia: sopra i giorni, sotto che cosa succede. Le scadenze di legge (`prima`, in giorni) si
+// un riquadro per ogni mese con una data, come nel modello Francia: sopra i giorni, sotto che cosa succede, ma solo quando si tocca un giorno cerchiato. Le scadenze di legge (`prima`, in giorni) si
 // calcolano dalla data del voto, quindi seguono l'ipotesi scelta; quelle senza una data stanno in un riquadro a parte. I mesi passati spariscono
 const piu=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10),dalAl=(a,b)=>a.slice(0,7)==b.slice(0,7)?`${+a.slice(8)}–${breveData(b)}`:`${breveData(a)} – ${breveData(b)}`;
 function tappe(q=vq()){
-  const C=J.calendario,V=dataDi(q),o=$('cal'),oggi=new Date().toLocaleDateString('sv'),stretto=innerWidth<=560,nomeMese=(a,m)=>new Date(Date.UTC(a,m-1,1)).toLocaleDateString('it-IT',{month:'long',timeZone:'UTC'});
+  const C=J.calendario,V=dataDi(q),o=$('cal'),oggi=new Date().toLocaleDateString('sv'),nomeMese=(a,m)=>new Date(Date.UTC(a,m-1,1)).toLocaleDateString('it-IT',{month:'long',timeZone:'UTC'});
   const tutte=[...C.tappe.filter(t=>!t.solo||t.solo==q).map(t=>{if(t.prima==null)return{...t,giorni:t.data?[t.data,...(t.altre||[])]:[]};const a=piu(V,-t.prima),b=t.fino==null?a:piu(V,-t.fino),g=[];for(let d=a;d<=b;d=piu(d,1))g.push(d);return{...t,data:a,giorni:g,quando:t.entro?`Entro ${/^(1|8|11)$/.test(+a.slice(8))?'l’':'il '}${breveData(a)}`:t.fino==null?breveData(a):dalAl(a,b)}}),
     {data:V,giorni:[V],voto:1,quando:breveData(V),titolo:C.ufficiale?'Si vota per il Parlamento':'Il voto per il Parlamento',testo:C.ufficiale?'La data è ufficiale.':q=='voto'?'È la data di cui si parla di più, ma non è ufficiale.':'È la prima domenica dopo la fine della legislatura: un’ipotesi di comodo, perché si potrebbe votare fino al 22 dicembre.'}];
   const T=tutte.filter(t=>t.data).sort((a,b)=>a.data.localeCompare(b.data)||(b.voto||0)-(a.voto||0)),senza=tutte.filter(t=>!t.data),fine=t=>t.giorni.at(-1),pros=T.find(t=>fine(t)>=oggi),mesi=[...new Set(T.map(t=>t.data.slice(0,7)))],vivi=mesi.filter(m=>m>=oggi.slice(0,7)),M=vivi.length?vivi:mesi,tipo=t=>(t.voto?'voto':t.circa?'circa':'')+(t.data&&fine(t)<oggi?' fatta':'');
   const Q=Object.keys(J.giorni);$('calq').hidden=Q.length<2;gruppo($('calq'),Q.map(k=>[k,k=='voto'?`Voto il ${breveData(C.voto)}`:'Scadenza naturale']),q,tappe);
-  $('caln').textContent=C.ufficiale?'La data del voto è ufficiale. Le scadenze delle liste sono quelle previste dalla legge.':'La data del voto non è ufficiale: le scadenze di legge sono calcolate su quella scelta qui sotto e si sposterebbero con lei. Tratteggiate le date ancora incerte.';
-  const voce=(t,celle)=>{const r=el('li',null,tipo(t)+(t==pros?' pros':'')),d=el('div'),n=t.data?Math.round((Date.parse(t.data)-Date.parse(oggi))/864e5):0,qn=el('small',t.quando),p=el('p',t.testo+' '),h=el('span',t.data?String(+t.data.slice(8)):'?','ev '+tipo(t));h.setAttribute('aria-hidden','true');
+  $('caln').textContent=C.ufficiale?'La data del voto è ufficiale. Tocca un giorno cerchiato per sapere che cosa succede.':'La data del voto non è ufficiale: le scadenze di legge sono calcolate su quella scelta qui sotto e si sposterebbero con lei. Tocca un giorno cerchiato per sapere che cosa succede; quelli tratteggiati sono ancora incerti.';
+  const voce=t=>{const r=el('li',null,tipo(t)+(t==pros?' pros':'')),d=el('div'),n=t.data?Math.round((Date.parse(t.data)-Date.parse(oggi))/864e5):0,qn=el('small',t.quando),p=el('p',t.testo+' '),h=el('span',t.data?String(+t.data.slice(8)):'?','ev '+tipo(t));h.setAttribute('aria-hidden','true');
     if(t.data&&!t.circa)qn.append(' · ',el('em',fine(t)<oggi?'trascorso':n<0?'in corso':n==0?'oggi':n==1?'domani':`tra ${n} giorni`));
     if(t.fonte){const x=el('a','Fonte');x.href=t.fonte;x.target='_blank';x.rel='noopener';x.setAttribute('aria-label','Fonte: '+t.titolo);p.append(x)}
-    const v=stretto?el('summary'):d;v.append(qn,el('strong',t.titolo));if(stretto){const z=el('details');z.open=t==pros;z.append(v,p);d.append(z)}else d.append(p);r.append(h,d);
-    const mie=t.giorni.map(g=>celle[g]).filter(Boolean),acc=v=>()=>[r,...mie].forEach(e=>e.classList.toggle('qui',v));for(const x of [r,...mie]){x.addEventListener('pointerenter',acc(true));x.addEventListener('pointerleave',acc(false))}return r};
+    d.append(qn,el('strong',t.titolo),p);r.append(h,d);return r};
+  // si apre un giorno alla volta; un secondo tocco lo richiude
+  const giorni=new Map(),liste=[];let aperto=null;
+  const apri=id=>{aperto=aperto==id?null:id;const E=aperto?T.filter(t=>t.giorni.includes(aperto)):[];giorni.forEach((b,g)=>{b.setAttribute('aria-expanded',g==aperto);b.classList.toggle('qui',E.some(t=>t.giorni.includes(g)))});liste.forEach(([k,l])=>{const v=aperto?.startsWith(k)?E:[];l.replaceChildren(...v.map(voce));l.hidden=!v.length})};
   o.replaceChildren(...M.map((k,i)=>{
-    const [a,m]=k.split('-').map(Number),s=el('section',null,'card mese'),g=el('div',null,'giorni'),l=el('ol',null,'date'),E=T.filter(t=>t.data.startsWith(k)),nm=nomeMese(a,m),celle={};
-    g.setAttribute('aria-hidden','true');g.append(...'LMMGVSD'.split('').map(x=>el('i',x)));
+    const [a,m]=k.split('-').map(Number),s=el('section',null,'card mese'),g=el('div',null,'giorni'),l=el('ol',null,'date'),nm=nomeMese(a,m);
+    l.setAttribute('aria-live','polite');l.hidden=true;liste.push([k,l]);g.append(...'LMMGVSD'.split('').map(x=>{const i=el('i',x);i.setAttribute('aria-hidden','true');return i}));
     const primo=(new Date(Date.UTC(a,m-1,1)).getUTCDay()+6)%7,quantiG=new Date(Date.UTC(a,m,0)).getUTCDate();
-    for(let d=1;d<=quantiG;d++){const id=`${k}-${String(d).padStart(2,'0')}`,t=T.find(t=>t.giorni.includes(id)),b=el('b',String(d),(t?'ev '+tipo(t):'')+(id==oggi?' oggi':''));if(d==1)b.style.gridColumn=primo+1;celle[id]=b;g.append(b)}
-    l.append(...E.map(t=>voce(t,celle)));s.append(el('h3',`${nm[0].toUpperCase()+nm.slice(1)} ${a}`),g,l);
+    for(let d=1;d<=quantiG;d++){const id=`${k}-${String(d).padStart(2,'0')}`,E=T.filter(t=>t.giorni.includes(id)),t=E[0],b=el(t?'button':'b',String(d),(t?'ev '+tipo(t):'')+(id==oggi?' oggi':''));if(d==1)b.style.gridColumn=primo+1;if(t){b.type='button';b.title=E.map(x=>x.titolo).join('; ');b.setAttribute('aria-label',`${breveData(id)}: ${b.title}`);b.setAttribute('aria-expanded',false);b.onclick=()=>apri(id);giorni.set(id,b)}else b.setAttribute('aria-hidden','true');g.append(b)}
+    s.append(el('h3',`${nm[0].toUpperCase()+nm.slice(1)} ${a}`),g,l);
     if(M[i+1]){const [a2,m2]=M[i+1].split('-').map(Number),v=[];for(let x=a*12+m;x<a2*12+m2-1;x++)v.push(nomeMese(Math.floor(x/12),x%12+1));if(v.length)s.append(el('p',`${/^a/.test(v[0])?'Ad':'A'} ${v.length>1?v.slice(0,-1).join(', ')+' e '+v.at(-1):v[0]} nessuna scadenza.`,'m vuoti'))}
-    return s}),...(senza.length?[(()=>{const s=el('section',null,'card mese senza'),l=el('ol',null,'date');l.append(...senza.map(t=>voce(t,{})));s.append(el('h3','Ancora senza una data'),l);return s})()]:[]))}
+    return s}),...(senza.length?[(()=>{const s=el('section',null,'card mese senza'),l=el('ol',null,'date');l.append(...senza.map(voce));s.append(el('h3','Ancora senza una data'),l);return s})()]:[]))}
 
 const TESTI={
   silenzio:['La previsione è sospesa fino al voto','Nei quindici giorni prima delle elezioni la legge vieta di diffondere sondaggi, anche se fatti prima. Per questo la previsione, la media e l’elenco dei sondaggi tornano visibili solo dopo la chiusura dei seggi. I programmi dei partiti, il test e le mappe restano consultabili.'],
