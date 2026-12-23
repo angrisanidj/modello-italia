@@ -77,8 +77,10 @@ function emiciclo(box,{tot,magg,blocchi,testi,titolo}){
   const [a,b]=testi;g.t[0].textContent=a.n;g.t[0].style.fill=a.c;g.t[1].textContent=b.n;g.t[1].style.fill=b.c;g.t[2].textContent='Maggioranza '+magg;
   g.s.setAttribute('aria-label',`${titolo||''}: ${a.nome} ${a.n}, ${b.nome} ${b.n}, maggioranza ${magg}. ${blocchi.filter(x=>x.n).map(x=>`${x.nome} ${x.n}`).join(', ')}`);
   // scelta: una lista (k) o una coalizione intera (g)
-  const attenua=q=>{const mia=b=>!q||(q.g?(b.g||b.k)==q.g:b.k==q.k);g.c.forEach((e,j)=>e.classList.toggle('giu',!chi[j]||!mia(chi[j])));gruppi.forEach(u=>u.e.classList.toggle('giu',!blocchi.some(b=>b.n&&(b.g||b.k)==u.k&&mia(b))))};let fisso=null;
-  const tasti=()=>[...g.q.children,...g.l.children],tasto=(x,q,classe,c,nome,n)=>{const e=el('button',null,'chip '+classe);e.type='button';e.style.setProperty('--c',c);e.append(el('i'),el('span',nome),el('b',n));e.title=x.nome;e.setAttribute('aria-pressed','false');
+  const attenua=q=>{const mia=b=>!q||(q.g?(b.g||b.k)==q.g:b.k==q.k);g.c.forEach((e,j)=>e.classList.toggle('giu',!chi[j]||!mia(chi[j])));gruppi.forEach(u=>u.e.classList.toggle('giu',!blocchi.some(b=>b.n&&(b.g||b.k)==u.k&&mia(b))));
+    // anche le pastiglie: restano accese quelle che c'entrano. Con una coalizione, il numero di quelle divise tra piu' coalizioni (gli eletti all'estero) e' solo la sua parte
+    tasti().forEach(e=>{const x=e._q,m=blocchi.filter(b=>b.n&&(x.g?(b.g||b.k)==x.g:b.k==x.k)),s=m.filter(mia);e.classList.toggle('spenta',!s.length);if(!x.g)e.lastChild.textContent=(q?.g&&s.length?s:m).reduce((t,b)=>t+b.n,0)})};let fisso=null;
+  const tasti=()=>[...g.q.children,...g.l.children],tasto=(x,q,classe,c,nome,n)=>{const e=el('button',null,'chip '+classe);e.type='button';e.style.setProperty('--c',c);e.append(el('i'),el('span',nome),el('b',n));e._q=q;e.title=x.nome;e.setAttribute('aria-pressed','false');
     e.onclick=()=>{fisso=fisso==q?null:q;tasti().forEach(y=>y.setAttribute('aria-pressed',y==e&&!!fisso));attenua(fisso)};e.onpointerenter=v=>{if(v.pointerType=='mouse')attenua(q)};e.onpointerleave=v=>{if(v.pointerType=='mouse')attenua(fisso)};return e};
   g.q.replaceChildren(...gruppi.filter(u=>u.insieme).map(u=>tasto(u,{g:u.k},'arco',u.c,u.nome,u.a-u.da)));
   // una pastiglia per voce: gli eletti fuori dal riparto nazionale stanno insieme, qualunque sia la coalizione
