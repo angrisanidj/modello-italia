@@ -94,7 +94,7 @@ def completa(storia):
     return storia
 # ---------- 3. avvisi ----------
 TESTA=6;SALTO=10;STRANO=3.;FERMI=10
-def vince(p):return 'testa a testa' if abs(p[0]-p[1])<=TESTA else 'il centrodestra' if p[0]>p[1] else 'il campo largo'
+def vince(p):return 'testa a testa' if abs(p[0]-p[1])<=TESTA else 'il centrodestra' if p[0]>p[1] else 'il Campo Largo'
 def avvisi(oggi,righe,storia,g):
     """livello: 'int' da guardare subito, 'att' da tenere d'occhio, 'ok' informazione"""
     A=[];vecchie=[r for r in storia if (oggi-dt.date.fromisoformat(r['data'])).days>=7][-1:];u=storia[-1]['var'];q=u['ufficiale']['p'];giorno=lambda d:(oggi-dt.date.fromisoformat(d)).days
@@ -102,11 +102,11 @@ def avvisi(oggi,righe,storia,g):
         p=u[k]['p'];s=max(abs(p[0]-q[0]),abs(p[1]-q[1]))
         diversa=lambda w:vince(w[k]['p'])!=vince(w['ufficiale']['p']) or max(abs(w[k]['p'][i]-w['ufficiale']['p'][i]) for i in(0,1))>=SALTO
         nota=bool(vecchie) and diversa(vecchie[0]['var'])                     # c'era gia' una settimana fa: si ricorda, non si grida ogni giorno
-        if diversa(u):A.append(dict(livello='ok' if nota else 'int' if vince(p)!=vince(q) and s>=SALTO else 'att',titolo='Differenza tra metodi già nota' if nota else 'Da questa settimana un altro metodo dà un risultato diverso',testo=f"{VARIANTI[k]}: {it(p[1],0)} simulazioni su 100 al campo largo e {it(p[0],0)} al centrodestra; l’ufficiale dice {it(q[1],0)} e {it(q[0],0)}. Il risultato dipende dal metodo, non solo dai sondaggi.",fare='Guarda la scheda Modelli per capire che cosa cambia. Se scrivi della previsione, di’ che il risultato dipende anche dal metodo.'))
+        if diversa(u):A.append(dict(livello='ok' if nota else 'int' if vince(p)!=vince(q) and s>=SALTO else 'att',titolo='Differenza tra metodi già nota' if nota else 'Da questa settimana un altro metodo dà un risultato diverso',testo=f"{VARIANTI[k]}: {it(p[1],0)} simulazioni su 100 al Campo Largo e {it(p[0],0)} al centrodestra; l’ufficiale dice {it(q[1],0)} e {it(q[0],0)}. Il risultato dipende dal metodo, non solo dai sondaggi.",fare='Guarda la scheda Modelli per capire che cosa cambia. Se scrivi della previsione, di’ che il risultato dipende anche dal metodo.'))
     v=[r for r in storia if giorno(r['data'])>=7]
     if v:
         w=v[-1]['var']['ufficiale']['p'];s=q[1]-w[1];z=q[0]-w[0]
-        if max(abs(s),abs(z))>=SALTO:A.append(dict(livello='att',titolo='La previsione si è mossa in fretta',testo=f"Dal {v[-1]['data'][8:]}/{v[-1]['data'][5:7]} il campo largo è passato da {it(w[1],0)} a {it(q[1],0)} simulazioni su 100, il centrodestra da {it(w[0],0)} a {it(q[0],0)}.",fare='Nella scheda Oggi guarda quali partiti si sono mossi, poi nella scheda Sondaggi se lo dicono più istituti o uno solo.'))
+        if max(abs(s),abs(z))>=SALTO:A.append(dict(livello='att',titolo='La previsione si è mossa in fretta',testo=f"Dal {v[-1]['data'][8:]}/{v[-1]['data'][5:7]} il Campo Largo è passato da {it(w[1],0)} a {it(q[1],0)} simulazioni su 100, il centrodestra da {it(w[0],0)} a {it(q[0],0)}.",fare='Nella scheda Oggi guarda quali partiti si sono mossi, poi nella scheda Sondaggi se lo dicono più istituti o uno solo.'))
     for r in righe:
         if giorno(r['pub'])>14:continue
         for l,x in r['y'].items():

@@ -2,7 +2,7 @@
  "voto": "2027-05-30",
  "ufficiale": false,
  "chiusura": null,
- "nota": "'voto' e' la data che la pagina mostra per prima, 'ipotesi' le altre. Con il decreto: correggere 'voto', mettere 'ufficiale' a true e in 'chiusura' l'ora in cui chiudono i seggi (per esempio 2027-05-31T15:00).",
+ "nota": "'voto' e' la data che la pagina mostra per prima, 'ipotesi' le altre. Con il decreto: correggere 'voto', mettere 'ufficiale' a true e in 'chiusura' l'ora in cui chiudono i seggi (per esempio 2027-05-31T15:00). Tappe: 'data' per una data precisa, 'altre' per altri giorni possibili, 'circa' se e' incerta, 'solo' se vale per una sola ipotesi; senza 'data' finisce tra quelle da fissare. 'prima' e 'fino' sono giorni prima del voto (termini di legge): la pagina calcola la data.",
  "ipotesi": {
   "scadenza": {
    "data": "2027-10-17",
@@ -13,50 +13,113 @@
  "ultima_data_possibile": "2027-12-22",
  "tappe": [
   {
-   "data": "2027-02-28",
-   "quando": "Febbraio 2027",
+   "data": "2027-02-14",
+   "quando": "14 o 28 febbraio (ipotesi)",
    "circa": true,
-   "titolo": "Le primarie del campo largo",
-   "testo": "Per scegliere il candidato premier. Le date di cui si parla sono il 14 e il 28 febbraio, ma non c’è ancora nulla di ufficiale.",
-   "fonte": "https://www.ilpoliticoweb.it/primarie-campo-largo-date-regole-chi-vota/"
+   "titolo": "Le primarie del Campo Largo",
+   "testo": "Per scegliere chi proporre alla guida del governo. Sono i giorni di cui si parla, ma mancano ancora la data e il regolamento.",
+   "fonte": "https://www.ilpoliticoweb.it/primarie-campo-largo-date-regole-chi-vota/",
+   "altre": [
+    "2027-02-28"
+   ]
   },
   {
-   "data": "2027-02-28",
-   "quando": "Da fissare",
+   "data": "2027-03-26",
    "circa": true,
-   "titolo": "La Corte costituzionale sulla legge elettorale",
-   "testo": "Deve decidere sulle quattro questioni sollevate dal Tribunale di Torino, tra cui il premio di maggioranza. Una data non c’è.",
-   "fonte": "https://www.ilpoliticoweb.it/legge-elettorale-consulta-giudice-torino-cosa-succede/"
-  },
-  {
-   "data": "2027-04-15",
-   "quando": "Entro il 15 aprile 2027",
    "solo": "voto",
-   "titolo": "Scioglimento delle Camere, se si vota il 30 maggio",
-   "testo": "Il decreto che convoca gli elettori va pubblicato almeno 45 giorni prima del voto.",
-   "fonte": "https://www.ilpoliticoweb.it/quando-si-vota-nel-2027-ipotesi-fine-maggio/"
+   "quando": "Verso il 26 marzo (ipotesi)",
+   "titolo": "Lo scioglimento delle Camere",
+   "testo": "È la data che circola sui giornali per poter votare il 30 maggio. La decisione spetta al presidente della Repubblica.",
+   "fonte": "https://www.lacapitalenews.it/top-news/elezioni-politiche-il-30-maggio-2027-il-piano-di-palazzo-chigi/"
   },
   {
-   "data": "2027-06-15",
-   "quando": "Primavera 2027",
+   "prima": 45,
+   "entro": true,
+   "titolo": "Il decreto che convoca gli elettori",
+   "testo": "Rende ufficiale la data del voto. Va pubblicato in Gazzetta Ufficiale almeno 45 giorni prima.",
+   "fonte": "https://dait.interno.gov.it/documenti/le-leggi-elettorali-elezioni-politiche-ed.2023.pdf"
+  },
+  {
+   "prima": 44,
+   "fino": 42,
+   "titolo": "I simboli, i programmi e le alleanze",
+   "testo": "I partiti depositano al Ministero dell’Interno il simbolo e il programma, dichiarano con chi si alleano e chi propongono come presidente del Consiglio. Da qui le coalizioni sono definitive.",
+   "fonte": "https://www.normattiva.it/eli/id/2026/10/09/26G00201/ORIGINAL"
+  },
+  {
+   "prima": 35,
+   "fino": 34,
+   "titolo": "Le liste dei candidati",
+   "testo": "Si presentano alle Corti d’appello, dalle 8 del primo giorno alle 20 del secondo.",
+   "fonte": "https://dait.interno.gov.it/documenti/le-leggi-elettorali-elezioni-politiche-ed.2023.pdf"
+  },
+  {
+   "prima": 15,
+   "titolo": "Stop ai sondaggi",
+   "testo": "Da questo giorno la legge vieta di diffonderli, anche se fatti prima. Fino alla chiusura dei seggi si ferma anche la nostra previsione.",
+   "fonte": "https://dait.interno.gov.it/documenti/le-leggi-elettorali-elezioni-politiche-ed.2023.pdf"
+  },
+  {
+   "prima": 1,
+   "titolo": "Il silenzio elettorale",
+   "testo": "Niente comizi né propaganda, il giorno prima e durante il voto.",
+   "fonte": "https://dait.interno.gov.it/documenti/le-leggi-elettorali-elezioni-politiche-ed.2023.pdf"
+  },
+  {
+   "data": "2027-05-30",
    "circa": true,
+   "solo": "voto",
+   "quando": "30 maggio (ipotesi)",
    "titolo": "Le elezioni comunali",
-   "testo": "Votano anche Roma, Milano, Torino e Napoli. Potrebbero tenersi insieme alle politiche.",
-   "fonte": "https://www.quotidiano.net/politica/elezioni-2027-quando-si-vota-le-ipotesi-tra-maggio-e-novembre-hf7mgc1d"
+   "testo": "Votano anche Roma, Milano, Torino e Napoli. Si terrebbero insieme alle politiche.",
+   "fonte": "https://www.lacapitalenews.it/top-news/elezioni-politiche-il-30-maggio-2027-il-piano-di-palazzo-chigi/"
+  },
+  {
+   "data": "2027-06-13",
+   "circa": true,
+   "solo": "voto",
+   "quando": "13 giugno (ipotesi)",
+   "titolo": "I ballottaggi nei comuni",
+   "testo": "Due settimane dopo il primo turno, dove nessun candidato sindaco ha vinto subito.",
+   "fonte": "https://www.lacapitalenews.it/top-news/elezioni-politiche-il-30-maggio-2027-il-piano-di-palazzo-chigi/"
+  },
+  {
+   "prima": -20,
+   "entro": true,
+   "titolo": "La prima riunione delle nuove Camere",
+   "testo": "La Costituzione la prevede entro venti giorni dal voto. Poi si eleggono i presidenti di Camera e Senato e cominciano le consultazioni per il governo.",
+   "fonte": "https://www.senato.it/istituzione/la-costituzione/parte-ii/titolo-i/sezione-i/articolo-61"
   },
   {
    "data": "2027-10-13",
-   "quando": "13 ottobre 2027",
+   "quando": "13 ottobre",
    "titolo": "La fine naturale della legislatura",
    "testo": "Cinque anni dopo la prima riunione delle Camere elette nel 2022.",
-   "fonte": "https://www.ilpoliticoweb.it/quando-si-vota-nel-2027-ipotesi-fine-maggio/"
+   "fonte": "https://www.ilpoliticoweb.it/quando-si-vota-nel-2027-ipotesi-fine-maggio/",
+   "solo": "scadenza"
   },
   {
    "data": "2027-12-22",
-   "quando": "22 dicembre 2027",
+   "quando": "22 dicembre",
    "titolo": "L’ultimo giorno possibile per votare",
    "testo": "La Costituzione concede al massimo settanta giorni dalla fine delle Camere precedenti.",
-   "fonte": "https://www.senato.it/istituzione/la-costituzione/parte-ii/titolo-i/sezione-i/articolo-61"
+   "fonte": "https://www.senato.it/istituzione/la-costituzione/parte-ii/titolo-i/sezione-i/articolo-61",
+   "solo": "scadenza"
+  },
+  {
+   "quando": "Da fissare",
+   "circa": true,
+   "titolo": "La Corte costituzionale sulla legge elettorale",
+   "testo": "Deve decidere sulle quattro questioni sollevate dal Tribunale di Torino, tra cui il premio di maggioranza. Non c’è ancora un’udienza. Se cambiasse la legge, cambierebbe anche la previsione.",
+   "fonte": "https://www.ilpoliticoweb.it/legge-elettorale-consulta-giudice-torino-cosa-succede/"
+  },
+  {
+   "quando": "Primavera 2027",
+   "circa": true,
+   "titolo": "Le elezioni comunali",
+   "testo": "Votano anche Roma, Milano, Torino e Napoli.",
+   "fonte": "https://www.quotidiano.net/politica/elezioni-2027-quando-si-vota-le-ipotesi-tra-maggio-e-novembre-hf7mgc1d",
+   "solo": "scadenza"
   }
  ]
 }

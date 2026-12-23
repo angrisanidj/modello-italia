@@ -6,7 +6,7 @@
     try{const k='versione:'+location.pathname;if(sessionStorage[k]==v)return;sessionStorage[k]=v}catch{return}location.reload()}).catch(()=>{})})();
 // partiti: nome, sigla, colore. I colori sono scuriti o schiariti quanto basta per leggersi sul fondo della pagina
 const P={fdi:['Fratelli d’Italia','FdI','#5f84ec'],pd:['Partito Democratico','PD','#ee6f45'],m5s:['Movimento 5 Stelle','M5S','#f3c824'],fi:['Forza Italia','FI','#58b4f0'],lega:['Lega','Lega','#3fb568'],avs:['Alleanza Verdi e Sinistra','AVS','#9bcf4f'],fn:['Futuro Nazionale','FN','#b48a5e'],az:['Azione','Azione','#3fc4c0'],iv:['Italia Viva','IV','#e070b4'],pe:['+Europa','+Europa','#e9e07a'],nm:['Noi Moderati','NM','#b9cbe6'],'sud-chiama-nord':['Sud chiama Nord','ScN','#e39b4a']};
-const B={cdx:['Centrodestra','#5f84ec'],csx:['Campo largo','#ee6f45'],nessuno:['Nessuno','#98a59e'],az:['Azione','#3fc4c0'],fn:['Futuro Nazionale','#b48a5e'],m5s:['Movimento 5 Stelle','#f3c824']};
+const B={cdx:['Centrodestra','#5f84ec'],csx:['Campo Largo','#ee6f45'],nessuno:['Nessuno','#98a59e'],az:['Azione','#3fc4c0'],fn:['Futuro Nazionale','#b48a5e'],m5s:['Movimento 5 Stelle','#f3c824']};
 const COL=Object.fromEntries(Object.entries(P).map(([k,v])=>[k,v[2]])),TRATTO={fn:'8 4',az:'3 4'};
 const colore=c=>COL[c]||B[c]?.[1]||'var(--alt)';
 const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
@@ -135,8 +135,8 @@ function colonnine(box,righe,max){
 // «Il risultato che prevediamo»: in pagina solo se Daniele lo accende (dati/finale.json), nel pannello come anteprima. Sempre alleanze, legge e data di partenza
 function risultatoFinale(box,J){
   const R=J.risultati[`${J.scenari.base}|180-2026|${Object.keys(J.giorni)[0]}`],c=R.coalizioni,q=[R.maggioranza.csx||0,R.maggioranza.cdx||0,R.nessuna||0],L=Object.entries(R.liste).filter(([,v])=>v.voti[0]>=1).sort((a,b)=>b[1].voti[0]-a[1].voti[0]),v=k=>`${num(c[k].voti[0])}% (tra ${num(c[k].voti[1],0)} e ${num(c[k].voti[2],0)})`;
-  const chi=q[2]>Math.max(q[0],q[1])?'L’esito più probabile è un Parlamento senza maggioranza':Math.abs(q[0]-q[1])<=6?'Sulla maggioranza è un testa a testa':`La maggioranza più probabile è quella del ${q[0]>q[1]?'campo largo':'centrodestra'}`,g=el('div');
-  box.replaceChildren(el('p',`Campo largo al ${v('csx')}, centrodestra al ${v('cdx')}. ${chi}: su 100 simulazioni ${su100(q[0])} al campo largo, ${su100(q[1])} al centrodestra, ${su100(q[2])} a nessuno.`),g,el('p',`È la nostra previsione per il voto del ${lungo(J.calendario.voto)}, non la media dei sondaggi. Il punto è il valore centrale; il risultato vero dovrebbe cadere dentro la linea colorata circa nove volte su dieci. Il tratteggio è la soglia del 3%.`,'m'));
+  const chi=q[2]>Math.max(q[0],q[1])?'L’esito più probabile è un Parlamento senza maggioranza':Math.abs(q[0]-q[1])<=6?'Sulla maggioranza è un testa a testa':`La maggioranza più probabile è quella del ${q[0]>q[1]?'Campo Largo':'centrodestra'}`,g=el('div');
+  box.replaceChildren(el('p',`Campo Largo al ${v('csx')}, centrodestra al ${v('cdx')}. ${chi}: su 100 simulazioni ${su100(q[0])} al Campo Largo, ${su100(q[1])} al centrodestra, ${su100(q[2])} a nessuno.`),g,el('p',`È la nostra previsione per il voto del ${lungo(J.calendario.voto)}, non la media dei sondaggi. Il punto è il valore centrale; il risultato vero dovrebbe cadere dentro la linea colorata circa nove volte su dieci. Il tratteggio è la soglia del 3%.`,'m'));
   forchette(g,L.map(([k,x])=>({nome:P[k][1],c:colore(k),mediana:x.voti[0],min90:x.voti[1],max90:x.voti[2],fumetto:[P[k][0],`al centro ${num(x.voti[0])}%`,`nove volte su dieci: da ${num(x.voti[1])} a ${num(x.voti[2])}%`]})),{min:0,max:Math.ceil(Math.max(...L.map(([,x])=>x.voti[2]))/10)*10,riga:3})}
 
 // ---------- date e caricamento ----------
