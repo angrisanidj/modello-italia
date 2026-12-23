@@ -60,10 +60,13 @@ const riassumi=R=>`Probabilità di avere la maggioranza in tutte e due le Camere
 // ---------- il Parlamento di una simulazione ----------
 // da sinistra a destra: Campo Largo, liste fuori dalle due coalizioni, centrodestra. Cosi' chi supera la linea di mezzo ha la maggioranza
 const FILA=['avs','m5s','pd','pe','iv','az','fn','fi','nm','sud-chiama-nord','lega','fdi'];
+// i seggi del premio, partito per partito. Per legge i candidati del premio di una coalizione stanno in liste comuni, uguali per tutti gli alleati e depositate prima
+// del voto (art. 18-bis, comma 2-bis, DPR 361/1957): nessuna regola li divide. E' un'ipotesi nostra: in proporzione ai voti che la stima di oggi da' a ogni alleato
+const dividiPremio=(p,n)=>n?Motore.resti(p.map(l=>J.partenza[l]*1e6),n)[0]:p.map(()=>0);
 function blocchiAula(nomi,liste,sede,premio,quanti){                             // liste: seggi per partito, nell'ordine J.ordine; sede: eletti fuori dal riparto nazionale, per coalizione e poi gli altri
   const co=J.scenari.scenari[S.sc].coalizioni,out=[],gruppi=['csx',...nomi.filter(n=>n!='csx'&&n!='cdx'),'cdx'].filter(n=>nomi.includes(n));
-  gruppi.forEach(c=>{const i=nomi.indexOf(c),p=FILA.filter(l=>co[c].includes(l)).map(l=>({k:l,nome:P[l][0],sigla:P[l][1],c:colore(l),n:liste[J.ordine.indexOf(l)]})),x=[{k:'premio',nome:'Premio di maggioranza',sigla:'Premio',c:colore(c),n:premio==i?quanti:0,tipo:'premio'},{k:'sede',nome:'Eletti all’estero, in Valle d’Aosta e in Trentino-Alto Adige',sigla:'Estero e autonomie',c:colore(c),n:sede[i],tipo:'sede'}];
-    out.push(...(c=='cdx'?[...x.reverse(),...p]:[...p,...x]).map(b=>({...b,g:c,gn:B[c]?.[0]||P[c]?.[0]||b.nome,gc:colore(c),insieme:co[c].length>1})));if(c=='csx')out.push({k:'altri',nome:'Autonomisti e liste degli italiani all’estero',sigla:'Altri',c:'#98a59e',n:sede.at(-1)})});return out}
+  gruppi.forEach(c=>{const i=nomi.indexOf(c),L=FILA.filter(l=>co[c].includes(l)),pr=dividiPremio(L,premio==i?quanti:0),p=L.flatMap((l,j)=>{const x={k:l,nome:P[l][0],sigla:P[l][1],c:colore(l)};return[{...x,n:liste[J.ordine.indexOf(l)]},{...x,n:pr[j],tipo:'premio'}]}),x={k:'sede',nome:'Eletti all’estero, in Valle d’Aosta e in Trentino-Alto Adige',sigla:'Estero e autonomie',c:colore(c),n:sede[i],tipo:'sede'};
+    out.push(...(c=='cdx'?[x,...p]:[...p,x]).map(b=>({...b,g:c,gn:B[c]?.[0]||P[c]?.[0]||b.nome,gc:colore(c),insieme:co[c].length>1})));if(c=='csx')out.push({k:'altri',nome:'Autonomisti e liste degli italiani all’estero',sigla:'Altri',c:'#98a59e',n:sede.at(-1)})});return out}
 function disegnaAule(a,b,nomi,r){                                                // r: {lc,ls,xc,xs,premio}
   const L=J.legge[S.le],M=J.motore.seggi;return[[a,r.lc,r.xc,L.premio_camera,'camera','Camera'],[b,r.ls,r.xs,L.premio_senato,'senato','Senato']].map(([box,l,x,p,c,t])=>{const bl=blocchiAula(nomi,l,x,r.premio,p),co=J.scenari.scenari[S.sc].coalizioni,tot=k=>co[k].reduce((s,q)=>s+l[J.ordine.indexOf(q)],0)+x[nomi.indexOf(k)]+(r.premio==nomi.indexOf(k)?p:0),v={csx:tot('csx'),cdx:tot('cdx')};
     emiciclo($(box),{tot:M[c].totale,magg:M[c].maggioranza,blocchi:bl,titolo:t,testi:[{n:v.csx,c:colore('csx'),nome:'Campo Largo'},{n:v.cdx,c:colore('cdx'),nome:'centrodestra'}]});return{...v,bl,t}})}
@@ -116,7 +119,7 @@ function media(){
   const D=J.serie.date,da=S.per=='0'?0:Math.max(0,D.length-1-Math.round(+S.per*4.35)),ids=Object.keys(J.serie.partiti).filter(p=>J.serie.partiti[p].at(-1)>=3||p=='iv');
   linee($('med'),D.slice(da),Object.fromEntries(ids.map(p=>[p,J.serie.partiti[p].slice(da)])),NOMI,{evidenzia:true,punti:J.elenco.flatMap(e=>ids.filter(p=>e[4][p]!=null).map(p=>({d:e[0],c:p,v:e[4][p]}))),max:35});
   const i=D.length-1,k=i-4,box=$('var');$('vn').textContent=`La media di oggi e la differenza, in punti, rispetto al ${lungo(D[k])}. Sotto il mezzo punto la variazione può essere casuale.`;box.replaceChildren();
-  tabella(box,['Lista','Media di oggi','Un mese prima','Differenza'],Object.entries(J.medie).sort((a,b)=>b[1]-a[1]).map(([p,v])=>{const q=J.serie.partiti[p]?.[k],d=q==null?null:v-q,z=d==null?'–':Math.abs(d)<.05?'0,0':(d>0?'+':'−')+num(Math.abs(d)),e=el(Math.abs(d)>=.5?'b':'span',z);return[conLogo(p),num(v)+'%',q==null?'–':num(q)+'%',e]}))}
+  tabella(box,['Lista','Media di oggi','Un mese prima','Differenza'],Object.entries(J.medie).sort((a,b)=>b[1]-a[1]).map(([p,v])=>{const q=J.serie.partiti[p]?.[k],d=q==null?null:scarto(v,q),z=d==null?'–':seg(d),e=el(Math.abs(d)>=.5?'b':'span',z);return[conLogo(p),num(v)+'%',q==null?'–':num(q)+'%',e]}))}
 function elenco(){
   const I=[...new Set(J.elenco.map(e=>e[1]))].sort((a,b)=>a.localeCompare(b,'it'));if(!$('fi').options.length){scelta($('fi'),[['','Tutti gli istituti'],...I.map(x=>[x,x])],'');$('fi').onchange=()=>{S.n=20;elenco()};$('altri').onclick=()=>{S.n+=40;elenco()}}
   const v=J.elenco.filter(e=>!$('fi').value||e[1]==$('fi').value),ids=['fdi','pd','m5s','fi','lega','avs','fn','az','iv','pe','nm'],b=$('elenco');b.replaceChildren();$('fn').textContent=`${mil(v.length)} sondaggi, dal più recente.`;
@@ -157,10 +160,10 @@ function ultimo(){
   const E=J.elenco,v=E.slice(0,20);if(!$('ul').options.length){scelta($('ul'),v.map((e,i)=>[i,`${e[1]}, ${gm(e[0])}`]),0);$('ul').onchange=()=>{S.ul=+$('ul').value;ultimo()}}
   const e=E[S.ul],prec=E.slice(S.ul+1).find(x=>x[1]==e[1]),K=Object.entries(e[4]).sort((a,b)=>b[1]-a[1]);
   $('uln').textContent=`Rilevazione chiusa il ${lungo(e[0])}${e[3]?`, ${mil(e[3])} interviste`:''}${e[2]?`, per ${e[2]}`:''}. ${prec?`A destra la differenza, in punti, dal sondaggio precedente dello stesso istituto (${lungo(prec[0])}): fino a due punti può essere solo il caso.`:'È il primo sondaggio di questo istituto nel nostro archivio.'}`;
-  colonnine($('ulg'),K.map(([k,x])=>({nome:P[k][1],c:colore(k),v:x,testo:num(x)+'%',nota:prec?.[4][k]!=null?seg(x-prec[4][k]):''})))}
+  colonnine($('ulg'),K.map(([k,x])=>({nome:P[k][1],c:colore(k),v:x,testo:num(x)+'%',nota:prec?.[4][k]!=null?seg(scarto(x,prec[4][k])):''})))}
 function partenza(){
   const b=$('ptz');b.replaceChildren();
-  tabella(b,['Lista','Media dei sondaggi','Stima di partenza','Differenza'],Object.entries(J.partenza).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const d=v-J.medie[k];return[conLogo(k),num(J.medie[k])+'%',num(v)+'%',el(Math.abs(d)>=.5?'b':'span',seg(d))]}))}
+  tabella(b,['Lista','Media dei sondaggi','Stima di partenza','Differenza'],Object.entries(J.partenza).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const d=scarto(v,J.medie[k]);return[conLogo(k),num(J.medie[k])+'%',num(v)+'%',el(Math.abs(d)>=.5?'b':'span',seg(d))]}))}
 const righeRegistro=()=>J.registro.filter(r=>r[1]==vq());
 function andamento(){
   const R=righeRegistro(),box=$('andg');if(R.length<2){$('and').hidden=true;return}
@@ -169,7 +172,7 @@ function andamento(){
   settimana(R)}
 function settimana(R){
   const u=R.at(-1),lim=new Date(+new Date(u[0]+'T12:00')-7*864e5).toISOString().slice(0,10),q=R.filter(r=>r[0]<=lim).at(-1),box=$('set');if(!q){box.hidden=true;return}box.hidden=false;
-  const D=J.serie.date,k=D.findLastIndex(d=>d<=lim),mossi=Object.entries(J.medie).map(([p,v])=>[p,v-(J.serie.partiti[p]?.[k]??v)]).filter(([,d])=>Math.abs(d)>=.3).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+  const D=J.serie.date,k=D.findLastIndex(d=>d<=lim),mossi=Object.entries(J.medie).map(([p,v])=>[p,scarto(v,J.serie.partiti[p]?.[k]??v)]).filter(([,d])=>Math.abs(d)>=.3).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
   const li=(...x)=>{const l=el('li');l.append(...x);return l},voce=(n,a,b)=>`${n}: ${Math.round(a)} simulazioni su 100, erano ${Math.round(b)}.`;
   $('setl').replaceChildren(li(J.nuovi?`${quanti(J.nuovi,'nuovo sondaggio','nuovi sondaggi')}.`:'Nessun nuovo sondaggio.'),li(voce('Maggioranza al Campo Largo',u[3],q[3])),li(voce('Maggioranza al centrodestra',u[2],q[2])),li(mossi.length?`Nella media si sono mossi di più: ${mossi.slice(0,3).map(([p,d])=>`${P[p][0]} (${seg(d)})`).join(', ')}.`:'Nella media nessun partito si è mosso di più di tre decimi.'));
   $('setd').textContent=`Rispetto al ${lungo(q[0])}. Con le alleanze di oggi e la legge in vigore. Variazioni di pochi punti sono normali e non indicano un vero cambiamento.`}

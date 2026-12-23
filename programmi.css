@@ -8,7 +8,7 @@
 .det blockquote{margin:8px 0;font:500 21px/1.35 var(--serif)}.det .cap{display:flex;align-items:center;gap:10px;font-weight:600;margin:0 0 6px}.det .cap i{font-style:normal}
 #doc>div{padding:12px 0;border-top:1px solid var(--line)}#doc>div:first-child{border:0;padding-top:0}#doc p{margin:2px 0 0}
 .porte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media(max-width:900px){.porte{grid-template-columns:minmax(0,1fr);gap:14px}}
-@media(max-width:560px){.griglia{min-width:720px}.griglia thead th:first-child{width:150px}.griglia tbody th{font-size:14px}.det blockquote{font-size:18px}}
+@media(max-width:560px){.griglia{min-width:720px}.griglia thead th:first-child{width:150px}.griglia tbody th{font-size:14px}.griglia.poche{min-width:0}.griglia.poche thead th:first-child{width:36%}.griglia.poche thead th{font-size:13px;padding:0 1px 10px}.griglia.poche :is(th,td){padding-left:1px;padding-right:1px}.griglia.poche tbody th{padding:8px 6px 8px 0;overflow-wrap:break-word;hyphens:auto}.f #co button,.f #te button{padding:6px 10px;font-size:14.5px}.det blockquote{font-size:18px}}
 .griglia .rdet td{padding:0;text-align:left;background:var(--su)}.det{position:sticky;left:0;padding:14px 16px}.det p{margin:0 0 8px}.det p:last-child{margin:0}
 /* due partiti a confronto */
 .dsc{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;margin:0 0 20px}.dsim{display:grid;justify-items:center;gap:6px;padding:10px 4px;background:none;border:2px solid #0000;border-radius:12px;color:var(--mut);font-size:14px}.dsim .lg{width:44px;height:44px;margin:0}.dsim[aria-pressed=true]{background:var(--su);border-color:var(--acc);color:var(--fg)}

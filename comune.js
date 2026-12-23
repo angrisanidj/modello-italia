@@ -16,7 +16,7 @@ const sv=(t,a,x)=>{const e=document.createElementNS('http://www.w3.org/2000/svg'
 const BASE=document.documentElement.dataset.base||'';   // il pannello riservato sta in una cartella sua
 let LOGHI={};const caricaLoghi=fetch(BASE+'dati/loghi.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{loghi:{}}).then(j=>LOGHI=j.loghi).catch(()=>{});
 function logo(nome,c,anno){const l=(LOGHI[nome]||[]).find(x=>anno?anno>=x.dal&&anno<=x.al:x.oggi),v=el('i',null,'lg vuoto');v.style.setProperty('--c',c);if(!l)return v;
-  const i=el('img',null,'lg');i.alt='';i.width=i.height=28;i.onerror=()=>i.replaceWith(v);i.src=`${BASE}immagini/loghi/${l.file}?v=${l.v}`;return i}
+  const i=el('img',null,'lg');i.alt='';i.width=i.height=28;const u=`${BASE}immagini/loghi/${l.file}?v=${l.v}`;let prove=0;i.onerror=()=>{if(prove++)i.replaceWith(v);else setTimeout(()=>i.src=u+'&r=1',1200)};i.src=u;return i}   // un caricamento fallito si riprova una volta: poi resta il cerchio
 function crediti(box,scegli){const f=new Map();Object.entries(LOGHI).forEach(([n,a])=>a.filter(scegli).forEach(x=>f.set(x.file,[n,x])));
   box.replaceChildren(...[...f.values()].sort((a,b)=>b[1].libero-a[1].libero||a[0].localeCompare(b[0],'it')).map(([n,x])=>{const l=el('li',`${n}${x.nota?` (${x.nota})`:''}: `),a=el(x.pagina?'a':'span',x.autore);if(x.pagina)a.href=x.pagina;l.append(a,', ');const z=el(x.licenza_url?'a':'span',x.licenza);if(x.licenza_url)z.href=x.licenza_url;l.append(z);return l}))}
 const num=(x,d=1)=>Number(x).toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'});const mil=x=>Number(x).toLocaleString('it-IT',{useGrouping:'always'});   // 'always': in italiano Intl non mette il punto nei numeri di quattro cifre (1414)
@@ -44,6 +44,8 @@ const tocca=(e,mostra,chiudi)=>{['pointermove','pointerdown'].forEach(k=>e.addEv
 document.addEventListener('pointerdown',()=>document.querySelectorAll('.tip').forEach(t=>t.hidden=true),true);
 // ridisegna senza richiudere «Mostra i dati in tabella»
 const ridisegna=(box,...n)=>{const a=[...box.querySelectorAll('details')].map(d=>d.open);box.replaceChildren(...n);box.querySelectorAll('details').forEach((d,i)=>{if(a[i])d.open=true})};
+// la differenza tra due numeri come si leggono in pagina, gia' arrotondati: da 7,2 a 7,2 e' zero anche se sotto ci sono centesimi diversi
+const scarto=(a,b,k=1)=>(Math.round(a*10**k)-Math.round(b*10**k))/10**k;
 const quanti=(n,uno,molti)=>`${n} ${n=='1'?uno:molti}`;                              // anche '1' scritto come testo
 const su100=x=>x<1?'<1':x>99?'>99':String(Math.round(x));
 // ---------- movimento ----------
@@ -55,7 +57,7 @@ function svela(box,e){
   if(calmo.matches||box._svelato||!('IntersectionObserver' in window)||!e.animate)return;e.style.opacity=0;
   new IntersectionObserver(([x],o)=>{if(!x.isIntersecting)return;o.disconnect();box._svelato=true;e.style.opacity='';e.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:900,easing:'cubic-bezier(.3,.6,.3,1)'})},{rootMargin:'0px 0px -12% 0px'}).observe(box)}
 // ---------- grafici ----------
-// emiciclo: blocchi [{k,nome,c,n,tipo}] da sinistra a destra; tipo 'premio' = anello, 'sede' = piu' chiaro. I posti restano gli stessi e cambiano colore
+// emiciclo: blocchi [{k,nome,c,n,tipo}] da sinistra a destra; tipo 'premio' = anello (con lo stesso k del partito a cui va), 'sede' = piu' chiaro. I posti restano gli stessi e cambiano colore
 const POSTI={};
 function posti(tot){
   if(POSTI[tot])return POSTI[tot];const F=tot>250?9:6,R=227,r0=tot>250?114:124,raggi=Array.from({length:F},(_,i)=>r0+(R-r0)*i/(F-1)),s=raggi.reduce((a,b)=>a+b),q=raggi.map(r=>r/s*tot),n=q.map(Math.floor);
@@ -69,23 +71,25 @@ function emiciclo(box,{tot,magg,blocchi,testi,titolo}){
   let g=box._em;const p=posti(tot);
   if(!g){const s=sv('svg',{viewBox:'0 0 500 258',role:'img'}),ar=sv('g',{});s.append(ar,sv('line',{x1:250,x2:250,y1:0,y2:tot>250?142:132,stroke:'var(--mut)','stroke-dasharray':'3 4',opacity:.55}));const c=p.map(q=>{const e=sv('circle',{cx:q.x.toFixed(1),cy:q.y.toFixed(1),r:p.r.toFixed(1),class:'sg'});e.style.setProperty('--d',Math.round((1-q.a/Math.PI)*260)+'ms');s.append(e);return e});
     const t=[sv('text',{x:240,y:218,'text-anchor':'end',class:'en'}),sv('text',{x:260,y:218,class:'en'}),sv('text',{x:250,y:242,'text-anchor':'middle',class:'em'})];s.append(...t);
-    const l=el('div',null,'chips'),w=el('div',null,'g'),q=el('div',null,'chips coal');w.append(s);box.replaceChildren(...(titolo?[el('h3',titolo)]:[]),q,w,l);g=box._em={s,c,t,l,q,ar}}
+    const l=el('div',null,'chgr'),w=el('div',null,'g'),q=el('div',null,'chips coal');w.append(s);box.replaceChildren(...(titolo?[el('h3',titolo)]:[]),q,w,l);g=box._em={s,c,t,l,q,ar}}
   let i=0;const chi=[],gruppi=[];blocchi.forEach(b=>{const k=b.g||b.k,da=i;for(let k=0;k<b.n&&i<tot;k++,i++){const e=g.c[i];e.setAttribute('fill',b.c);e.setAttribute('fill-opacity',b.tipo=='premio'?.18:b.tipo=='sede'?.5:1);e.setAttribute('stroke',b.tipo?b.c:'none');e.setAttribute('stroke-width',b.tipo=='premio'?1.6:0);chi[i]=b}
     if(i==da)return;let u=gruppi.at(-1);if(u?.k!=k)gruppi.push(u={k,da,nome:b.gn||b.nome,c:b.gc||b.c,insieme:b.insieme});u.a=i});
   const lato=i=>i<=0?Math.PI:i>=tot?0:(p[i-1].a+p[i].a)/2,xy=a=>`${(250+ARCO*Math.cos(a)).toFixed(1)} ${(248-ARCO*Math.sin(a)).toFixed(1)}`;
   g.ar.replaceChildren(...gruppi.map(u=>{const a=lato(u.da),b=lato(u.a),v=Math.min(.012,(a-b)*.25),e=sv('path',{d:`M${xy(a-(u.da?v:0))}A${ARCO} ${ARCO} 0 0 1 ${xy(b+(u.a<tot?v:0))}`,fill:'none',stroke:u.c,'stroke-width':5,class:'ar'});u.e=e;return e}));
   const [a,b]=testi;g.t[0].textContent=a.n;g.t[0].style.fill=a.c;g.t[1].textContent=b.n;g.t[1].style.fill=b.c;g.t[2].textContent='Maggioranza '+magg;
-  g.s.setAttribute('aria-label',`${titolo||''}: ${a.nome} ${a.n}, ${b.nome} ${b.n}, maggioranza ${magg}. ${blocchi.filter(x=>x.n).map(x=>`${x.nome} ${x.n}`).join(', ')}`);
-  // scelta: una lista (k) o una coalizione intera (g)
-  const attenua=q=>{const mia=b=>!q||(q.g?(b.g||b.k)==q.g:b.k==q.k);g.c.forEach((e,j)=>e.classList.toggle('giu',!chi[j]||!mia(chi[j])));gruppi.forEach(u=>u.e.classList.toggle('giu',!blocchi.some(b=>b.n&&(b.g||b.k)==u.k&&mia(b))));
-    // anche le pastiglie: restano accese quelle che c'entrano. Con una coalizione, il numero di quelle divise tra piu' coalizioni (gli eletti all'estero) e' solo la sua parte
-    tasti().forEach(e=>{const x=e._q,m=blocchi.filter(b=>b.n&&(x.g?(b.g||b.k)==x.g:b.k==x.k)),s=m.filter(mia);e.classList.toggle('spenta',!s.length);if(!x.g)e.lastChild.textContent=(q?.g&&s.length?s:m).reduce((t,b)=>t+b.n,0)})};let fisso=null;
-  const tasti=()=>[...g.q.children,...g.l.children],tasto=(x,q,classe,c,nome,n)=>{const e=el('button',null,'chip '+classe);e.type='button';e.style.setProperty('--c',c);e.append(el('i'),el('span',nome),el('b',n));e._q=q;e.title=x.nome;e.setAttribute('aria-pressed','false');
+  g.s.setAttribute('aria-label',`${titolo||''}: ${a.nome} ${a.n}, ${b.nome} ${b.n}, maggioranza ${magg}. ${blocchi.filter(x=>x.n).map(x=>`${x.nome}${x.tipo=='premio'?', seggi del premio':''} ${x.n}`).join(', ')}`);
+  // scelta: una lista (k, dentro il suo gruppo) o una coalizione intera (solo g)
+  const attenua=q=>{const mia=b=>!q||(b.g||b.k)==q.g&&(!q.k||b.k==q.k);g.c.forEach((e,j)=>e.classList.toggle('giu',!chi[j]||!mia(chi[j])));gruppi.forEach(u=>u.e.classList.toggle('giu',!blocchi.some(b=>b.n&&(b.g||b.k)==u.k&&mia(b))));
+    tasti().forEach(e=>{const x=e._q;e.classList.toggle('spenta',!!q&&(x.g!=q.g||!!(q.k&&x.k&&x.k!=q.k)))})};let fisso=null;
+  const tasti=()=>[...g.q.children,...g.l.querySelectorAll('.chip')],tasto=(x,q,classe,c,nome,n,premio)=>{const e=el('button',null,'chip '+classe);e.type='button';e.style.setProperty('--c',c);e.append(el('i'),el('span',nome),el('b',n));if(premio)e.append(el('small',`(${premio})`));e._q=q;e.title=x.nome;e.setAttribute('aria-pressed','false');
     e.onclick=()=>{fisso=fisso==q?null:q;tasti().forEach(y=>y.setAttribute('aria-pressed',y==e&&!!fisso));attenua(fisso)};e.onpointerenter=v=>{if(v.pointerType=='mouse')attenua(q)};e.onpointerleave=v=>{if(v.pointerType=='mouse')attenua(fisso)};return e};
   g.q.replaceChildren(...gruppi.filter(u=>u.insieme).map(u=>tasto(u,{g:u.k},'arco',u.c,u.nome,u.a-u.da)));
-  // una pastiglia per voce: gli eletti fuori dal riparto nazionale stanno insieme, qualunque sia la coalizione
-  const voci=[];blocchi.filter(x=>x.n).forEach(x=>{const v=voci.find(y=>y.k==x.k);if(v)v.n+=x.n;else voci.push({...x})});
-  g.l.replaceChildren(...voci.map(x=>tasto(x,{k:x.k},x.tipo||'',x.tipo=='sede'?'#b6cec2':x.c,x.sigla||x.nome,x.n)));attenua(null)}
+  // sotto, una pastiglia per partito, divise per coalizione: le pastiglie di ogni gruppo sommano al suo totale. Tra parentesi i seggi del premio
+  const somma=v=>v.reduce((s,x)=>s+x.n,0),insieme=gruppi.filter(u=>u.insieme),soli=gruppi.filter(u=>!u.insieme);
+  const riquadro=(nome,c,us)=>{const bl=blocchi.filter(b=>b.n&&us.some(u=>u.k==(b.g||b.k))),d=el('div'),h=el('p'),v=el('div',null,'chips'),voci=[],pr=somma(bl.filter(b=>b.tipo=='premio'));d.style.setProperty('--c',c);
+    bl.forEach(b=>{let x=voci.find(y=>y.k==b.k);if(!x)voci.push(x={...b,n:0,p:0});x.n+=b.n;if(b.tipo=='premio')x.p+=b.n});voci.sort((x,y)=>(x.tipo=='sede')-(y.tipo=='sede')||y.n-x.n);
+    h.append(el('b',nome),` ${quanti(somma(bl),'seggio','seggi')}${pr?`, di cui ${pr} dal premio (tra parentesi)`:''}`);v.append(...voci.map(x=>tasto(x,{k:x.k,g:x.g||x.k},x.tipo=='sede'?'sede':'',x.c,x.sigla||x.nome,x.n,x.p)));d.append(h,v);return d};
+  g.l.replaceChildren(...insieme.map(u=>riquadro(u.nome,u.c,[u])),...(soli.length?[riquadro('Fuori dalle due coalizioni','#98a59e',soli)]:[]));attenua(null)}
 function linee(box,date,serie,nomi,{max,min=0,dec=1,punti,scelti,cambia,evidenzia}={}){
   const W=larga(box),H=W<500?360:300,L=W<500?30:34,R=W<500?100:112,T=10,B=26,tutti=Object.keys(serie),ids=tutti.filter(c=>!scelti||scelti.has(c)),t=date.map(d=>+new Date(d+'T12:00'));
   punti=(punti||[]).filter(q=>ids.includes(q.c)&&+new Date(q.d+'T12:00')>=t[0]);max??=Math.ceil(Math.max(10,...ids.flatMap(c=>serie[c].filter(v=>v!=null)),...punti.map(q=>q.v))/10)*10;
