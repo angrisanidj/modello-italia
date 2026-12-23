@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Quanto sbagliano i sondaggi italiani: stima di partenza calcolata come la nostra (media.partenza e media.con_memoria) a 16-360 giorni da ogni elezione nazionale dal 2001, contro il risultato.
+"""Quanto sbagliano i sondaggi italiani: stima di partenza calcolata come la nostra (media.partenza, con_memoria e nelle_aree) a 16-360 giorni da ogni elezione nazionale dal 2001, contro il risultato.
 
 Solo sondaggi gia' pubblicati quel giorno. Negli ultimi 15 giorni la legge vieta di pubblicarne: 16 e' la distanza minima possibile.
 Errore sulle radici delle quote: varianza = a^2 + b^2 * giorni/100, code di Student. a, b e il legame tra partiti dello stesso blocco ('insieme')
@@ -40,6 +40,10 @@ def errori():
     with F.ProcessPoolExecutor(min(8,os.cpu_count() or 2)) as ex:R=[r for x in ex.map(una,sorted(lav,key=lambda x:x[1])) for r in x]
     R.sort(key=lambda r:(r['data'],r['giorni'],-r['risultato']))
     for r in R:r['media']=round(M.con_memoria(r['senza_memoria'],list(memoria(R,r['lista'],r['tipo'],r['data']).values())),2)
+    per=C.defaultdict(list)
+    for r in R:per[r['data'],r['giorni']].append(r)
+    for v in per.values():
+        for r,x in zip(v,M.nelle_aree([r['media'] for r in v],[r['senza_memoria'] for r in v],[M.area(r['lista'],r['blocco']) for r in v])):r['media']=round(float(x),2)
     with (D/'errori_storici.csv').open('w',newline='',encoding='utf-8') as o:w=csv.DictWriter(o,list(R[0]),lineterminator='\n');w.writeheader();w.writerows(R)
     return R
 # ---------- verosimiglianza ----------

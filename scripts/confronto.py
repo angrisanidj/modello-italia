@@ -74,8 +74,8 @@ def punti(R,c):
 def lavoro(x):return punti(*x)
 # ---------- le regole provate per l'effetto 5 Stelle 2018 e Fratelli d'Italia 2022 ----------
 REGOLE=[('curva','La nostra media dei sondaggi, da sola',{}),('ultimi','La media semplice degli ultimi cinque sondaggi',{}),('nuova','Una via di mezzo tra le due, più un quarto del movimento degli ultimi 90 giorni',{}),
-    ('memoria','La stessa, più una parte degli errori passati (la regola scelta)',dict(memoria=1)),('onda','La stessa, premiando chi è cresciuto dalle elezioni precedenti',dict(onda=.2)),
-    ('prima','La stessa, premiando solo il partito più cresciuto',dict(top=.2)),('opposizione','La stessa, premiando chi è all’opposizione',dict(opp=.03)),('salita','La stessa, ma seguendo solo i movimenti in salita',dict(salita=.25))]
+    ('memoria','La via di mezzo, correggendo ogni partito con gli errori passati',dict(memoria=1)),('aree','La stessa correzione, senza spostare il totale delle coalizioni (la regola scelta)',dict(memoria=1,aree=1)),('onda','La via di mezzo, premiando chi è cresciuto dalle elezioni precedenti',dict(onda=.2)),
+    ('prima','La via di mezzo, premiando solo il partito più cresciuto',dict(top=.2)),('opposizione','La via di mezzo, premiando chi è all’opposizione',dict(opp=.03)),('salita','La via di mezzo, ma seguendo solo i movimenti in salita',dict(salita=.25))]
 def con_regola(R,k,q):
     """le regole valgono per qualunque lista: scriverne una apposta per due casi gia' noti non sarebbe una prova"""
     base=lambda r:r['stime']['gp'] if k=='curva' else r['stime']['ult5'] if k=='ultimi' else max(.1,(r['stime']['gp']+r['stime']['ult5'])/2+.25*r['spinta']['90'])
@@ -89,6 +89,8 @@ def con_regola(R,k,q):
             if GOVERNO.get(r['data'],r['blocco'])!=r['blocco']:x['media']*=1+q.get('opp',0)
             x['media']+=q.get('salita',0)*max(0,r['spinta']['90'])
             if q.get('memoria'):x['media']=M.con_memoria(m,list(T.memoria(X,x['lista'],x['tipo'],x['data']).values()))
+        if q.get('aree'):
+            for (_,x),y in zip(v,M.nelle_aree([x['media'] for _,x in v],[x['senza_memoria'] for _,x in v],[M.area(x['lista'],x['blocco']) for _,x in v])):x['media']=float(y)
     return X
 def una_regola(x):
     R,k,q=x;return forma((con_regola(R,k,q),None,(.5,8,1.,-.3)))

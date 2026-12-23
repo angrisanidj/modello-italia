@@ -6,7 +6,7 @@ Variabilita' nel tempo, tra istituti e residua si stimano sui sondaggi stessi, c
 Il margine riguarda la media dei sondaggi, NON il risultato del voto: un errore comune a tutti gli istituti qui non si vede (lo misura simula.py --taratura).
 L'effetto istituto e' lo scarto dalla media degli istituti, non dal valore vero.
 
-Scrive dati/medie.csv (un giorno per riga e partito) e dati/effetti_istituto.csv. partenza() e con_memoria() trasformano la media nella stima da cui parte la previsione."""
+Scrive dati/medie.csv (un giorno per riga e partito) e dati/effetti_istituto.csv. partenza(), con_memoria() e nelle_aree() trasformano la media nella stima da cui parte la previsione."""
 import os
 for x in('OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','OMP_NUM_THREADS'):os.environ.setdefault(x,'1')   # un processo per partito, un filo per processo
 import argparse,concurrent.futures as F,csv,datetime as dt,itertools,sys
@@ -60,6 +60,17 @@ def con_memoria(m,errori):
     europee), misurati sulle radici negli ultimi 60 giorni prima del voto. Un'elezione sola pesa 1/5, tre pesano 3/7: poche prove, poca correzione.
     E' l'effetto dei 5 Stelle, sottostimati in tutte le politiche dal 2013 e sopravvalutati in tutte le europee."""
     return max(.1,(m**.5+sum(errori)/(len(errori)+FRENO))**2) if errori else m
+def area(lista,blocco):
+    """area politica entro cui la memoria sposta voti: il M5S conta con il centrosinistra, com'e' oggi, in tutte le elezioni"""
+    return 'csx' if lista=='m5s' else blocco if blocco in('cdx','csx') else None
+def nelle_aree(m,prima,aree):
+    """La memoria corregge i singoli partiti, non le coalizioni: dentro ogni area le stime corrette si riportano al totale che avevano prima.
+    Sul passato migliora le liste quanto la correzione libera, che invece alzava un'area senza ridurre l'errore sul distacco tra le due.
+    Le aree sono fisse, non cambiano con gli scenari: la stima di un partito e' una sola."""
+    m,prima=np.array(m,float),np.array(prima,float)
+    for a in{x for x in aree if x}:
+        i=[j for j,x in enumerate(aree) if x==a];m[i]*=prima[i].sum()/m[i].sum()
+    return m
 def di_oggi(P,oggi,partiti=PARTITI):
     """{partito: Curva} con i sondaggi pubblicati fino a oggi"""
     P=[p for p in P if p['pub']<=oggi];S={c:[(p,p['y'][c]) for p in P if c in p['y']] for c in partiti};S={c:o for c,o in S.items() if len(o)>=8}

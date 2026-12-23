@@ -2,7 +2,7 @@
 """Dai sondaggi ai seggi: molte elezioni simulate, ognuna con un errore possibile dei sondaggi, contate con la legge.
 
 Per ogni scenario di alleanze (dati/scenari.json), ogni legge (dati/legge.json) e ogni data (le ipotesi di dati/calendario.json, e 'se si votasse oggi'):
-1. stima di partenza dai sondaggi di oggi (media.partenza e media.con_memoria) + errore storico (taratura.py), tanto piu' grande quanto piu' il voto e' lontano;
+1. stima di partenza dai sondaggi di oggi (media.partenza, con_memoria e nelle_aree) + errore storico (taratura.py), tanto piu' grande quanto piu' il voto e' lontano;
 2. voto del Senato = voto della Camera piu' una differenza piccola (dal 2021 votano le stesse persone);
 3. voti per regione con gli indici di regioni.py;
 4. Valle d'Aosta, Trentino-Alto Adige ed Estero: voti 2022 spostati quanto si e' spostata l'Italia (dati/speciali.json);
@@ -70,6 +70,7 @@ def corri(m,L,scen,leggi,t,giorni,R,n=N,seme=2027):
             out[k].append(dict(PC=PC[:,:-1],sc=sc,ss=ss,premio=o['premio'],lc=o['camera'],ls=o['senato'],qc=o['quota_camera'],qs=o['quota_senato'],dentro=o['liste_camera']))
     return nomi,{k:{x:np.concatenate([d[x] for d in v]) for x in v[0]} for k,v in out.items()}
 BLOCCO=dict(fdi='cdx',lega='cdx',fi='cdx',nm='cdx',pd='csx',avs='csx',pe='csx',iv='csx')   # chi si scambia voti piu' facilmente. M5S e Futuro Nazionale da soli: nelle elezioni usate per la taratura non erano in coalizione
+AREA=BLOCCO|{'sud-chiama-nord':'cdx'}                                              # entro queste aree la memoria degli errori sposta voti senza cambiare il totale (media.nelle_aree)
 def banda(x,d=1):q=np.quantile(x,[.05,.95]);return [round(float(np.mean(x)),d),round(float(q[0]),d),round(float(q[1]),d)]
 def riassunto(nomi,L,o,campione=100):
     MC,MS=G.L['seggi']['camera']['maggioranza'],G.L['seggi']['senato']['maggioranza'];n=len(o['sc']);p=lambda x:round(100*float(np.mean(x)),1);mag=(o['sc'][:,:-1]>=MC)&(o['ss'][:,:-1]>=MS)
@@ -113,7 +114,7 @@ def griglia(S,dt_,m,L,leggi,t,R,risultati,ex):
     return out
 def dati(oggi):
     P=M.carica(D/'sondaggi.csv');cur=M.di_oggi(P,oggi.toordinal());L=[l for l in M.PARTITI if l in cur];P=[p for p in P if p['pub']<=oggi.toordinal()]
-    t=J('taratura.json')['memoria'];b=np.array([M.partenza(cur[l],[(p,p['y'][l]) for p in P if l in p['y']],oggi.toordinal()) for l in L]);m=np.array([M.con_memoria(x,list(t.get(l,{}).values())) for l,x in zip(L,b)]);return P,L,m,{l:float(cur[l].media(oggi.toordinal())[0][0]) for l in L},b
+    t=J('taratura.json')['memoria'];b=np.array([M.partenza(cur[l],[(p,p['y'][l]) for p in P if l in p['y']],oggi.toordinal()) for l in L]);m=M.nelle_aree([M.con_memoria(x,list(t.get(l,{}).values())) for l,x in zip(L,b)],b,[M.area(l,AREA.get(l)) for l in L]);return P,L,m,{l:float(cur[l].media(oggi.toordinal())[0][0]) for l in L},b
 def registra(righe):
     """dati/registro.csv: una riga per giorno e per data del voto, con le alleanze di base e la legge in vigore. ricostruita=1: calcolata dopo, con i soli sondaggi noti quel giorno"""
     f=D/'registro.csv';v={(r['data'],r['quando']):r for r in csv.DictReader(f.open(encoding='utf-8'))} if f.exists() else {}

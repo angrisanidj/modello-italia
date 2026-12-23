@@ -77,7 +77,7 @@
   },
   {
    "id": "memoria",
-   "nome": "La stessa, più una parte degli errori passati (la regola scelta)",
+   "nome": "La via di mezzo, correggendo ogni partito con gli errori passati",
    "errore": 2.35,
    "diff_errore": [
     -0.15,
@@ -92,8 +92,24 @@
    "meglio": 7
   },
   {
+   "id": "aree",
+   "nome": "La stessa correzione, senza spostare il totale delle coalizioni (la regola scelta)",
+   "errore": 2.35,
+   "diff_errore": [
+    -0.15,
+    -0.26,
+    -0.04
+   ],
+   "punteggio": [
+    0.098,
+    0.004,
+    0.194
+   ],
+   "meglio": 7
+  },
+  {
    "id": "onda",
-   "nome": "La stessa, premiando chi è cresciuto dalle elezioni precedenti",
+   "nome": "La via di mezzo, premiando chi è cresciuto dalle elezioni precedenti",
    "errore": 2.43,
    "diff_errore": [
     -0.07,
@@ -109,7 +125,7 @@
   },
   {
    "id": "prima",
-   "nome": "La stessa, premiando solo il partito più cresciuto",
+   "nome": "La via di mezzo, premiando solo il partito più cresciuto",
    "errore": 2.45,
    "diff_errore": [
     -0.05,
@@ -125,7 +141,7 @@
   },
   {
    "id": "opposizione",
-   "nome": "La stessa, premiando chi è all’opposizione",
+   "nome": "La via di mezzo, premiando chi è all’opposizione",
    "errore": 2.53,
    "diff_errore": [
     0.03,
@@ -141,7 +157,7 @@
   },
   {
    "id": "salita",
-   "nome": "La stessa, ma seguendo solo i movimenti in salita",
+   "nome": "La via di mezzo, ma seguendo solo i movimenti in salita",
    "errore": 2.47,
    "diff_errore": [
     -0.02,
