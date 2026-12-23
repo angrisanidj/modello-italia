@@ -1,0 +1,35 @@
+{
+ "mesi": 41,
+ "tipi": {
+  "partito": {
+   "casi": 37,
+   "confermati": 24,
+   "episodi": 26,
+   "elezioni": 7
+  },
+  "distacco": {
+   "casi": 5,
+   "confermati": 4,
+   "episodi": 5,
+   "elezioni": 4
+  },
+  "sorpasso": {
+   "casi": 1,
+   "confermati": 1,
+   "episodi": 1,
+   "elezioni": 1
+  },
+  "premio": {
+   "casi": 1,
+   "confermati": 0,
+   "episodi": 1,
+   "elezioni": 1
+  },
+  "soglia": {
+   "casi": 2,
+   "confermati": 2,
+   "episodi": 2,
+   "elezioni": 2
+  }
+ }
+}

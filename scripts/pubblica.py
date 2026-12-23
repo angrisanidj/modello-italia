@@ -20,7 +20,7 @@ def main():
     # l'effetto dei partiti in ascesa: sondaggi, nostra stima e risultato in quattro casi, a 16 e a 150 giorni; e gli scarti da provare con «metti alla prova»
     er={(r['lista'],r['data'][:4],int(r['giorni'])):r for r in righe('errori_storici.csv')};casi=[('m5s','2013'),('m5s','2018'),('m5s','2022'),('fdi','2022')]
     prova['ascesa']=[dict(l=l,anno=a,**{f'g{g}':[float(er[l,a,g][k]) for k in('curva','media')] for g in(150,16)},v=float(er[l,a,16]['risultato'])) for l,a in casi]
-    prova['regole']=CF['regole'];prova['altri']=j('metodi.json');prova['pesi']=[{k:m[k] for k in('id','nome','errore','meglio')} for m in j('pesi.json')['metodi']];simula=dict(errori={})
+    prova['regole']=CF['regole'];prova['altri']=j('metodi.json');prova['pesi']=[{k:m[k] for k in('id','nome','errore','meglio')} for m in j('pesi.json')['metodi']];finale=j('finale.json')['mostra'];simula=dict(errori={})
     # «se si ripetesse l'errore del 2018 o del 2022»: per ogni data possibile, gli sbagli dei sondaggi su tutte le liste alla stessa distanza dal voto, sulle radici come in media.con_memoria.
     # Si riparte dalla stima senza memoria: quella corretta contiene gia' una parte degli stessi errori. sposta = differenza dalla stima di partenza; allora = punti sbagliati quella volta
     for k in V['giorni']:
@@ -34,7 +34,7 @@ def main():
     for r in righe('effetti_istituto.csv'):
         if int(r['sondaggi'])>=5:ist.setdefault(r['istituto'],{})[r['partito']]=[float(r['effetto']),float(r['errore']),int(r['sondaggi'])]
     reg=righe('registro.csv');K=['oggi','ordine','giorni','simulazioni','ultimo_sondaggio','sondaggi','medie','partenza','risultati']
-    O=dict({k:V[k] for k in K},fonte=F['aggiornata_al'],calendario=C,scenari=S,legge=L['leggi'],serie=dict(date=tieni,partiti=serie),elenco=E,prova=prova,istituti=ist,ricostruzione=[{k:x[k] for k in('anno','premio','quote','coalizioni','senza_premio')} for x in R],simula=simula,motore=motore,nuovi=nuovi,ricostruiti=max((r['data'] for r in reg if r['ricostruita']=='1'),default=None),registro=[[r['data'],r['quando'],float(r['magg_cdx']),float(r['magg_csx']),float(r['nessuna'])] for r in reg if r['voto']==(C['voto'] if r['quando']=='voto' else C['ipotesi'][r['quando']]['data'])])
+    O=dict({k:V[k] for k in K},fonte=F['aggiornata_al'],calendario=C,scenari=S,legge=L['leggi'],serie=dict(date=tieni,partiti=serie),elenco=E,prova=prova,istituti=ist,ricostruzione=[{k:x[k] for k in('anno','premio','quote','coalizioni','senza_premio')} for x in R],simula=simula,finale=finale,motore=motore,nuovi=nuovi,ricostruiti=max((r['data'] for r in reg if r['ricostruita']=='1'),default=None),registro=[[r['data'],r['quando'],float(r['magg_cdx']),float(r['magg_csx']),float(r['nessuna'])] for r in reg if r['voto']==(C['voto'] if r['quando']=='voto' else C['ipotesi'][r['quando']]['data'])])
     f=D/'pubblico.json';f.write_text(json.dumps(O,ensure_ascii=False,separators=(',',':')),encoding='utf-8',newline='\n');print(f.stat().st_size//1024,'KB',len(E),'sondaggi',len(tieni),'date',vicine,len(ist),'istituti')
 if __name__=='__main__':
     for x in(sys.stdout,sys.stderr):x.reconfigure(encoding='utf-8')

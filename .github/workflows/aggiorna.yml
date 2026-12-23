@@ -5,6 +5,12 @@ on:
     # da quattro a nove ore): cosi' ognuno fa da riserva agli altri. Lavora solo se la previsione non e' di oggi o se ci sono sondaggi nuovi (scripts/serve.py)
     - cron: '17 */3 * * *'
   workflow_dispatch:        # dal pulsante «Run workflow»: si aggiorna sempre
+    inputs:
+      finale:
+        description: 'Il risultato che prevediamo, nella pagina pubblica'
+        type: choice
+        default: lascia com'è
+        options: [lascia com'è, mostra, nascondi]
 permissions:
   contents: write
   issues: write
@@ -26,6 +32,14 @@ jobs:
         with: {ref: main}       # l'ultima versione, non quella di quando il giro e' stato messo in coda
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
         with: {python-version: '3.12'}
+      # si salva subito: se poi la raccolta fallisce, i dati a meta' si scartano e questa scelta andrebbe persa
+      - name: Previsione finale
+        if: inputs.finale == 'mostra' || inputs.finale == 'nascondi'
+        env:
+          FINALE: ${{ inputs.finale }}
+        run: |
+          python3 scripts/finale.py "$FINALE"
+          bash scripts/salva.sh "Previsione finale: $FINALE" dati/finale.json
       # se la fonte non risponde o cambia forma la previsione si aggiorna lo stesso con gli ultimi sondaggi buoni, e il giro dopo riprova
       - name: Sondaggi
         id: raccolta

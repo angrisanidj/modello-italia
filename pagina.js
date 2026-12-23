@@ -39,20 +39,20 @@ function campo(R){
   Object.entries(g).forEach(([k,v],i)=>{const x0=i*cw+(i?st?6:20:0),n=sv('text',{x:x0,y:st?48:60,class:'cp'},cento(pr[k]));ora.n[k]=pr[k];ora.p[k]=[];
     s.append(sv('text',{x:x0,y:14,class:'cz'},k=='nessuno'?(st?'Nessuno':'Nessuna maggioranza'):B[k][0]),n);if(prima)contaFino(n,prima.n[k],pr[k],600,cento);
     v.sort((a,b)=>(a.i-b.i)*(k=='cdx'?-1:1)).forEach((c,j)=>{const x=x0+r+j%per*p,y=T+r+Math.floor(j/per)*p,q=sv('circle',{cx:x,cy:y,r,fill:B[k][1],'data-i':c.i});ora.p[k].push([x,y]);
-      q.addEventListener('pointermove',e=>{if(e.pointerType=='mouse')fumetto(f,e,[k=='nessuno'?'Nessuna maggioranza':`Maggioranza al ${B[k][0].toLowerCase()}`,`Camera: centrosinistra ${c[1]}, centrodestra ${c[0]}`,`Senato: centrosinistra ${c[3]}, centrodestra ${c[2]}`,'Clic per vedere il Parlamento'],null)});q.addEventListener('pointerleave',()=>via(f));
+      q.addEventListener('pointermove',e=>{if(e.pointerType=='mouse')fumetto(f,e,[k=='nessuno'?'Nessuna maggioranza':`Maggioranza al ${B[k][0].toLowerCase()}`,`Camera: campo largo ${c[1]}, centrodestra ${c[0]}`,`Senato: campo largo ${c[3]}, centrodestra ${c[2]}`,'Clic per vedere il Parlamento'],null)});q.addEventListener('pointerleave',()=>via(f));
       q.addEventListener('click',()=>{S.gr=null;S.cs=c.i;parlamento();const b=$('aula').getBoundingClientRect();if(b.top>innerHeight*.55)$('aula').scrollIntoView({block:b.height<innerHeight*.8?'end':'start'})});s.append(q);voli.push([q,k,j,x,y])})});
   f.append(s);box.replaceChildren(f);
   // chi resta nella stessa colonna scivola al suo posto; chi e' in piu' in una colonna vola in quella che ne ha di meno
   if(prima){const liberi=Object.keys(g).flatMap(k=>prima.p[k].slice(g[k].length).map(q=>[k,...q]));voli.forEach(([q,k,j,x,y],i)=>{const a=j<prima.p[k].length?[k,...prima.p[k][j]]:liberi.shift();if(!a||(a[0]==k&&a[1]==x&&a[2]==y))return;q.animate?.([{transform:`translate(${a[1]-x}px,${a[2]-y}px)`,fill:B[a[0]][1]},{transform:'none',fill:B[k][1]}],{duration:650,delay:a[0]==k?0:Math.min(300,i*6),easing:'cubic-bezier(.4,.1,.2,1)',fill:'backwards'})})}
   PRIMA=ora;parlamento();scrutinio.fine?.();if(nascita)scrutinio();
-  const a=g.cdx.length,b=g.csx.length,n=g.nessuno.length,primo=a>b?'centrodestra':'centrosinistra',altro=a>b?'centrosinistra':'centrodestra';
+  const a=g.cdx.length,b=g.csx.length,n=g.nessuno.length,primo=a>b?'centrodestra':'campo largo',altro=a>b?'campo largo':'centrodestra';
   $('csc').textContent=`${J.scenari.scenari[S.sc].nome} · ${S.le=='180-2026'?'legge in vigore':'senza premio'} · ${S.qu=='oggi'?'se si votasse oggi':'voto il '+lungo(dataDi(S.qu))}`;
-  $('cat').textContent=n>=60?'Il risultato più probabile è un Parlamento senza maggioranza':Math.abs(a-b)<=6?'Testa a testa tra centrosinistra e centrodestra':Math.max(a,b)>=75?`Il ${primo} è nettamente avanti`:`Il ${primo} è avanti, ma il ${altro} può ancora vincere`;
+  $('cat').textContent=n>=60?'Il risultato più probabile è un Parlamento senza maggioranza':Math.abs(a-b)<=6?'Testa a testa tra campo largo e centrodestra':Math.max(a,b)>=75?`Il ${primo} è nettamente avanti`:`Il ${primo} è avanti, ma il ${altro} può ancora vincere`;
   if(n<60&&Math.min(a,b)<=2&&Math.abs(a-b)>6)$('cat').textContent=`Solo il ${primo} può avere la maggioranza, ma non è certo`}
-const riassumi=R=>`Probabilità di avere la maggioranza in tutte e due le Camere: centrosinistra ${cento(R.maggioranza.csx||0)}, centrodestra ${cento(R.maggioranza.cdx||0)}, nessuno ${cento(R.nessuna||0)}.`;
+const riassumi=R=>`Probabilità di avere la maggioranza in tutte e due le Camere: campo largo ${cento(R.maggioranza.csx||0)}, centrodestra ${cento(R.maggioranza.cdx||0)}, nessuno ${cento(R.nessuna||0)}.`;
 
 // ---------- il Parlamento di una simulazione ----------
-// da sinistra a destra: centrosinistra, liste fuori dalle due coalizioni, centrodestra. Cosi' chi supera la linea di mezzo ha la maggioranza
+// da sinistra a destra: campo largo, liste fuori dalle due coalizioni, centrodestra. Cosi' chi supera la linea di mezzo ha la maggioranza
 const FILA=['avs','m5s','pd','pe','iv','az','fn','fi','nm','sud-chiama-nord','lega','fdi'];
 function blocchiAula(nomi,liste,sede,premio,quanti){                             // liste: seggi per partito, nell'ordine J.ordine; sede: eletti fuori dal riparto nazionale, per coalizione e poi gli altri
   const co=J.scenari.scenari[S.sc].coalizioni,out=[],gruppi=['csx',...nomi.filter(n=>n!='csx'&&n!='cdx'),'cdx'].filter(n=>nomi.includes(n));
@@ -63,11 +63,11 @@ const perCoalizioni=bl=>{const o=[];bl.forEach(b=>{const g=b.g||b.k,u=o.at(-1);i
 function comandiVista(){document.querySelectorAll('.vis2').forEach(g=>gruppo(g,[['partiti','Per partito'],['coal','Per coalizione']],S.vista||'partiti',v=>{S.vista=v;comandiVista();parlamento();mostraProva()}))}
 function disegnaAule(a,b,nomi,r){                                                // r: {lc,ls,xc,xs,premio}
   const L=J.legge[S.le],M=J.motore.seggi;return[[a,r.lc,r.xc,L.premio_camera,'camera','Camera'],[b,r.ls,r.xs,L.premio_senato,'senato','Senato']].map(([box,l,x,p,c,t])=>{const bx=blocchiAula(nomi,l,x,r.premio,p),bl=S.vista=='coal'?perCoalizioni(bx):bx,co=J.scenari.scenari[S.sc].coalizioni,tot=k=>co[k].reduce((s,q)=>s+l[J.ordine.indexOf(q)],0)+x[nomi.indexOf(k)]+(r.premio==nomi.indexOf(k)?p:0),v={csx:tot('csx'),cdx:tot('cdx')};
-    emiciclo($(box),{tot:M[c].totale,magg:M[c].maggioranza,blocchi:bl,titolo:t,testi:[{n:v.csx,c:colore('csx'),nome:'Centrosinistra'},{n:v.cdx,c:colore('cdx'),nome:'centrodestra'}]});return{...v,bl,t}})}
+    emiciclo($(box),{tot:M[c].totale,magg:M[c].maggioranza,blocchi:bl,titolo:t,testi:[{n:v.csx,c:colore('csx'),nome:'Campo largo'},{n:v.cdx,c:colore('cdx'),nome:'centrodestra'}]});return{...v,bl,t}})}
 const elencoSeggi=a=>a.map(x=>{const v={};x.bl.forEach(b=>v[b.sigla]=(v[b.sigla]||0)+b.n);return`${x.t}: ${Object.entries(v).filter(([,n])=>n).sort((p,q)=>q[1]-p[1]).map(([s,n])=>`${s} ${n}`).join(', ')}.`}).join(' ');
 function parlamento(){
   const R=ora(),c=R.campione[S.cs],nomi=Object.keys(J.scenari.scenari[S.sc].coalizioni),k=esito(c);S.aula=disegnaAule('auc1','aus1',nomi,{lc:c[5],ls:c[6],xc:c[7],xs:c[8],premio:c[9]});
-  gruppo($('auk'),[['csx','Vince il centrosinistra'],['nessuno','Nessuna maggioranza'],['cdx','Vince il centrodestra']],Object.keys(S.tip).find(k=>S.tip[k]==S.cs)||'',x=>{S.gr=x;S.cs=S.tip[x];parlamento()});
+  gruppo($('auk'),[['csx','Vince il campo largo'],['nessuno','Nessuna maggioranza'],['cdx','Vince il centrodestra']],Object.keys(S.tip).find(k=>S.tip[k]==S.cs)||'',x=>{S.gr=x;S.cs=S.tip[x];parlamento()});
   [...$('auk').children].forEach((b,i)=>{const x=['csx','nessuno','cdx'][i];b.append(el('b',S.quanti[x]));b.disabled=!S.quanti[x]});
   const volte=quanti(S.quanti[k],'simulazione','simulazioni')+' su 100';
   $('aut').textContent=S.tip[k]==S.cs?`${k=='nessuno'?'Se nessuno ha la maggioranza in tutte e due le Camere':`Se la maggioranza va al ${B[k][0].toLowerCase()}`}, il Parlamento tipico è questo. Succede in ${volte}.`:`Simulazione ${S.cs+1} su 100: ${k=='nessuno'?'nessuna coalizione ha la maggioranza in tutte e due le Camere':`maggioranza al ${B[k][0].toLowerCase()}`}${c[9]>=0?'':S.le=='180-2026'?' e il premio non scatta':''}.`;
@@ -79,10 +79,10 @@ function comandiAula(){comandiVista();document.querySelectorAll('.cam2').forEach
 function effettoData(R){
   const k=S.qu=='voto'?(J.giorni.scadenza!=null?'scadenza':'oggi'):'voto',A=J.risultati[`${S.sc}|${S.le}|${k}`],n=$('cdata');$('cdat').hidden=!A||!J.giorni[k]&&k!='oggi';if($('cdat').hidden)return;
   const t=r=>{const g=conta(r);return['csx','cdx','nessuno'].map(c=>g[c].length)},a=t(R),b=t(A),f=(r,q)=>`tra ${num(r.coalizioni.cdx.voti[1])} e ${num(r.coalizioni.cdx.voti[2])}% ${q=='oggi'?'se si votasse oggi':pre('il',lungo(dataDi(q)))}`,uguali=Math.max(...a.map((x,i)=>Math.abs(x-b[i])))<2;
-  const elenco=`${b[0]} per il centrosinistra, ${b[1]} per il centrodestra, ${b[2]} senza maggioranza`;
+  const elenco=`${b[0]} per il campo largo, ${b[1]} per il centrodestra, ${b[2]} senza maggioranza`;
   const lontano=(J.giorni[k]||0)>(J.giorni[S.qu]||0),v=(lontano?R:A).senza_premio_perche,l=(lontano?A:R).senza_premio_perche;                    // v: la data piu' vicina delle due, l: la piu' lontana
   const perche=uguali&&S.le=='180-2026'&&v&&l&&v.sotto42<l.sotto42&&v.divise>l.divise?` Anche i casi senza maggioranza restano simili, perché due effetti si compensano: con il voto più vicino è più raro che nessuna coalizione arrivi al 42% (${num(v.sotto42,0)} simulazioni su 100 invece di ${num(l.sotto42,0)}), ma è più facile che le due Camere premino coalizioni diverse (${num(v.divise,0)} invece di ${num(l.divise,0)}).`:'';
-  $('cdats').textContent=`${k=='oggi'?'Se si votasse oggi':`Con il voto ${pre('il',lungo(dataDi(k)))}`} ${uguali?'cambierebbe poco: perché?':`sarebbero ${b[0]} per il centrosinistra e ${b[1]} per il centrodestra: perché?`}`;
+  $('cdats').textContent=`${k=='oggi'?'Se si votasse oggi':`Con il voto ${pre('il',lungo(dataDi(k)))}`} ${uguali?'cambierebbe poco: perché?':`sarebbero ${b[0]} per il campo largo e ${b[1]} per il centrodestra: perché?`}`;
   n.textContent=`${k=='oggi'?'Se si votasse oggi':`Con il voto ${pre('il',lungo(dataDi(k)))}`} i numeri sarebbero ${uguali?'quasi gli stessi: ':''}${elenco}. Più il voto è lontano, più i sondaggi possono sbagliare, ${uguali?'ma in tutte e due le direzioni: cambia la forchetta dei voti più del risultato':'e il vantaggio di oggi conta meno'}. Il centrodestra, per esempio, nove volte su dieci sta ${f(lontano?R:A,lontano?S.qu:k)} e ${f(lontano?A:R,lontano?k:S.qu)}.${perche}`}
 
 function previsione(){
@@ -93,7 +93,7 @@ function previsione(){
   const w=R.senza_premio_perche;$('perche').textContent=(S.le=='180-2026'&&w?`Quando il premio non scatta i motivi più frequenti sono due: nessuna coalizione arriva al 42% (${num(w.sotto42,0)} simulazioni su 100) oppure le due Camere hanno un primo classificato diverso (${num(w.divise,0)} su 100). La linea tratteggiata indica la soglia del premio nel primo grafico, la maggioranza negli altri due.`:'La linea tratteggiata indica la maggioranza.');
   const t=$('par');t.replaceChildren();const f=(v,d)=>{const s=el('span',num(v[0],d)+' ');s.append(el('small',`(${num(v[1],d)}–${num(v[2],d)})`));return s};
   tabella(t,['Lista','Voti %','Camera','Senato','Entra'],Object.entries(R.liste).sort((a,b)=>b[1].voti[0]-a[1].voti[0]).map(([k,v])=>[conLogo(k),f(v.voti,1),f(v.camera,0),f(v.senato,0),pct(v.entra)]),'t1');
-  const x=$('lex');x.replaceChildren();tabella(x,['Maggioranza in 100 simulazioni','Centrosinistra','Nessuno','Centrodestra'],[['180-2026','Con il premio (legge in vigore)'],['senza-premio','Senza premio']].map(([l,n])=>{const q=J.risultati[`${S.sc}|${l}|${S.qu}`].maggioranza,z=J.risultati[`${S.sc}|${l}|${S.qu}`].nessuna;return[n,pct(q.csx).replace('%',''),pct(z).replace('%',''),pct(q.cdx).replace('%','')]}))}
+  const x=$('lex');x.replaceChildren();tabella(x,['Maggioranza in 100 simulazioni','Campo largo','Nessuno','Centrodestra'],[['180-2026','Con il premio (legge in vigore)'],['senza-premio','Senza premio']].map(([l,n])=>{const q=J.risultati[`${S.sc}|${l}|${S.qu}`].maggioranza,z=J.risultati[`${S.sc}|${l}|${S.qu}`].nessuna;return[n,pct(q.csx).replace('%',''),pct(z).replace('%',''),pct(q.cdx).replace('%','')]}))}
 // i comandi stanno sotto il titolo e, quando escono dallo schermo, in un riquadro del menu: li disegna la stessa funzione
 function comandi(box,largo){
   const cambia=(k,v)=>{S[k]=v;if(k=='qu')S.pg=null;previsione()},LE=[['180-2026','In vigore'],['senza-premio','Senza premio']],QU=[...Object.keys(J.giorni),'oggi'].map(k=>[k,k=='oggi'&&!largo?'Oggi':nomeData(k)]);
@@ -141,7 +141,7 @@ function confronto(){
   const V=J.prova,b=$('reg');b.replaceChildren();
   tabella(b,['Come si leggono i sondaggi','Errore medio','Differenza'],V.regole.map(r=>[r.id=='aree'?el('b',r.nome):r.nome,num(r.errore,2),r.id=='ultimi'?'–':`${seg(r.diff_errore[0],2)} (da ${seg(r.diff_errore[1],2)} a ${seg(r.diff_errore[2],2)})`]),'treg');
   const m=V.regole.find(r=>r.id=='aree'),u=V.regole.find(r=>r.id=='ultimi');
-  $('regn').textContent=`Punti di errore per lista, in media su undici elezioni e dieci distanze dal voto, da 16 a 360 giorni. La differenza è rispetto alla semplice media degli ultimi cinque sondaggi; tra parentesi, i limiti entro cui cade nove volte su dieci se si ripescano a caso le elezioni. Solo la correzione con gli errori passati riduce l’errore in modo riconoscibile: ${num(m.errore,2)} punti invece di ${num(u.errore,2)}. Per i singoli partiti le sue due versioni valgono uguale. Abbiamo scelto quella che non sposta il totale delle coalizioni: l’altra dava al centrosinistra circa un punto in più, senza che nelle elezioni passate il distacco tra le due aree fosse previsto meglio. È un guadagno piccolo, e in parte può essere fortuna, perché l’abbiamo scelta dopo averne provate molte. Sulla domanda più importante, chi prende il premio, non cambia quasi nulla.`;
+  $('regn').textContent=`Punti di errore per lista, in media su undici elezioni e dieci distanze dal voto, da 16 a 360 giorni. La differenza è rispetto alla semplice media degli ultimi cinque sondaggi; tra parentesi, i limiti entro cui cade nove volte su dieci se si ripescano a caso le elezioni. Solo la correzione con gli errori passati riduce l’errore in modo riconoscibile: ${num(m.errore,2)} punti invece di ${num(u.errore,2)}. Per i singoli partiti le sue due versioni valgono uguale. Abbiamo scelto quella che non sposta il totale delle coalizioni: l’altra dava al campo largo circa un punto in più, senza che nelle elezioni passate il distacco tra le due aree fosse previsto meglio. È un guadagno piccolo, e in parte può essere fortuna, perché l’abbiamo scelta dopo averne provate molte. Sulla domanda più importante, chi prende il premio, non cambia quasi nulla.`;
   const A=V.altri.metodi,g=k=>A.find(r=>r.id==k),c=$('alt');c.replaceChildren();
   tabella(c,['Metodo','Errore medio','Differenza da oggi'],A.map(r=>[r.id=='oggi'?el('b',r.nome):r.nome,num(r.errore,2),r.id=='oggi'?'–':r.id.startsWith('inc')?'nessuna':`${seg(r.diff_errore[0],2)} (da ${seg(r.diff_errore[1],2)} a ${seg(r.diff_errore[2],2)})`]),'treg');
   $('altn').textContent=`Provati il 23 dicembre 2026 sulle stesse undici elezioni, con l’elenco deciso prima di vedere i risultati. Qui la differenza è rispetto alla regola di oggi. Quasi tutti danno lo stesso errore o uno più grande. Correggere di più con gli errori passati lo ridurrebbe, a ${num(g('memforte').errore,2)} o ${num(g('memscelta').errore,2)} punti, ma il guadagno viene soprattutto da Partito Democratico e Movimento 5 Stelle nel 2018 e nel 2019: senza le due elezioni più favorevoli scende a ${num(Math.abs(g('memforte').senza_due),2)} e ${num(Math.abs(g('memscelta').senza_due),2)} punti. E se per ogni elezione si sceglie il metodo andato meglio nelle altre dieci, il vantaggio sparisce quasi del tutto. Gli ultimi due non cambiano la stima, solo la larghezza della forchetta, e non la rendono più precisa in modo riconoscibile.${V.pesi?` Abbiamo provato anche a dare più peso agli istituti più affidabili, con la formula pubblicata da doppiacifra: l’errore resta ${num(V.pesi.find(r=>r.id=='dc').errore,2)}, perché gli istituti sbagliano quasi sempre tutti insieme. Dare ancora più peso ai sondaggi recenti, secondo la distanza dal voto, lo porta a ${num(V.pesi.find(r=>r.id=='recdist').errore,2)}.`:''}`;
@@ -161,14 +161,14 @@ function partenza(){
 const righeRegistro=()=>J.registro.filter(r=>r[1]==vq());
 function andamento(){
   const R=righeRegistro(),box=$('andg');if(R.length<2){$('and').hidden=true;return}
-  const N={csx:'Centrosinistra',nessuno:'Nessuno',cdx:'Centrodestra'};linee(box,R.map(r=>r[0]),{cdx:R.map(r=>r[2]),csx:R.map(r=>r[3]),nessuno:R.map(r=>r[4])},N,{max:100,dec:0,evidenzia:true});
+  const N={csx:'Campo largo',nessuno:'Nessuno',cdx:'Centrodestra'};linee(box,R.map(r=>r[0]),{cdx:R.map(r=>r[2]),csx:R.map(r=>r[3]),nessuno:R.map(r=>r[4])},N,{max:100,dec:0,evidenzia:true});
   $('andn').textContent=`Quante simulazioni su 100 danno la maggioranza in entrambe le Camere, con il voto il ${lungo(dataDi(vq()))}, le alleanze di oggi e la legge in vigore. ${J.ricostruiti?`I valori fino al ${lungo(J.ricostruiti)} sono ricostruiti: a ogni data abbiamo rifatto il calcolo con i soli sondaggi già pubblicati.`:''}`;
   settimana(R)}
 function settimana(R){
   const u=R.at(-1),lim=new Date(+new Date(u[0]+'T12:00')-7*864e5).toISOString().slice(0,10),q=R.filter(r=>r[0]<=lim).at(-1),box=$('set');if(!q){box.hidden=true;return}box.hidden=false;
   const D=J.serie.date,k=D.findLastIndex(d=>d<=lim),mossi=Object.entries(J.medie).map(([p,v])=>[p,v-(J.serie.partiti[p]?.[k]??v)]).filter(([,d])=>Math.abs(d)>=.3).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
   const li=(...x)=>{const l=el('li');l.append(...x);return l},voce=(n,a,b)=>`${n}: ${Math.round(a)} simulazioni su 100, erano ${Math.round(b)}.`;
-  $('setl').replaceChildren(li(J.nuovi?`${quanti(J.nuovi,'nuovo sondaggio','nuovi sondaggi')}.`:'Nessun nuovo sondaggio.'),li(voce('Maggioranza al centrosinistra',u[3],q[3])),li(voce('Maggioranza al centrodestra',u[2],q[2])),li(mossi.length?`Nella media si sono mossi di più: ${mossi.slice(0,3).map(([p,d])=>`${P[p][0]} (${seg(d)})`).join(', ')}.`:'Nella media nessun partito si è mosso di più di tre decimi.'));
+  $('setl').replaceChildren(li(J.nuovi?`${quanti(J.nuovi,'nuovo sondaggio','nuovi sondaggi')}.`:'Nessun nuovo sondaggio.'),li(voce('Maggioranza al campo largo',u[3],q[3])),li(voce('Maggioranza al centrodestra',u[2],q[2])),li(mossi.length?`Nella media si sono mossi di più: ${mossi.slice(0,3).map(([p,d])=>`${P[p][0]} (${seg(d)})`).join(', ')}.`:'Nella media nessun partito si è mosso di più di tre decimi.'));
   $('setd').textContent=`Rispetto al ${lungo(q[0])}. Con le alleanze di oggi e la legge in vigore. Variazioni di pochi punti sono normali e non indicano un vero cambiamento.`}
 
 // ---------- «metti alla prova» ----------
@@ -207,7 +207,7 @@ const erroreDi=a=>Object.fromEntries(Object.entries(J.simula.errori[vq()][a].spo
 function errori(){
   $('mpes').querySelectorAll('.err').forEach(b=>{const a=b.dataset.a,x=J.simula.errori[vq()][a],d=erroreDi(a),su=Object.entries(x.allora).sort((p,q)=>Math.abs(q[1])-Math.abs(p[1])).slice(0,2),[,t,barra,n]=b.children;b.setAttribute('aria-pressed',uguale(d,S.mv));
     t.textContent=su.map(([l,e])=>`${P[l][1]} ${num(Math.abs(e))} punti ${e>0?'sopra':'sotto'}`).join(', ')+' i sondaggi';if(!PROVA.visto)return;const{v}=calcola(d,true);b.classList.toggle('attende',!v);if(!v){n.textContent='Sto facendo le simulazioni…';return}
-    const q=interi([v[1],v[2],v[0]]);barra.replaceChildren(...['csx','nessuno','cdx'].map((k,i)=>{const s=el('i');s.style.background=B[k][1];s.style.flex=Math.max(.001,q[i]);return s}));n.textContent=`Centrosinistra ${q[0]}, nessuno ${q[1]}, centrodestra ${q[2]}`});
+    const q=interi([v[1],v[2],v[0]]);barra.replaceChildren(...['csx','nessuno','cdx'].map((k,i)=>{const s=el('i');s.style.background=B[k][1];s.style.flex=Math.max(.001,q[i]);return s}));n.textContent=`Campo largo ${q[0]}, nessuno ${q[1]}, centrodestra ${q[2]}`});
   const o=J.simula.errori[vq()]['2018'].giorni;$('mpeg').textContent=o==16?'due settimane':o<45?o+' giorni':`${Math.round(o/30)} mesi`}
 const linkProva=()=>`${location.href.split('#')[0]}#prova~${S.sc}~${S.le}~${vq()}~${mosse().map(([p,d])=>p+':'+d).join(',')}`;
 function leggiLink(){
@@ -219,11 +219,11 @@ function mostraProva(){
   $('mpz').disabled=!mv.length;errori();const come=['2018','2022'].find(a=>mv.length&&uguale(erroreDi(a),S.mv));$('mpdt').textContent=lungo(dataDi(vq()));$('mpe').textContent='';
   const c=Motore.corri(J.motore,{m,L,coalizioni:sce,regole:J.legge[S.le],giorni:0,n:0}).casi[0];S.aulaProva=disegnaAule('mpc1','mps1',Object.keys(sce),c);
   $('mpr').classList.toggle('attende',!v);if(!v){if(PROVA.mostrato==null)return;$('mpf').textContent='Sto rifacendo le simulazioni…';return}
-  const q=mv.length?interi([v[1],v[2],v[0]]):vero,K=[['csx','Centrosinistra'],['nessuno','Nessuno'],['cdx','Centrodestra']];PROVA.mostrato=id;
+  const q=mv.length?interi([v[1],v[2],v[0]]):vero,K=[['csx','Campo largo'],['nessuno','Nessuno'],['cdx','Centrodestra']];PROVA.mostrato=id;
   if(!$('mpv').children.length){$('mpv').append(...K.map(([k,n])=>{const d=el('div');d.style.setProperty('--c',B[k][1]);d.append(el('span',n),el('b',String(vero[0])),el('small'));return d}));$('mpb').append(...K.map(([k])=>{const i=el('i');i.style.setProperty('--c',B[k][1]);return i}))}
   K.forEach((_,i)=>{const d=$('mpv').children[i],b=d.children[1];contaFino(b,+b.textContent||0,q[i],350);d.children[2].textContent=q[i]!=vero[i]?`(${vero[i]})`:'';$('mpb').children[i].style.flexGrow=Math.max(.001,q[i])});
   const e=mv.map(([l])=>`${P[l][1]} al ${num(m[L.indexOf(l)])}%`);
-  $('mpf').textContent=mv.length?`${come?`Se i sondaggi sbagliassero come nel ${come}`:`Con ${e.length>1?e.slice(0,-1).join(', ')+' e '+e.at(-1):e[0]}`}, il centrosinistra avrebbe la maggioranza in ${su(q[0])} su 100, il centrodestra in ${q[2]}, nessuno in ${q[1]}.`:'Per ora questi sono i numeri della previsione. Muovi un cursore per cambiarli.'}
+  $('mpf').textContent=mv.length?`${come?`Se i sondaggi sbagliassero come nel ${come}`:`Con ${e.length>1?e.slice(0,-1).join(', ')+' e '+e.at(-1):e[0]}`}, il campo largo avrebbe la maggioranza in ${su(q[0])} su 100, il centrodestra in ${q[2]}, nessuno in ${q[1]}.`:'Per ora questi sono i numeri della previsione. Muovi un cursore per cambiarli.'}
 
 // ---------- date e fatti ----------
 function fatti(){
@@ -243,10 +243,10 @@ async function via_(){
   const a=$('agg');a.replaceChildren();[['Ultimo aggiornamento',lungo(J.oggi)],['Ultimo sondaggio',lungo(J.ultimo_sondaggio)]].forEach(([k,v])=>{const s=el('span',k+': ');s.append(el('b',v));a.append(s)});
   const vecchi=Math.floor((Date.now()-new Date(J.oggi+'T12:00'))/864e5);if(F=='attiva'&&vecchi>3)a.append(el('span',`Attenzione: i dati non si aggiornano da ${vecchi} giorni.`,'att'));
   if(F!='attiva'){                                                                // niente previsione: si tolgono le parti che la mostrano, e nei giorni del divieto anche i sondaggi
-    const [t,x]=TESTI[F];$('tit').textContent=t;$('intro').textContent=x;document.title=t;const via=['scelte','mip','mipan','kpi','aula','fatti','mpc','and','set','s1','s2','s4','s8','ptzc'];if(F=='silenzio')via.push('s3','s5','s6','s7','appr','agg');via.forEach(i=>$(i).remove())}
+    const [t,x]=TESTI[F];$('tit').textContent=t;$('intro').textContent=x;document.title=t;const via=['scelte','mip','mipan','kpi','aula','fin','fatti','mpc','and','set','s1','s2','s4','s8','ptzc'];if(F=='silenzio')via.push('s3','s5','s6','s7','appr','agg');via.forEach(i=>$(i).remove())}
   else{$('dv').textContent=lungo(C.voto);if(C.ufficiale){$('dvt').textContent='Si vota il ';$('dvn').textContent='.'}else $('dvn').textContent='.'}
   $('tutto').hidden=false;const scenario=F=='attiva'&&leggiLink();if(F=='attiva'){comandiAula();ipotesiNelMenu()}
-  const tutto=()=>{if(F=='attiva'){previsione();partenza()}else if(F!='silenzio')prova();if(F!='silenzio'){media();ultimo();confronto();ricostruzione();if($('dso').open)elenco();if($('dis').open)istituti()}};tutto();
+  const tutto=()=>{if(F=='attiva'){previsione();partenza();if(J.finale){$('fin').hidden=false;risultatoFinale($('finb'),J)}}else if(F!='silenzio')prova();if(F!='silenzio'){media();ultimo();confronto();ricostruzione();if($('dso').open)elenco();if($('dis').open)istituti()}};tutto();
   if(F!='silenzio'){$('dso').addEventListener('toggle',()=>$('dso').open&&elenco());$('dis').addEventListener('toggle',()=>$('dis').open&&istituti());
     salva('im2','media-sondaggi',()=>['La media dei sondaggi',`Intenzioni di voto alle politiche, aggiornate al ${lungo(J.oggi)}.`,[['',$('med').querySelector('svg')]]]);
     salva('im3','ultimo-sondaggio',()=>[`Il sondaggio ${J.elenco[S.ul][1]} del ${lungo(J.elenco[S.ul][0])}`,$('uln').textContent,[['',$('ulg').querySelector('svg')]]])}

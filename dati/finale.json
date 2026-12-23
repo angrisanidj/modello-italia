@@ -1,0 +1,8 @@
+{
+ "mostra": false,
+ "legge_certa": false,
+ "perche_legge": "la Corte costituzionale deve ancora decidere sul premio di maggioranza",
+ "alleanze_certe": false,
+ "perche_alleanze": "si sanno quando si depositano le liste",
+ "nota": "'mostra' la accende e la spegne Daniele, dal pannello riservato (Run workflow). 'legge_certa' va a true dopo la decisione della Corte, 'alleanze_certe' dopo il deposito delle liste: allora si aggiornano anche legge.json e scenari.json."
+}

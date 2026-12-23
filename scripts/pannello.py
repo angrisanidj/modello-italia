@@ -34,7 +34,8 @@ def main():
     valida(parola);oggi=dt.date.fromisoformat(json.loads((M.D/'previsione.json').read_text(encoding='utf-8'))['oggi']);A=leggi(parola)['archivio'] if RIS.exists() else dict(verifica=[],storia=C.ricostruisci(oggi))
     with F.ProcessPoolExecutor(min(6,os.cpu_count() or 2)) as ex:A['verifica']=C.verifica(A['verifica'],oggi,ex)
     A['storia']=C.completa([r for r in A['storia'] if r['data']!=str(oggi)])+[C.di_oggi(oggi)];g=C.giudizio(A['verifica']);av=C.avvisi(oggi,A['verifica'],A['storia'],g)
-    scrivi(dict(data=str(oggi),ora=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),metodi=C.METODI,varianti=C.VARIANTI,giudizio=g,avvisi=av,istituti=C.istituti(A['verifica'],oggi),archivio=A),parola)
+    with F.ProcessPoolExecutor(min(6,os.cpu_count() or 2)) as ex:A['svolte'],mese=C.svolte(A['storia'],A.get('svolte',{}),oggi,ex)
+    scrivi(dict(data=str(oggi),ora=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),metodi=C.METODI,varianti=C.VARIANTI,giudizio=g,avvisi=av,condizioni=C.condizioni(oggi,A['verifica'],A['storia'][-1]['var'],av),mese=mese,istituti=C.istituti(A['verifica'],oggi),archivio=A),parola)
     print(f"pannello riservato: {len(av)} avvisi, {len(A['verifica'])} sondaggi verificati, {len(A['storia'])} date, {RIS.stat().st_size//1024} KB")
 def cambia():
     v,n=(os.environ.get(k,'').strip() for k in('MODELLO_CHIAVE','MODELLO_CHIAVE_NUOVA'));valida(n,'La nuova chiave');scrivi(leggi(v),n);print('chiave cambiata. Le versioni vecchie del file restano nella storia di git e si aprono ancora con la chiave vecchia.')
