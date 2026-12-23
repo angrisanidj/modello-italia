@@ -1,5 +1,5 @@
 {
- "fonte": "Wikimedia Commons",
+ "fonte": "Wikimedia Commons e Wikipedia",
  "loghi": {
   "Movimento 5 Stelle": [
    {
@@ -11,7 +11,8 @@
     "autore": "M5S staff",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:MoVimento_5_Stelle_logo.png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:MoVimento_5_Stelle_logo.png",
+    "libero": true
    },
    {
     "file": "five-star-movement.webp",
@@ -22,7 +23,8 @@
     "autore": "Original: Five Star Movement Vectorization: NiloGlock",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Five_Star_Movement.svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Five_Star_Movement.svg",
+    "libero": true
    },
    {
     "file": "m5s-logo-2050.webp",
@@ -33,7 +35,8 @@
     "autore": "Movimento 5 Stelle - upload: Quintalozzo",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:M5S_logo_2050.svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:M5S_logo_2050.svg",
+    "libero": true
    }
   ],
   "Partito Democratico": [
@@ -46,7 +49,8 @@
     "autore": "Nicola Storto",
     "licenza": "CC BY-SA 4.0",
     "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:PartitoDemocratico_logo.png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:PartitoDemocratico_logo.png",
+    "libero": true
    },
    {
     "file": "partito-democratico-2022.webp",
@@ -57,7 +61,8 @@
     "autore": "autore non indicato",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Partito_Democratico_2022.png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Partito_Democratico_2022.png",
+    "libero": true
    }
   ],
   "Forza Italia": [
@@ -70,7 +75,8 @@
     "autore": "Cesare Priori, vettoriale di Bruce The Deus",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Forza_Italia_-_Electoral_logo_(Italy,_1994).svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Forza_Italia_-_Electoral_logo_(Italy,_1994).svg",
+    "libero": true
    },
    {
     "file": "forza-italia-electoral-logo-italy-1996.webp",
@@ -81,7 +87,8 @@
     "autore": "Cesare Priori; Vectorization: Bruce The Deus",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Forza_Italia_-_Electoral_logo_(Italy,_1996).svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Forza_Italia_-_Electoral_logo_(Italy,_1996).svg",
+    "libero": true
    },
    {
     "file": "forza-italia-logo-italy-1993-2009.webp",
@@ -92,7 +99,8 @@
     "autore": "Cesare Priori; Vectorization: Bruce The Deus",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Forza_Italia_-_logo_(Italy,_1993-2009).svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Forza_Italia_-_logo_(Italy,_1993-2009).svg",
+    "libero": true
    },
    {
     "file": "fi-circle.webp",
@@ -103,7 +111,8 @@
     "autore": "Forza Italia",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:FI_circle.jpg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:FI_circle.jpg",
+    "libero": true
    },
    {
     "file": "forza-italia-2022-electoral-logo.webp",
@@ -114,7 +123,8 @@
     "autore": "Forza Italia",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Forza_Italia_2022_electoral_logo.png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Forza_Italia_2022_electoral_logo.png",
+    "libero": true
    }
   ],
   "Lega": [
@@ -127,7 +137,8 @@
     "autore": "Lega per Salvini Premier",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:LpSP_Political_Logo.png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:LpSP_Political_Logo.png",
+    "libero": true
    }
   ],
   "Noi Moderati": [
@@ -140,7 +151,8 @@
     "autore": "Noi Moderati",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Noi_Moderati_-_logo_(Italy,_2024).svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Noi_Moderati_-_logo_(Italy,_2024).svg",
+    "libero": true
    }
   ],
   "Noi con l’Italia / Noi Moderati": [
@@ -153,7 +165,8 @@
     "autore": "Vettorializzato da Ippo",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_Noi_con_l%27Italia.svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_Noi_con_l%27Italia.svg",
+    "libero": true
    }
   ],
   "Azione": [
@@ -166,7 +179,8 @@
     "autore": "Azione (partito politico)",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Azionelogo2022.jpg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Azionelogo2022.jpg",
+    "libero": true
    }
   ],
   "+Europa": [
@@ -179,7 +193,8 @@
     "autore": "autore non indicato",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Pi%C3%B9_Europa_con_Emma_Bonino.png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Pi%C3%B9_Europa_con_Emma_Bonino.png",
+    "libero": true
    }
   ],
   "Democrazia Cristiana": [
@@ -192,7 +207,8 @@
     "autore": "Democrazia Cristiana",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Democrazia_Cristiana_-_Logo_elettorale.svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Democrazia_Cristiana_-_Logo_elettorale.svg",
+    "libero": true
    },
    {
     "file": "dc-party-logo-1968-1992.webp",
@@ -203,7 +219,8 @@
     "autore": "Original: Democrazia Cristiana Vector: C records",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:DC_Party_Logo_(1968-1992).svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:DC_Party_Logo_(1968-1992).svg",
+    "libero": true
    }
   ],
   "Fronte Democratico Popolare": [
@@ -216,7 +233,8 @@
     "autore": "Bruce The Deus",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:FDP-Fronte_Democratico_Popolare_logo_(1947-1948).svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:FDP-Fronte_Democratico_Popolare_logo_(1947-1948).svg",
+    "libero": true
    }
   ],
   "Unità Socialista": [
@@ -229,7 +247,8 @@
     "autore": "Ministero dell'Interno - Archivio Storico Elezioni",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Unita_Socialista.jpg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Unita_Socialista.jpg",
+    "libero": true
    }
   ],
   "Partito Socialdemocratico (PSDI)": [
@@ -242,7 +261,8 @@
     "autore": "Eeilios",
     "licenza": "CC BY-SA 4.0",
     "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_of_the_PSDI_(1948-1966)_(1969-1983).svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_of_the_PSDI_(1948-1966)_(1969-1983).svg",
+    "libero": true
    },
    {
     "file": "logo-of-the-psdi-1983-1992.webp",
@@ -253,7 +273,8 @@
     "autore": "Eeilios",
     "licenza": "CC BY-SA 4.0",
     "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_of_the_PSDI_(1983-1992).svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_of_the_PSDI_(1983-1992).svg",
+    "libero": true
    }
   ],
   "Partito Repubblicano Italiano": [
@@ -267,6 +288,7 @@
     "licenza": "pubblico dominio",
     "licenza_url": "",
     "pagina": "https://commons.wikimedia.org/wiki/File:Partito_Repubblicano_Italiano_-_logo_colored_(Italy,_1946).svg",
+    "libero": true,
     "nota": "l’edera, nel disegno del 1946"
    }
   ],
@@ -280,7 +302,8 @@
     "autore": "Ludo000007",
     "licenza": "CC0",
     "licenza_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Movimento_Sociale_Italiano_logo_(1946-1953).png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Movimento_Sociale_Italiano_logo_(1946-1953).png",
+    "libero": true
    },
    {
     "file": "movimento-sociale-italiano-logo-1953-1958.webp",
@@ -291,7 +314,8 @@
     "autore": "Ludo000007",
     "licenza": "CC0",
     "licenza_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Movimento_Sociale_Italiano_logo_(1953-1958).png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Movimento_Sociale_Italiano_logo_(1953-1958).png",
+    "libero": true
    },
    {
     "file": "msi-1958-1972.webp",
@@ -302,7 +326,8 @@
     "autore": "Ludomassa",
     "licenza": "CC0",
     "licenza_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Msi_1958-1972.png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Msi_1958-1972.png",
+    "libero": true
    },
    {
     "file": "msi-1972-1995.webp",
@@ -313,7 +338,8 @@
     "autore": "Ludomassa",
     "licenza": "CC0",
     "licenza_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Msi_1972-1995.png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Msi_1972-1995.png",
+    "libero": true
    }
   ],
   "MSI-Destra Nazionale": [
@@ -326,7 +352,8 @@
     "autore": "Ludo000007",
     "licenza": "CC0",
     "licenza_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "pagina": "https://commons.wikimedia.org/wiki/File:MSI_logo_1976.png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:MSI_logo_1976.png",
+    "libero": true
    },
    {
     "file": "msi-1972-1995.webp",
@@ -337,7 +364,8 @@
     "autore": "Ludomassa",
     "licenza": "CC0",
     "licenza_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Msi_1972-1995.png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Msi_1972-1995.png",
+    "libero": true
    }
   ],
   "Partito Comunista Italiano": [
@@ -350,7 +378,8 @@
     "autore": "Ludo000007",
     "licenza": "CC0",
     "licenza_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "pagina": "https://commons.wikimedia.org/wiki/File:PCI_logo_(1951-1991)2.png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:PCI_logo_(1951-1991)2.png",
+    "libero": true
    }
   ],
   "Partito Socialista Italiano": [
@@ -363,7 +392,8 @@
     "autore": "autore non indicato",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Partito_Socialista_Italiano_(1947-1966;1969-1971).svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Partito_Socialista_Italiano_(1947-1966;1969-1971).svg",
+    "libero": true
    },
    {
     "file": "partito-socialista-italiano-1971-1978.webp",
@@ -374,7 +404,8 @@
     "autore": "autore non indicato",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Partito_Socialista_Italiano_(1971-1978).svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Partito_Socialista_Italiano_(1971-1978).svg",
+    "libero": true
    },
    {
     "file": "logo-of-psi-1978-1987.webp",
@@ -385,7 +416,8 @@
     "autore": "Partito Socialista Italiano - upload: Eeilios",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_of_PSI_(1978-1987).svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_of_PSI_(1978-1987).svg",
+    "libero": true
    },
    {
     "file": "psi-logo-1987-1992.webp",
@@ -396,7 +428,8 @@
     "autore": "Ludo000007",
     "licenza": "CC0",
     "licenza_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "pagina": "https://commons.wikimedia.org/wiki/File:PSI_logo_(1987-1992).png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:PSI_logo_(1987-1992).png",
+    "libero": true
    },
    {
     "file": "partito-socialista-italiano-1990-1993.webp",
@@ -407,7 +440,8 @@
     "autore": "Ludo000007",
     "licenza": "CC0",
     "licenza_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Partito_Socialista_Italiano_(1990-1993).png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Partito_Socialista_Italiano_(1990-1993).png",
+    "libero": true
    },
    {
     "file": "psi-logo-1993-1994.webp",
@@ -418,7 +452,8 @@
     "autore": "Ludo000007",
     "licenza": "CC0",
     "licenza_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "pagina": "https://commons.wikimedia.org/wiki/File:PSI_logo_(1993-1994).jpg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:PSI_logo_(1993-1994).jpg",
+    "libero": true
    }
   ],
   "Partito Liberale Italiano": [
@@ -431,7 +466,8 @@
     "autore": "A.A.V.V.",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_of_the_PLI_(1949-1979).svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_of_the_PLI_(1949-1979).svg",
+    "libero": true
    },
    {
     "file": "logo-of-pli-1979-1994.webp",
@@ -442,7 +478,8 @@
     "autore": "Eeilios",
     "licenza": "CC BY-SA 4.0",
     "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_of_PLI_(1979-1994).svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_of_PLI_(1979-1994).svg",
+    "libero": true
    }
   ],
   "PSI-PSDI Unificati (PSU)": [
@@ -455,7 +492,8 @@
     "autore": "Eeilios",
     "licenza": "CC BY-SA 4.0",
     "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_of_PSU_(1966-1969).svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_of_PSU_(1966-1969).svg",
+    "libero": true
    }
   ],
   "PSIUP": [
@@ -468,7 +506,8 @@
     "autore": "NiloGlock",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Partito_Socialista_Italiano_di_Unit%C3%A0_Proletaria_logo.svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Partito_Socialista_Italiano_di_Unit%C3%A0_Proletaria_logo.svg",
+    "libero": true
    }
   ],
   "Democrazia Proletaria": [
@@ -481,7 +520,8 @@
     "autore": "Linea Libera",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Democrazia_Proletaria.png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Democrazia_Proletaria.png",
+    "libero": true
    }
   ],
   "PdUP": [
@@ -494,7 +534,8 @@
     "autore": "NiloGlock",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Partito_di_Unit%C3%A0_Proletaria_logo.svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Partito_di_Unit%C3%A0_Proletaria_logo.svg",
+    "libero": true
    }
   ],
   "Partito Pensionati": [
@@ -507,20 +548,46 @@
     "autore": "Bruce The Deus",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Partito_pensionati.svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Partito_pensionati.svg",
+    "libero": true
    }
   ],
   "Rifondazione Comunista": [
    {
-    "file": "rifondazione-comunista.webp",
-    "v": "a6627325",
+    "file": "prc-logo-1991-1998.webp",
+    "v": "d4d41168",
+    "dal": 1992,
+    "al": 1996,
+    "oggi": false,
+    "autore": "Ludo000007",
+    "licenza": "CC0",
+    "licenza_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "pagina": "https://commons.wikimedia.org/wiki/File:PRC_logo_(1991-1998).jpg",
+    "libero": true
+   },
+   {
+    "file": "it-rifondazione-comunista-1999-2004-m.webp",
+    "v": "c35353fe",
+    "dal": 2001,
+    "al": 2001,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Rifondazione_Comunista_(1999-2004).svg",
+    "libero": false
+   },
+   {
+    "file": "prc-logo-2004-2011.webp",
+    "v": "e901e503",
     "dal": 2006,
     "al": 2006,
     "oggi": false,
-    "autore": "Partito della Rifondazione Comunista (vettorializzato da NiloGlock)",
-    "licenza": "pubblico dominio",
-    "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Rifondazione_Comunista.svg"
+    "autore": "Ludo000007",
+    "licenza": "CC0",
+    "licenza_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "pagina": "https://commons.wikimedia.org/wiki/File:PRC_logo_(2004-2011).png",
+    "libero": true
    }
   ],
   "Partito Popolare Italiano": [
@@ -533,7 +600,8 @@
     "autore": "autore non indicato",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Italian_People%27s_Party_logo_(1994).jpg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Italian_People%27s_Party_logo_(1994).jpg",
+    "libero": true
    }
   ],
   "Patto Segni": [
@@ -546,7 +614,8 @@
     "autore": "Mariellino66, edit by Bruce The Deus",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Patto_Segni_logo_(1994).png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Patto_Segni_logo_(1994).png",
+    "libero": true
    }
   ],
   "Progressisti": [
@@ -559,7 +628,8 @@
     "autore": "Alleanza dei Progressisti",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Alleanza_dei_Progressisti.svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Alleanza_dei_Progressisti.svg",
+    "libero": true
    }
   ],
   "Polo per le Libertà": [
@@ -572,7 +642,8 @@
     "autore": "Vectorialized by NiloGlock",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Polo_per_le_Libert%C3%A0.svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Polo_per_le_Libert%C3%A0.svg",
+    "libero": true
    }
   ],
   "Popolari per Prodi": [
@@ -585,7 +656,8 @@
     "autore": "autore non indicato",
     "licenza": "CC0",
     "licenza_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "pagina": "https://commons.wikimedia.org/wiki/File:POPOLARI_PER_PRODI.gif"
+    "pagina": "https://commons.wikimedia.org/wiki/File:POPOLARI_PER_PRODI.gif",
+    "libero": true
    }
   ],
   "Rinnovamento Italiano": [
@@ -598,7 +670,8 @@
     "autore": "Rinnovamento italiano",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_Rinnovamento_Italiano_(Italia,1996-1999).svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_Rinnovamento_Italiano_(Italia,1996-1999).svg",
+    "libero": true
    }
   ],
   "CCD-CDU": [
@@ -611,7 +684,8 @@
     "autore": "CCD-CDU",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Biancofiore_CCD_CDU.svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Biancofiore_CCD_CDU.svg",
+    "libero": true
    }
   ],
   "Democrazia Europea": [
@@ -624,7 +698,8 @@
     "autore": "Lemonix1004",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_of_European_Democracy.svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_of_European_Democracy.svg",
+    "libero": true
    }
   ],
   "Casa delle Libertà": [
@@ -637,7 +712,8 @@
     "autore": "NiloGlock",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Casa_delle_Libert%C3%A0.svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Casa_delle_Libert%C3%A0.svg",
+    "libero": true
    }
   ],
   "Comunisti Italiani": [
@@ -650,7 +726,8 @@
     "autore": "www.comunisti-italiani.it",
     "licenza": "CC BY-SA 2.0",
     "licenza_url": "https://creativecommons.org/licenses/by-sa/2.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:PdCI_2004.png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:PdCI_2004.png",
+    "libero": true
    }
   ],
   "UDC": [
@@ -663,7 +740,8 @@
     "autore": "Vectorialized by User:Vale93b",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_UDC_2006-2008.svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Logo_UDC_2006-2008.svg",
+    "libero": true
    },
    {
     "file": "unione-di-centro-casini-presidente.webp",
@@ -674,7 +752,8 @@
     "autore": "Vectorialized by User:Vale93b",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Unione_di_Centro-Casini_Presidente.svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Unione_di_Centro-Casini_Presidente.svg",
+    "libero": true
    }
   ],
   "Il Popolo della Libertà": [
@@ -687,7 +766,8 @@
     "autore": "Popolo della Libertà",
     "licenza": "CC BY-SA 4.0",
     "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Il_Popolo_della_Libert%C3%A0_Berlusconi_presidente.svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Il_Popolo_della_Libert%C3%A0_Berlusconi_presidente.svg",
+    "libero": true
    }
   ],
   "Scelta Civica": [
@@ -700,7 +780,8 @@
     "autore": "NiloGlock",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Con_Monti_per_l%27Italia.svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Con_Monti_per_l%27Italia.svg",
+    "libero": true
    }
   ],
   "Liberi e Uguali": [
@@ -713,7 +794,8 @@
     "autore": "Free and Equal (Italy)",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Free_and_Equal_(Italy)_logo.svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Free_and_Equal_(Italy)_logo.svg",
+    "libero": true
    }
   ],
   "Potere al Popolo": [
@@ -726,7 +808,8 @@
     "autore": "Totore Caruso [1] vedctorized by Bruce The Deus",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Potere_al_Popolo!_-_Logo_(Italy,_2017).svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Potere_al_Popolo!_-_Logo_(Italy,_2017).svg",
+    "libero": true
    }
   ],
   "Italexit": [
@@ -739,7 +822,8 @@
     "autore": "Italexit",
     "licenza": "pubblico dominio",
     "licenza_url": "",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Italexit_logo_(2022%E2%80%932023).svg"
+    "pagina": "https://commons.wikimedia.org/wiki/File:Italexit_logo_(2022%E2%80%932023).svg",
+    "libero": true
    }
   ],
   "Unione Popolare": [
@@ -752,7 +836,540 @@
     "autore": "Unione Popolare",
     "licenza": "CC0",
     "licenza_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "pagina": "https://commons.wikimedia.org/wiki/File:People%27s_Union_(Italy)_Logo_2022_election.png"
+    "pagina": "https://commons.wikimedia.org/wiki/File:People%27s_Union_(Italy)_Logo_2022_election.png",
+    "libero": true
+   }
+  ],
+  "Sud chiama Nord": [
+   {
+    "file": "sud-chiama-nord.webp",
+    "v": "a1e78894",
+    "dal": 0,
+    "al": 0,
+    "oggi": true,
+    "autore": "Sud chiama Nord",
+    "licenza": "pubblico dominio",
+    "licenza_url": "",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Sud_chiama_Nord.png",
+    "libero": true
+   }
+  ],
+  "Fratelli d’Italia": [
+   {
+    "file": "it-fratelli-d-italia-2012-m.webp",
+    "v": "31f955c6",
+    "dal": 2013,
+    "al": 2013,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Fratelli_d%27Italia_(2012).png",
+    "libero": false
+   },
+   {
+    "file": "it-fratelli-d-italia-2017-m.webp",
+    "v": "b0138d27",
+    "dal": 2018,
+    "al": 2022,
+    "oggi": true,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Fratelli_d%27Italia_(2017).svg",
+    "libero": false
+   }
+  ],
+  "Alleanza Verdi e Sinistra": [
+   {
+    "file": "en-logo-of-the-greens-and-left-alliance-m.webp",
+    "v": "bfbf58cc",
+    "dal": 2022,
+    "al": 2022,
+    "oggi": true,
+    "autore": "Wikipedia in inglese",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://en.wikipedia.org/wiki/File:Logo_of_the_Greens_and_Left_Alliance.svg",
+    "libero": false,
+    "nota": "versione attuale"
+   }
+  ],
+  "Italia Viva": [
+   {
+    "file": "it-italia-viva-logo-elettorale-m.webp",
+    "v": "e29fe490",
+    "dal": 0,
+    "al": 0,
+    "oggi": true,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Italia_Viva_logo_elettorale.svg",
+    "libero": false
+   }
+  ],
+  "Futuro Nazionale": [
+   {
+    "file": "it-futuro-nazionale-logo-m.webp",
+    "v": "d311309f",
+    "dal": 0,
+    "al": 0,
+    "oggi": true,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Futuro-Nazionale-logo.svg",
+    "libero": false
+   }
+  ],
+  "Azione - Italia Viva": [
+   {
+    "file": "en-azione-italia-viva-m.webp",
+    "v": "2aad3904",
+    "dal": 2022,
+    "al": 2022,
+    "oggi": false,
+    "autore": "Wikipedia in inglese",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://en.wikipedia.org/wiki/File:Azione_Italia_Viva.png",
+    "libero": false
+   }
+  ],
+  "Italia Sovrana e Popolare": [
+   {
+    "file": "en-logo-of-the-sovereign-and-popular-italy-m.webp",
+    "v": "771f6dbd",
+    "dal": 2022,
+    "al": 2022,
+    "oggi": false,
+    "autore": "Wikipedia in inglese",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://en.wikipedia.org/wiki/File:Logo_of_the_Sovereign_and_Popular_Italy.png",
+    "libero": false
+   }
+  ],
+  "Partito Democratico della Sinistra": [
+   {
+    "file": "it-partito-democratico-della-sinistra-m.webp",
+    "v": "73409c65",
+    "dal": 1992,
+    "al": 1996,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Partito_Democratico_della_Sinistra.svg",
+    "libero": false
+   }
+  ],
+  "Democratici di Sinistra": [
+   {
+    "file": "it-logo-democratici-di-sinistra-m.webp",
+    "v": "500a5eb9",
+    "dal": 2001,
+    "al": 2006,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Logo_Democratici_di_Sinistra.svg",
+    "libero": false
+   }
+  ],
+  "Alleanza Nazionale": [
+   {
+    "file": "it-alleanza-nazionale-m.webp",
+    "v": "49391646",
+    "dal": 1994,
+    "al": 2001,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Alleanza_Nazionale.svg",
+    "libero": false
+   },
+   {
+    "file": "en-logo-an-2006-m.webp",
+    "v": "033eeb79",
+    "dal": 2006,
+    "al": 2006,
+    "oggi": false,
+    "autore": "Wikipedia in inglese",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://en.wikipedia.org/wiki/File:Logo_AN_2006.png",
+    "libero": false
+   }
+  ],
+  "La Margherita": [
+   {
+    "file": "it-logo-margherita-2001-m.webp",
+    "v": "442a058d",
+    "dal": 2001,
+    "al": 2001,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Logo_Margherita_2001.gif",
+    "libero": false
+   },
+   {
+    "file": "it-la-margherita-m.webp",
+    "v": "a9aa1fd6",
+    "dal": 2006,
+    "al": 2006,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:La_Margherita.svg",
+    "libero": false
+   }
+  ],
+  "L’Ulivo": [
+   {
+    "file": "it-simbolo-l-ulivo-m.webp",
+    "v": "acce22d0",
+    "dal": 1996,
+    "al": 2001,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Simbolo_L%27Ulivo.jpg",
+    "libero": false
+   },
+   {
+    "file": "en-logo-ulivo-2006-m.webp",
+    "v": "495c6188",
+    "dal": 2006,
+    "al": 2006,
+    "oggi": false,
+    "autore": "Wikipedia in inglese",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://en.wikipedia.org/wiki/File:Logo_Ulivo_2006.png",
+    "libero": false
+   }
+  ],
+  "Lega Nord": [
+   {
+    "file": "it-lega-nord-m.webp",
+    "v": "c4a632ae",
+    "dal": 2001,
+    "al": 2013,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Lega_Nord.svg",
+    "libero": false
+   }
+  ],
+  "Italia dei Valori": [
+   {
+    "file": "it-logo-italia-dei-valori-2001-m.webp",
+    "v": "8e880dfe",
+    "dal": 2001,
+    "al": 2001,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Logo_Italia_dei_Valori_(2001).png",
+    "libero": false
+   },
+   {
+    "file": "it-logo-italia-dei-valori-2005-m.webp",
+    "v": "802dc3ad",
+    "dal": 2006,
+    "al": 2006,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Logo_Italia_dei_Valori_(2005).png",
+    "libero": false
+   },
+   {
+    "file": "it-simbolo-idv-m.webp",
+    "v": "cf8cb193",
+    "dal": 2008,
+    "al": 2008,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Simbolo_IdV.png",
+    "libero": false
+   }
+  ],
+  "Verdi": [
+   {
+    "file": "it-verdi-politica-m.webp",
+    "v": "ec987137",
+    "dal": 1992,
+    "al": 1996,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Verdi_(politica).svg",
+    "libero": false
+   },
+   {
+    "file": "it-verdi-politica-m-png.webp",
+    "v": "73717ba5",
+    "dal": 2006,
+    "al": 2006,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Verdi_(politica).png",
+    "libero": false
+   }
+  ],
+  "Partito Radicale": [
+   {
+    "file": "it-partito-radicale-m.webp",
+    "v": "a1262418",
+    "dal": 1976,
+    "al": 1983,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Partito_Radicale.svg",
+    "libero": false
+   }
+  ],
+  "Lista Pannella": [
+   {
+    "file": "it-lista-marco-pannella-1994-m.webp",
+    "v": "defe7f0f",
+    "dal": 1994,
+    "al": 1994,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Lista_Marco_Pannella_1994.jpg",
+    "libero": false
+   },
+   {
+    "file": "it-lista-emma-bonino-simbolo-italia-2001-m.webp",
+    "v": "62faaf6f",
+    "dal": 2001,
+    "al": 2001,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Lista_Emma_Bonino_-_Simbolo_(Italia,_2001).png",
+    "libero": false,
+    "nota": "Lista Emma Bonino"
+   }
+  ],
+  "La Rete": [
+   {
+    "file": "it-logo-la-rete-movimento-per-la-democrazia-m.webp",
+    "v": "df9e1022",
+    "dal": 1992,
+    "al": 1994,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Logo_La_Rete_-_Movimento_per_la_Democrazia.png",
+    "libero": false
+   }
+  ],
+  "Alleanza Democratica": [
+   {
+    "file": "it-alleanza-democratica-italia-m.webp",
+    "v": "f54ae07f",
+    "dal": 1994,
+    "al": 1994,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Alleanza_Democratica_(Italia).svg",
+    "libero": false
+   }
+  ],
+  "Patto per l’Italia": [
+   {
+    "file": "en-patto-per-l-italia-logo-m.webp",
+    "v": "aa8b8d6a",
+    "dal": 1994,
+    "al": 1994,
+    "oggi": false,
+    "autore": "Wikipedia in inglese",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://en.wikipedia.org/wiki/File:Patto_per_l%27Italia_logo.png",
+    "libero": false
+   }
+  ],
+  "Polo del Buon Governo": [
+   {
+    "file": "en-logo-of-the-pole-of-good-government-m.webp",
+    "v": "6caf82f0",
+    "dal": 1994,
+    "al": 1994,
+    "oggi": false,
+    "autore": "Wikipedia in inglese",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://en.wikipedia.org/wiki/File:Logo_of_the_Pole_of_Good_Government.svg",
+    "libero": false
+   }
+  ],
+  "Fiamma Tricolore": [
+   {
+    "file": "it-fiamma-tricolore-1995-m.webp",
+    "v": "4789115e",
+    "dal": 1996,
+    "al": 2001,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Fiamma_Tricolore_(1995).png",
+    "libero": false
+   }
+  ],
+  "La Rosa nel Pugno": [
+   {
+    "file": "en-la-rosa-nel-pugno-m.webp",
+    "v": "5cb5cfd8",
+    "dal": 2006,
+    "al": 2006,
+    "oggi": false,
+    "autore": "Wikipedia in inglese",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://en.wikipedia.org/wiki/File:LA_ROSA_NEL_PUGNO.jpg",
+    "libero": false
+   }
+  ],
+  "Popolari-UDEUR": [
+   {
+    "file": "it-udeur-m.webp",
+    "v": "fc2e94df",
+    "dal": 2006,
+    "al": 2006,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:UDEUR.svg",
+    "libero": false
+   }
+  ],
+  "Insieme con l’Unione": [
+   {
+    "file": "en-insieme-m.webp",
+    "v": "cabc73aa",
+    "dal": 2006,
+    "al": 2006,
+    "oggi": false,
+    "autore": "Wikipedia in inglese",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://en.wikipedia.org/wiki/File:Insieme.PNG",
+    "libero": false
+   }
+  ],
+  "La Sinistra l’Arcobaleno": [
+   {
+    "file": "en-sinistra-arcobaleno-m.webp",
+    "v": "064e5708",
+    "dal": 2008,
+    "al": 2008,
+    "oggi": false,
+    "autore": "Wikipedia in inglese",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://en.wikipedia.org/wiki/File:SINISTRA_ARCOBALENO.jpg",
+    "libero": false
+   }
+  ],
+  "La Destra": [
+   {
+    "file": "it-la-destra-m.webp",
+    "v": "13d0dcbb",
+    "dal": 2008,
+    "al": 2008,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:La_Destra.PNG",
+    "libero": false
+   }
+  ],
+  "Movimento per l’Autonomia": [
+   {
+    "file": "it-movimento-per-le-autonomie-m.webp",
+    "v": "fee1f286",
+    "dal": 2008,
+    "al": 2008,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Movimento_per_le_Autonomie.jpg",
+    "libero": false
+   }
+  ],
+  "Sinistra Ecologia Libertà": [
+   {
+    "file": "it-sinistra-ecologia-liberta-m.webp",
+    "v": "5984c122",
+    "dal": 2013,
+    "al": 2013,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Sinistra_Ecologia_Libert%C3%A0.svg",
+    "libero": false
+   }
+  ],
+  "Rivoluzione Civile": [
+   {
+    "file": "it-rivoluzione-civile-m.webp",
+    "v": "a60eaa86",
+    "dal": 2013,
+    "al": 2013,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Rivoluzione_Civile.svg",
+    "libero": false
+   }
+  ],
+  "Fare per Fermare il Declino": [
+   {
+    "file": "it-logo-fare-per-fermare-il-declino-m.webp",
+    "v": "0da47494",
+    "dal": 2013,
+    "al": 2013,
+    "oggi": false,
+    "autore": "Wikipedia in italiano",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://it.wikipedia.org/wiki/File:Logo_Fare_per_fermare_il_declino.png",
+    "libero": false
    }
   ]
  }
