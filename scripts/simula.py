@@ -67,7 +67,7 @@ def corri(m,L,scen,leggi,t,giorni,R,n=N,seme=2027):
             sc=np.stack([o['camera'][:,coal==i].sum(1) for i in range(g)],1)+o['premio_camera'];ss=np.stack([o['senato'][:,coal==i].sum(1) for i in range(g)],1)+o['premio_senato']
             z=np.zeros((PEZZO,1),int);sc=np.column_stack([sc,z])+sp['camera'][0]+sp['camera'][1];ss=np.column_stack([ss,z])+sp['senato'][0]+sp['senato'][1]
             assert (sc.sum(1)==400).all() and (ss.sum(1)==200).all(),(k,sc.sum(1).min(),ss.sum(1).min())
-            out[k].append(dict(PC=PC[:,:-1],sc=sc,ss=ss,premio=o['premio'],lc=o['camera'],ls=o['senato'],qc=o['quota_camera'],qs=o['quota_senato'],dentro=o['liste_camera']))
+            out[k].append(dict(PC=PC[:,:-1],sc=sc,ss=ss,premio=o['premio'],lc=o['camera'],ls=o['senato'],qc=o['quota_camera'],qs=o['quota_senato'],dentro=o['liste_camera'],xc=sum(sp['camera']),xs=sum(sp['senato'])))
     return nomi,{k:{x:np.concatenate([d[x] for d in v]) for x in v[0]} for k,v in out.items()}
 BLOCCO=dict(fdi='cdx',lega='cdx',fi='cdx',nm='cdx',pd='csx',avs='csx',pe='csx',iv='csx')   # chi si scambia voti piu' facilmente. M5S e Futuro Nazionale da soli: nelle elezioni usate per la taratura non erano in coalizione
 AREA=BLOCCO|{'sud-chiama-nord':'cdx'}                                              # entro queste aree la memoria degli errori sposta voti senza cambiare il totale (media.nelle_aree)
@@ -86,7 +86,8 @@ def riassunto(nomi,L,o,campione=100):
     for i in range(3):
         g=np.flatnonzero(e==i);g=g[np.argsort(v[g],kind='stable')];d+=list(g[((np.arange(c[i])+.5)*len(g)/max(1,c[i])).astype(int)]) if c[i] else []
     d=sorted(d,key=lambda i:v[i])
-    r['campione']=[[int(o['sc'][i,a]),int(o['sc'][i,b]),int(o['ss'][i,a]),int(o['ss'][i,b]),'a' if mag[i,a] else 'b' if mag[i,b] else 'n'] for i in d]
+    r['campione']=[[int(o['sc'][i,a]),int(o['sc'][i,b]),int(o['ss'][i,a]),int(o['ss'][i,b]),'a' if mag[i,a] else 'b' if mag[i,b] else 'n',
+        o['lc'][i].tolist(),o['ls'][i].tolist(),o['xc'][i].tolist(),o['xs'][i].tolist(),int(o['premio'][i])] for i in d]   # per l'emiciclo: seggi di ogni lista alla Camera e al Senato, eletti in Valle d'Aosta, Trentino-Alto Adige ed Estero per coalizione (l'ultimo: gli altri), chi ha il premio
     r['senza_premio_perche']=dict(sotto42=p((o['premio']<0)&(np.maximum(o['qc'].max(1),o['qs'].max(1))<42)),divise=p((o['premio']<0)&(o['qc'].argmax(1)!=o['qs'].argmax(1))))
     return r
 def lavoro(x):
@@ -127,7 +128,7 @@ def principale(oggi,n):
     cal=CAL.leggi();fase=CAL.fase(cal,dt.datetime.combine(oggi,dt.time(12)))
     if fase!='attiva':sys.exit(f'fase «{fase}»: nessuna previsione (vedi calendario.py)')
     P,L,m,medie,base=dati(oggi);t=J('taratura.json');R=J('regioni.json');S=J('scenari.json');leggi=list(G.L['leggi']);giorni=CAL.date(cal,oggi)
-    out=dict(oggi=str(oggi),giorni=giorni,simulazioni=n,ultimo_sondaggio=max(str(dt.date.fromordinal(p['al'])) for p in P),sondaggi=len(P),medie={l:round(x,2) for l,x in medie.items()},partenza={l:round(float(x),2) for l,x in zip(L,m)},senza_memoria={l:round(float(x),2) for l,x in zip(L,base)},legge=G.L['attiva'],risultati={})
+    out=dict(oggi=str(oggi),giorni=giorni,simulazioni=n,ultimo_sondaggio=max(str(dt.date.fromordinal(p['al'])) for p in P),sondaggi=len(P),medie={l:round(x,2) for l,x in medie.items()},partenza={l:round(float(x),2) for l,x in zip(L,m)},senza_memoria={l:round(float(x),2) for l,x in zip(L,base)},legge=G.L['attiva'],ordine=L,risultati={})
     quando=[*giorni.items(),('oggi',0)];lav=[(s,sc,q,m,L,leggi,t,g,R,n) for s,sc in S['scenari'].items() for q,g in quando]
     with F.ProcessPoolExecutor(min(8,os.cpu_count() or 2)) as ex:
         for x in ex.map(lavoro,lav):out['risultati'].update(x)

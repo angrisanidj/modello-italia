@@ -2,6 +2,7 @@
 """Raccoglie in dati/pubblico.json quello che serve alla pagina principale: previsione, medie, sondaggi, prova sulle elezioni passate, ricostruzione."""
 import csv,datetime as dt,json,sys
 from pathlib import Path
+from simula import BLOCCO,SENATO,RUMORE_COLLEGIO
 D=Path(__file__).resolve().parent.parent/'dati'
 def j(n):return json.loads((D/n).read_text(encoding='utf-8'))
 def righe(n):return list(csv.DictReader((D/n).open(encoding='utf-8')))
@@ -19,12 +20,15 @@ def main():
     # l'effetto dei partiti in ascesa: sondaggi, nostra stima e risultato in quattro casi, a 16 e a 150 giorni; e gli scarti da provare con «metti alla prova»
     er={(r['lista'],r['data'][:4],int(r['giorni'])):r for r in righe('errori_storici.csv')};casi=[('m5s','2013'),('m5s','2018'),('m5s','2022'),('fdi','2022')]
     prova['ascesa']=[dict(l=l,anno=a,**{f'g{g}':[float(er[l,a,g][k]) for k in('curva','media')] for g in(150,16)},v=float(er[l,a,16]['risultato'])) for l,a in casi]
-    prova['regole']=CF['regole'];prova['altri']=j('metodi.json');simula=dict(V['prova'],partenza=V['partenza'],esempi=[[l,a,round(2*(float(er[l,a,150]['risultato'])-float(er[l,a,150]['media'])))/2] for l,a in(('m5s','2018'),('fdi','2022'))])
+    prova['regole']=CF['regole'];prova['altri']=j('metodi.json');simula=dict(esempi=[[l,a,round(2*(float(er[l,a,150]['risultato'])-float(er[l,a,150]['media'])))/2] for l,a in(('m5s','2018'),('fdi','2022'))])
+    # quello che serve a motore.js per rifare il conto nel browser: gli stessi numeri usati da simula.py
+    X=j('regioni.json');sp=j('speciali.json');motore=dict(regioni=dict(seggi=[L['regioni'][r] for r in L['regioni']],voti=X['voti'],rumore=X['rumore'],indici=[X['indici'].get(l,[1]*18) for l in V['ordine']],at=[X['aosta_trentino']['indici'].get(l,.7) for l in V['ordine']],voti_at=X['aosta_trentino']['voti']),
+        speciali={k:sp[k] for k in('quote_2022','camera','senato','estero_camera','estero_senato')},errori=[TA['a'],TA['b'],TA['legame'],TA['gradi']],blocchi=BLOCCO,seggi=L['seggi'],rumori=[SENATO,RUMORE_COLLEGIO]);assert list(L['regioni'])==X['regioni']
     ist={}
     for r in righe('effetti_istituto.csv'):
         if int(r['sondaggi'])>=5:ist.setdefault(r['istituto'],{})[r['partito']]=[float(r['effetto']),float(r['errore']),int(r['sondaggi'])]
-    reg=righe('registro.csv');K=['oggi','giorni','simulazioni','ultimo_sondaggio','sondaggi','medie','partenza','risultati']
-    O=dict({k:V[k] for k in K},fonte=F['aggiornata_al'],calendario=C,scenari=S,legge=L['leggi'],serie=dict(date=tieni,partiti=serie),elenco=E,prova=prova,istituti=ist,ricostruzione=[{k:x[k] for k in('anno','premio','quote','coalizioni','senza_premio')} for x in R],simula=simula,nuovi=nuovi,ricostruiti=max((r['data'] for r in reg if r['ricostruita']=='1'),default=None),registro=[[r['data'],r['quando'],float(r['magg_cdx']),float(r['magg_csx']),float(r['nessuna'])] for r in reg if r['voto']==(C['voto'] if r['quando']=='voto' else C['ipotesi'][r['quando']]['data'])])
+    reg=righe('registro.csv');K=['oggi','ordine','giorni','simulazioni','ultimo_sondaggio','sondaggi','medie','partenza','risultati']
+    O=dict({k:V[k] for k in K},fonte=F['aggiornata_al'],calendario=C,scenari=S,legge=L['leggi'],serie=dict(date=tieni,partiti=serie),elenco=E,prova=prova,istituti=ist,ricostruzione=[{k:x[k] for k in('anno','premio','quote','coalizioni','senza_premio')} for x in R],simula=simula,motore=motore,nuovi=nuovi,ricostruiti=max((r['data'] for r in reg if r['ricostruita']=='1'),default=None),registro=[[r['data'],r['quando'],float(r['magg_cdx']),float(r['magg_csx']),float(r['nessuna'])] for r in reg if r['voto']==(C['voto'] if r['quando']=='voto' else C['ipotesi'][r['quando']]['data'])])
     f=D/'pubblico.json';f.write_text(json.dumps(O,ensure_ascii=False,separators=(',',':')),encoding='utf-8',newline='\n');print(f.stat().st_size//1024,'KB',len(E),'sondaggi',len(tieni),'date',vicine,len(ist),'istituti')
 if __name__=='__main__':
     for x in(sys.stdout,sys.stderr):x.reconfigure(encoding='utf-8')

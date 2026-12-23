@@ -46,8 +46,35 @@ document.addEventListener('pointerdown',()=>document.querySelectorAll('.tip').fo
 const ridisegna=(box,...n)=>{const a=[...box.querySelectorAll('details')].map(d=>d.open);box.replaceChildren(...n);box.querySelectorAll('details').forEach((d,i)=>{if(a[i])d.open=true})};
 const quanti=(n,uno,molti)=>`${n} ${n=='1'?uno:molti}`;                              // anche '1' scritto come testo
 const su100=x=>x<1?'<1':x>99?'>99':String(Math.round(x));
+// ---------- movimento ----------
+// tutto cio' che si muove parte da un gesto del lettore, o una volta sola quando un grafico entra nello schermo; se il sistema chiede meno movimento non si muove nulla,
+// a meno che il lettore non lo accenda con il comando in fondo al menu «Sezioni» (resta nel suo browser)
+const calmo={matches:false,sistema:matchMedia('(prefers-reduced-motion:reduce)'),leggi(){let v;try{v=localStorage.movimento}catch{}this.matches=v?v=='no':this.sistema.matches;document.documentElement.classList.toggle('calmo',this.matches)},cambia(){try{localStorage.movimento=this.matches?'si':'no'}catch{}this.leggi()}};calmo.leggi();calmo.sistema.addEventListener?.('change',()=>calmo.leggi());
+function contaFino(e,da,a,ms=600){if(calmo.matches||document.hidden||da==a){e.textContent=a;return}const t0=performance.now(),k=e._conta=(e._conta||0)+1,passo=t=>{if(e._conta!=k)return;const q=Math.min(1,(t-t0)/ms);e.textContent=Math.round(da+(a-da)*(1-(1-q)**3));if(q<1)requestAnimationFrame(passo)};requestAnimationFrame(passo);setTimeout(()=>{if(e._conta==k)e.textContent=a},ms+200)}
+function svela(box,e){
+  if(calmo.matches||box._svelato||!('IntersectionObserver' in window)||!e.animate)return;e.style.opacity=0;
+  new IntersectionObserver(([x],o)=>{if(!x.isIntersecting)return;o.disconnect();box._svelato=true;e.style.opacity='';e.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:900,easing:'cubic-bezier(.3,.6,.3,1)'})},{rootMargin:'0px 0px -12% 0px'}).observe(box)}
 // ---------- grafici ----------
-function linee(box,date,serie,nomi,{max,min=0,dec=1,punti,scelti,cambia}={}){
+// emiciclo: blocchi [{k,nome,c,n,tipo}] da sinistra a destra; tipo 'premio' = anello, 'sede' = piu' chiaro. I posti restano gli stessi e cambiano colore
+const POSTI={};
+function posti(tot){
+  if(POSTI[tot])return POSTI[tot];const F=tot>250?9:6,R=238,r0=tot>250?116:128,raggi=Array.from({length:F},(_,i)=>r0+(R-r0)*i/(F-1)),s=raggi.reduce((a,b)=>a+b),q=raggi.map(r=>r/s*tot),n=q.map(Math.floor);
+  q.map((x,i)=>[x-n[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,tot-n.reduce((a,b)=>a+b)).forEach(([,i])=>n[i]++);const p=[];
+  n.forEach((k,i)=>{for(let j=0;j<k;j++){const a=Math.PI*(1-j/(k-1));p.push({a,x:250+raggi[i]*Math.cos(a),y:248-raggi[i]*Math.sin(a)})}});
+  p.sort((u,v)=>v.a-u.a||u.y-v.y);p.r=Math.min((R-r0)/(F-1)*.42,Math.PI*r0/(n[0]-1)*.42);return POSTI[tot]=p}
+function emiciclo(box,{tot,magg,blocchi,testi,titolo}){
+  let g=box._em;const p=posti(tot);
+  if(!g){const s=sv('svg',{viewBox:'0 0 500 256',role:'img'});s.append(sv('line',{x1:250,x2:250,y1:2,y2:tot>250?146:134,stroke:'var(--mut)','stroke-dasharray':'3 4',opacity:.55}));const c=p.map(q=>{const e=sv('circle',{cx:q.x.toFixed(1),cy:q.y.toFixed(1),r:p.r.toFixed(1),class:'sg'});e.style.setProperty('--d',Math.round((1-q.a/Math.PI)*260)+'ms');s.append(e);return e});
+    const t=[sv('text',{x:238,y:234,'text-anchor':'end',class:'en'}),sv('text',{x:262,y:234,class:'en'})];s.append(...t);
+    const l=el('div',null,'chips'),w=el('div',null,'g'),q=el('p',null,'m sotto');w.append(s);box.replaceChildren(...(titolo?[el('h3',titolo)]:[]),q,w,l);g=box._em={s,c,t,l,q}}
+  let i=0;const chi=[];blocchi.forEach(b=>{for(let k=0;k<b.n&&i<tot;k++,i++){const e=g.c[i];e.setAttribute('fill',b.c);e.setAttribute('fill-opacity',b.tipo=='premio'?.18:b.tipo=='sede'?.5:1);e.setAttribute('stroke',b.tipo?b.c:'none');e.setAttribute('stroke-width',b.tipo=='premio'?1.6:0);chi[i]=b}});
+  const [a,b]=testi;g.t[0].textContent=a.n;g.t[0].style.fill=a.c;g.t[1].textContent=b.n;g.t[1].style.fill=b.c;g.q.textContent=`${a.nome} ${a.n}, ${b.nome} ${b.n}. Maggioranza: ${magg}`;
+  g.s.setAttribute('aria-label',`${titolo||''} ${blocchi.map(x=>`${x.nome} ${x.n}`).join(', ')}`);
+  const attenua=k=>g.c.forEach((e,j)=>e.classList.toggle('giu',!!k&&chi[j]?.k!=k));let fisso=null;
+  // una pastiglia per voce: gli eletti fuori dal riparto nazionale stanno insieme, qualunque sia la coalizione
+  const voci=[];blocchi.filter(x=>x.n).forEach(x=>{const v=voci.find(y=>y.k==x.k);if(v)v.n+=x.n;else voci.push({...x})});
+  g.l.replaceChildren(...voci.map(x=>{const q=el('button',null,'chip '+(x.tipo||''));q.type='button';q.style.setProperty('--c',x.tipo=='sede'?'#b6cec2':x.c);q.append(el('i'),el('span',x.sigla||x.nome),el('b',x.n));q.title=x.nome;q.setAttribute('aria-pressed','false');q.onclick=()=>{fisso=fisso==x.k?null:x.k;[...g.l.children].forEach(y=>y.setAttribute('aria-pressed',y==q&&!!fisso));attenua(fisso)};q.onpointerenter=e=>{if(e.pointerType=='mouse')attenua(x.k)};q.onpointerleave=e=>{if(e.pointerType=='mouse')attenua(fisso)};return q}));attenua(null)}
+function linee(box,date,serie,nomi,{max,min=0,dec=1,punti,scelti,cambia,evidenzia}={}){
   const W=larga(box),H=W<500?360:300,L=W<500?30:34,R=W<500?100:112,T=10,B=26,tutti=Object.keys(serie),ids=tutti.filter(c=>!scelti||scelti.has(c)),t=date.map(d=>+new Date(d+'T12:00'));
   punti=(punti||[]).filter(q=>ids.includes(q.c)&&+new Date(q.d+'T12:00')>=t[0]);max??=Math.ceil(Math.max(10,...ids.flatMap(c=>serie[c].filter(v=>v!=null)),...punti.map(q=>q.v))/10)*10;
   const x=v=>L+(v-t[0])/Math.max(1,t.at(-1)-t[0])*(W-L-R),y=v=>T+(1-(v-min)/(max-min))*(H-T-B);
@@ -59,25 +86,29 @@ function linee(box,date,serie,nomi,{max,min=0,dec=1,punti,scelti,cambia}={}){
   for(let i=0;i<n;i++){const v=n>1?t[0]+Math.round(i*(t.at(-1)-t[0])/(n-1)/864e5)*864e5:t[0];s.append(sv('text',{x:x(v),y:H-6,'text-anchor':i?'middle':'start'},gm(new Date(v).toISOString().slice(0,10))))}
   // i punti dei sondaggi schiariscono quando sono piu' fitti di oggi sul telefono (1,75 per pixel): ad aprile, con quattro sondaggi al giorno, coprirebbero le linee
   const fitto=Math.min(1,Math.sqrt(1.75*Math.max(1,W-L-R)/Math.max(1,punti.length)));
-  punti.forEach(q=>s.append(sv('circle',{cx:x(+new Date(q.d+'T12:00')),cy:y(q.v),r:(W<500?2.1:2.6)*(fitto<.6?.8:1),fill:colore(q.c),opacity:(W<500?.4:.5)*fitto})));
+  const dis=sv('g',{}),gp={};s.append(dis);ids.forEach(c=>dis.append(gp[c]=sv('g',{'data-c':c})));
+  punti.forEach(q=>gp[q.c].append(sv('circle',{cx:x(+new Date(q.d+'T12:00')),cy:y(q.v),r:(W<500?2.1:2.6)*(fitto<.6?.8:1),fill:colore(q.c),opacity:(W<500?.4:.5)*fitto})));
   const capi=[];
   ids.forEach(c=>{
     let d='',p=false;serie[c].forEach((v,i)=>{if(v==null){p=false;return}d+=(p?'L':'M')+x(t[i]).toFixed(1)+' '+y(v).toFixed(1);p=true});
-    if(punti.length)s.append(sv('path',{d,fill:'none',stroke:'var(--card)','stroke-width':5,opacity:.6,'stroke-linejoin':'round','stroke-linecap':'round'}));   // un bordo scuro stacca la linea dai punti
-    s.append(sv('path',{d,fill:'none',stroke:colore(c),'stroke-width':2,'stroke-dasharray':TRATTO[c]||'none','stroke-linejoin':'round','stroke-linecap':'round'}));
-    const v=serie[c].at(-1);if(v!=null){s.append(sv('circle',{cx:x(t.at(-1)),cy:y(v),r:4,fill:colore(c),stroke:'var(--bg)','stroke-width':2}));capi.push({c,v,y:y(v)})}});
+    const gl=sv('g',{'data-c':c});dis.append(gl);if(punti.length)gl.append(sv('path',{d,fill:'none',stroke:'var(--card)','stroke-width':5,opacity:.6,'stroke-linejoin':'round','stroke-linecap':'round'}));   // un bordo scuro stacca la linea dai punti
+    gl.append(sv('path',{d,fill:'none',stroke:colore(c),'stroke-width':2,'stroke-dasharray':TRATTO[c]||'none','stroke-linejoin':'round','stroke-linecap':'round'}));
+    const v=serie[c].at(-1);if(v!=null){gl.append(sv('circle',{cx:x(t.at(-1)),cy:y(v),r:4,fill:colore(c),stroke:'var(--bg)','stroke-width':2}));capi.push({c,v,y:y(v)})}});
   capi.sort((a,b)=>a.y-b.y);for(let i=1;i<capi.length;i++)capi[i].y=Math.max(capi[i].y,capi[i-1].y+15);
   for(let i=capi.length-1,lim=H-B;i>=0;i--){capi[i].y=Math.min(capi[i].y,lim);lim=capi[i].y-15}
-  capi.forEach(k=>s.append(sv('text',{x:W-R+10,y:k.y+4,class:'n'},`${nomi[k.c]} ${num(k.v,dec)}`)));
+  capi.forEach(k=>s.append(sv('text',{x:W-R+10,y:k.y+4,class:'n','data-c':k.c},`${nomi[k.c]} ${num(k.v,dec)}`)));
   const cur=sv('line',{y1:T,y2:H-B,stroke:'var(--mut)',visibility:'hidden'});s.append(cur);const g=el('div',null,'g');g.append(s);
   tocca(s,e=>{
     const r=s.getBoundingClientRect(),v=(e.clientX-r.left)/r.width*W;let k=0;t.forEach((q,i)=>{if(Math.abs(x(q)-v)<Math.abs(x(t[k])-v))k=i});
     cur.setAttribute('x1',x(t[k]));cur.setAttribute('x2',x(t[k]));cur.setAttribute('visibility','visible');
     fumetto(g,e,[lungo(date[k]),...ids.filter(c=>serie[c][k]!=null).sort((a,b)=>serie[b][k]-serie[a][k]).map(c=>`${nomi[c]}: ${num(serie[c][k],dec)}%`)])},()=>{via(g);cur.setAttribute('visibility','hidden')});
+  // tocca un nome: resta in primo piano solo quella linea; un altro tocco le riporta tutte
+  if(!ids.includes(box._ev))box._ev=null;const mostra=k=>s.querySelectorAll('[data-c]').forEach(e=>e.classList.toggle('giu',!!k&&e.dataset.c!=k));
+  const pr=el('div',null,'chips linee');if(evidenzia){pr.setAttribute('role','group');pr.setAttribute('aria-label','Metti in evidenza');pr.append(...ids.map(c=>{const b=el('button',null,'chip');b.type='button';b.style.setProperty('--c',colore(c));b.append(el('i'),el('span',nomi[c]));const v=()=>{b.setAttribute('aria-pressed',box._ev==c)};v();b.onclick=()=>{box._ev=box._ev==c?null:c;[...pr.children].forEach((y,i)=>y.setAttribute('aria-pressed',ids[i]==box._ev));mostra(box._ev)};b.onpointerenter=e=>{if(e.pointerType=='mouse')mostra(c)};b.onpointerleave=e=>{if(e.pointerType=='mouse')mostra(box._ev)};return b}));mostra(box._ev)}svela(box,dis);
   const l=el('div',null,'l');tutti.forEach(c=>{const q=el(cambia?'label':'span',nomi[c]);q.style.setProperty('--c',colore(c));if(TRATTO[c])q.className='tr';if(cambia){const i=el('input');i.type='checkbox';i.checked=ids.includes(c);i.disabled=i.checked&&ids.length==1;i.onchange=()=>{cambia(c,i.checked);box.querySelectorAll('.l input')[tutti.indexOf(c)]?.focus()};q.prepend(i)}l.append(q)});
   const d=el('details');d.append(el('summary','Mostra i dati in tabella'));
   tabella(d,['Data',...ids.map(c=>nomi[c])],date.map((q,i)=>[gm(q),...ids.map(c=>serie[c][i]==null?'–':num(serie[c][i],dec))]).reverse());
-  ridisegna(box,...(cambia?[l]:[]),g,d)}
+  ridisegna(box,...(cambia?[l]:evidenzia?[pr]:[]),g,d)}
 
 // forchette: righe {nome,min90,min50,mediana,max50,max90,nota}
 function forchette(box,righe,{min=0,max,riga,passo=10,segno,L=112}={}){
@@ -85,20 +116,21 @@ function forchette(box,righe,{min=0,max,riga,passo=10,segno,L=112}={}){
   const x=v=>L+(v-min)/(max-min)*(W-L-R),s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Forchette di previsione. I valori sono nella tabella.'}),g=el('div',null,'g');
   for(let v=min;v<=max;v+=passo)s.append(sv('line',{x1:x(v),x2:x(v),y1:0,y2:H-22,stroke:'var(--line)'}),sv('text',{x:x(v),y:H-6,'text-anchor':'middle'},(segno&&v>0?'+':'')+v));
   if(riga!=null)s.append(sv('line',{x1:x(riga),x2:x(riga),y1:0,y2:H-22,stroke:'var(--mut)','stroke-width':1.5,'stroke-dasharray':'6 4'}));
+  const dis=sv('g',{}),sopra=sv('g',{});s.append(dis,sopra);
   righe.forEach((r,i)=>{
-    const y=i*P+P/2;s.append(sv('text',{x:0,y:y+4,class:'n'},r.nome),sv('line',{x1:x(r.min90),x2:x(r.max90),y1:y,y2:y,stroke:r.c||'var(--bar)','stroke-width':3,'stroke-linecap':'round',opacity:r.spento?.45:.9}));
-    if(r.min50!=null)s.append(sv('line',{x1:x(r.min50),x2:x(r.max50),y1:y,y2:y,stroke:'var(--bar)','stroke-width':10,'stroke-linecap':'round'}));
-    s.append(sv('circle',{cx:x(r.mediana),cy:y,r:5,fill:r.spento?'var(--card)':'var(--fg)',stroke:r.spento?'var(--mut)':'var(--bg)','stroke-width':2}));
+    const y=i*P+P/2;s.insertBefore(sv('text',{x:0,y:y+4,class:'n'},r.nome),dis);dis.append(sv('line',{x1:x(r.min90),x2:x(r.max90),y1:y,y2:y,stroke:r.c||'var(--bar)','stroke-width':3,'stroke-linecap':'round',opacity:r.spento?.45:.9}));
+    if(r.min50!=null)dis.append(sv('line',{x1:x(r.min50),x2:x(r.max50),y1:y,y2:y,stroke:'var(--bar)','stroke-width':10,'stroke-linecap':'round'}));
+    dis.append(sv('circle',{cx:x(r.mediana),cy:y,r:5,fill:r.spento?'var(--card)':'var(--fg)',stroke:r.spento?'var(--mut)':'var(--bg)','stroke-width':2}));
     const z=sv('rect',{x:0,y:i*P,width:W,height:P,fill:'transparent'});
-    tocca(z,e=>fumetto(g,e,r.fumetto||[r.nome,`centrale ${num(r.mediana)}`,`90%: da ${num(r.min90)} a ${num(r.max90)}`,...(r.min50!=null?[`50%: da ${num(r.min50)} a ${num(r.max50)}`]:[]),...(r.nota?[r.nota]:[])],null),()=>via(g));s.append(z)});
-  g.append(s);box.replaceChildren(g)}
+    tocca(z,e=>fumetto(g,e,r.fumetto||[r.nome,`centrale ${num(r.mediana)}`,`90%: da ${num(r.min90)} a ${num(r.max90)}`,...(r.min50!=null?[`50%: da ${num(r.min50)} a ${num(r.max50)}`]:[]),...(r.nota?[r.nota]:[])],null),()=>via(g));sopra.append(z)});
+  g.append(s);box.replaceChildren(g);svela(box,dis)}
 
 
 // barre orizzontali in SVG (servono anche per le immagini): righe {nome,c,v,nota,testo}
 function colonnine(box,righe,max){
-  const W=larga(box),P=W<500?38:34,L=W<500?104:150,R=W<500?104:150,H=righe.length*P,s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':righe.map(r=>`${r.nome} ${r.testo} ${r.nota||''}`).join('; ')});max??=Math.max(...righe.map(r=>r.v));
-  righe.forEach((r,i)=>{const y=i*P+P/2,w=Math.max(2,r.v/max*(W-L-R));s.append(sv('text',{x:0,y:y+5,class:'n'},r.nome),sv('rect',{x:L,y:y-8,width:W-L-R,height:16,rx:3,fill:'var(--trk)'}),sv('rect',{x:L,y:y-8,width:w,height:16,rx:3,fill:r.c}),sv('text',{x:W-R+12,y:y+5,class:'n'},r.testo),sv('text',{x:W,y:y+5,'text-anchor':'end'},r.nota||''))});
-  box.classList.add('g');box.replaceChildren(s);return s}
+  const W=larga(box),P=W<500?38:34,L=W<500?104:150,R=W<500?104:150,H=righe.length*P,s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':righe.map(r=>`${r.nome} ${r.testo} ${r.nota||''}`).join('; ')});max??=Math.max(...righe.map(r=>r.v));const dis=sv('g',{});
+  righe.forEach((r,i)=>{const y=i*P+P/2,w=Math.max(2,r.v/max*(W-L-R));s.append(sv('text',{x:0,y:y+5,class:'n'},r.nome),sv('rect',{x:L,y:y-8,width:W-L-R,height:16,rx:3,fill:'var(--trk)'}),sv('text',{x:W-R+12,y:y+5,class:'n'},r.testo),sv('text',{x:W,y:y+5,'text-anchor':'end'},r.nota||''));dis.append(sv('rect',{x:L,y:y-8,width:w,height:16,rx:3,fill:r.c}))});s.append(dis);
+  box.classList.add('g');box.replaceChildren(s);svela(box,dis);return s}
 
 // ---------- date e caricamento ----------
 // attiva, silenzio, votato, scaduto: le stesse regole di scripts/calendario.py, controllate qui con l'orologio del lettore perche' la pagina puo' essere stata preparata prima
@@ -115,7 +147,7 @@ async function riparti(e){if(!['TypeError','ReferenceError'].includes(e.name))re
 // blocchi: [[titolo o '', svg]]; il colore e i caratteri si copiano dentro l'immagine, che fuori dalla pagina non li troverebbe
 async function immagine(titolo,sotto,blocchi,fonte){
   await document.fonts?.ready;const W=1600,M=70,C=getComputedStyle(document.documentElement),v=k=>C.getPropertyValue(k).trim(),cv=el('canvas'),x=cv.getContext('2d'),n=blocchi.length,col=n>4?3:n>1?2:1,w=(W-2*M-(col-1)*50)/col;
-  const im=await Promise.all(blocchi.map(([,s])=>new Promise((ok,no)=>{const k=s.cloneNode(true),a=[s,...s.querySelectorAll('*')],b=[k,...k.querySelectorAll('*')];a.forEach((e,i)=>{const c=getComputedStyle(e);['fill','stroke','stroke-width','stroke-dasharray','opacity','font','text-anchor','visibility'].forEach(p=>b[i].style.setProperty(p,c.getPropertyValue(p)))});
+  const im=await Promise.all(blocchi.map(([,s])=>new Promise((ok,no)=>{const k=s.cloneNode(true),a=[s,...s.querySelectorAll('*')],b=[k,...k.querySelectorAll('*')];a.forEach((e,i)=>{const c=getComputedStyle(e);['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','font','text-anchor','visibility'].forEach(p=>b[i].style.setProperty(p,c.getPropertyValue(p)));if(e.classList.contains('scelto'))b[i].style.stroke='none'});
     const te=a.flatMap((e,i)=>{if(e.tagName!='text')return[];b[i].remove();const c=getComputedStyle(e);return[{t:e.textContent,x:+e.getAttribute('x'),y:+e.getAttribute('y'),al:c.textAnchor,f:c.fill,p:c.fontWeight,g:parseFloat(c.fontSize),ff:c.fontFamily}]});   // le scritte si disegnano sul canvas: dentro l'SVG il carattere della pagina non c'e'
     const [,,lw,lh]=s.getAttribute('viewBox').split(' ').map(Number),h=w*lh/lw;k.setAttribute('width',w);k.setAttribute('height',h);k.setAttribute('xmlns','http://www.w3.org/2000/svg');const i=new Image;i.onload=()=>ok({i,h,te,z:w/lw});i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(k))})));
   const alt=[];for(let r=0;r<Math.ceil(n/col);r++)alt.push(Math.max(...im.slice(r*col,r*col+col).map(q=>q.h))+(blocchi[r*col][0]?44:0)+36);
@@ -139,7 +171,7 @@ function conIcona(b,tipo){if(b._testo)return;b._testo=b.textContent;b.innerHTML=
 function mostraEsito(b,m){const t=b.querySelector('.tx')||b;clearTimeout(b._fine);t.textContent=m;b.classList.add('esito');b._fine=setTimeout(()=>{t.textContent=b._testo||m;b.classList.remove('esito')},2000)}
 // ---------- condivisione: in fondo alla pagina (#cond, se c'e') e in una barra fissa ----------
 // sul computer largo la barra sta nel margine sinistro, sempre visibile; altrove in basso, dopo la testata e finche' non si vede quella in fondo.
-// Sulle pagine con il pulsante «Sondaggi e probabilità» (#indietro) la barra in basso lo contiene. Il pannello non la chiama.
+// Il pannello non la chiama.
 const RETI={X:'M18.9 3H22l-6.8 7.7L23 21h-6.2l-4.9-6.4L6.3 21H3.2l7.3-8.3L1 3h6.4l4.4 5.9L18.9 3Zm-1.1 16h1.7L6.5 4.9H4.7L17.8 19Z',Threads:'M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z',Facebook:'M13.5 21v-7h2.4l.4-3h-2.8V9.2c0-.9.3-1.5 1.6-1.5H16V5c-.4-.1-1.4-.1-2.3-.1-2.3 0-3.8 1.4-3.8 4V11H7.5v3h2.4v7h3.6z',LinkedIn:'M6.2 8.4A1.9 1.9 0 1 1 6.2 4.6a1.9 1.9 0 0 1 0 3.8zM4.8 9.8h2.9v9.4H4.8V9.8zm4.8 0h2.8v1.3h.1c.4-.7 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7v5h-2.9v-4.4c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.5H9.6V9.8z',Telegram:'M20.4 4.6 3.7 11c-1.1.4-1.1 1 .2 1.4l4.2 1.3 1.6 5.1c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l2.9-13.5c.3-1.2-.4-1.8-1.4-1.5Z',WhatsApp:'M20.5 12A8.5 8.5 0 0 1 7.7 19.4L3 20.8l1.5-4.5A8.5 8.5 0 1 1 20.5 12Zm-4.8 2.3c-.3-.1-1.6-.8-1.9-.9-.3-.1-.5-.1-.7.1l-.5.7c-.2.2-.4.2-.7.1-1.8-.9-3-2.6-3.2-2.9-.2-.3 0-.5.1-.7l.3-.4.2-.4c.1-.2 0-.5 0-.7l-.8-1.8c-.2-.5-.4-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.2 1.3 3.4c.2.2 2.2 3.4 5.3 4.6.7.3 1.3.5 1.8.6.8.2 1.5.2 2 .1.6-.1 1.6-.7 1.8-1.4.2-.7.2-1.3.2-1.4 0-.1-.1-.2-.4-.3Z',link:'M10 13a5 5 0 0 1 0-7l1.5-1.5a5 5 0 0 1 7 7L17 13 M14 11a5 5 0 0 1 0 7L12.5 19.5a5 5 0 0 1-7-7L7 11'};
 function iconaRete(n){const s=sv('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});if(n=='altro'){s.setAttribute('class','tratto');s.innerHTML=SIMBOLI.salva}else{s.append(sv('path',{d:RETI[n]}));if(n=='link')s.setAttribute('class','tratto')}return s}
 function condividi(testo=document.title){
@@ -155,8 +187,6 @@ function condividi(testo=document.title){
   if(!f){
     f=el('aside',null,'condf');f.id='condf';f.setAttribute('aria-label','Condividi la pagina');document.body.append(f);document.body.classList.add('conbarra');
     const g=el('div',null,'condg'),e=el('p',null,'condesito');e.setAttribute('role','status');f.append(g,e);
-    const ind=$('indietro');
-    if(ind){const a=el('a','←','bot condind');a.href=ind.href;a.title='La previsione';a.setAttribute('aria-label',a.title);a.onclick=ev=>{ev.preventDefault();ind.click()};f.prepend(a,el('i',null,'condsep'))}
     if(navigator.share)f.classList.add('nat');
     // in basso compare dopo la testata e sparisce quando si vede la condivisione in fondo alla pagina
     const testa=document.querySelector('header'),fondo=$('cond'),stato={testa:!!testa,fondo:false};
@@ -175,9 +205,17 @@ function pulsanteCopia(b,testo,fare){
   c.onclick=async()=>{c.disabled=true;let m='Copiata';try{await navigator.clipboard.write([new ClipboardItem({'image/png':fare()})])}catch(e){console.error(e);m='Non riuscito'}
     mostraEsito(c,m);c.disabled=false}}
 
-// Ritorno alla pagina principale: un pulsante fisso compare quando il link in alto esce dallo schermo. Se si arriva
-// dalla pagina principale si torna indietro nella cronologia, cosi' si ritrova il punto da cui si era partiti.
-(()=>{const b=$('indietro'),h=$('testa');if(!b||!h)return;b.hidden=false;
-  const dalla=document.referrer&&new URL(document.referrer,location.href).origin==location.origin&&/\/(index\.html)?$/.test(new URL(document.referrer).pathname);
-  [b,h].forEach(a=>a.addEventListener('click',e=>{if(dalla&&history.length>1){e.preventDefault();history.back()}}));
-  if('IntersectionObserver' in window)new IntersectionObserver(([v])=>b.classList.toggle('vis',!v.isIntersecting)).observe(h);else b.classList.add('vis')})();
+// ---------- sezioni che si aprono ----------
+// sul telefono le sezioni segnate con «piega» partono chiuse: si vede il titolo e un tocco le apre
+document.querySelectorAll('section.piega').forEach(s=>{const h=s.querySelector('h2');if(!h)return;const b=el('button',h.textContent,'pieg');b.type='button';h.dataset.menu=h.textContent;const m=v=>{s.classList.toggle('chiusa',!v);b.setAttribute('aria-expanded',v)};b.onclick=()=>{if(matchMedia('(max-width:700px)').matches)m(s.classList.contains('chiusa'))};s.apri=()=>m(true);h.replaceChildren(b);m(false)});
+// ---------- menu in alto ----------
+// le pagine sono scritte nell'HTML; qui si aggiungono l'elenco delle sezioni (dai titoli della pagina) e il ritorno al punto da cui si era partiti
+(()=>{const m=$('menu');if(!m)return;const b=$('mse'),p=$('mpan'),casa=[...m.querySelectorAll('a')].filter(a=>a.getAttribute('href')=='./');
+  const qui=location.pathname.replace(/index\.html$/,'').endsWith('/'),dalla=!qui&&document.referrer&&new URL(document.referrer,location.href).origin==location.origin&&/\/(index\.html)?$/.test(new URL(document.referrer).pathname);
+  casa.forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;if(qui){e.preventDefault();scrollTo({top:0})}else if(dalla&&history.length>1){e.preventDefault();history.back()}}));
+  const chiudi=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+  b.onclick=()=>{if(!p.hidden){chiudi();return}
+    const S=[...document.querySelectorAll('main h2')].filter(h=>h.offsetParent&&!h.closest('nav,details')),y=scrollY+140;let ora=null;S.forEach(h=>{if(h.getBoundingClientRect().top+scrollY<=y)ora=h});
+    p.replaceChildren(...S.map(h=>{const a=el('a',h.dataset.menu||h.textContent);a.href='#';if(h==ora)a.setAttribute('aria-current','true');a.onclick=e=>{e.preventDefault();chiudi();h.closest('.chiusa')?.apri?.();(h.closest('section,.card')||h).scrollIntoView();h.tabIndex=-1;h.focus({preventScroll:true})};return a}),(()=>{const a=el('button','Animazioni','muovi'),v=el('b');a.type='button';const m=()=>{v.textContent=calmo.matches?'spente':'accese';a.setAttribute('aria-pressed',!calmo.matches);a.style.cssText='background:none;color:var(--fg)'};a.append(v);m();a.onclick=()=>{calmo.cambia();m()};return a})());p.hidden=false;b.setAttribute('aria-expanded','true');window.chiudiIpotesi?.()};
+  document.addEventListener('pointerdown',e=>{if(!m.contains(e.target))chiudi()});m.addEventListener('keydown',e=>{if(e.key=='Escape'){chiudi();b.focus()}});window.chiudiSezioni=chiudi;
+  const su=()=>m.classList.toggle('su',scrollY>8);addEventListener('scroll',su,{passive:true});su()})();
