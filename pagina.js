@@ -12,7 +12,7 @@ const ora=()=>J.risultati[`${S.sc}|${S.le}|${S.qu}`];
 // ---------- cento simulazioni ----------
 // ogni riga del campione: seggi di cdx e csx alla Camera e al Senato, e chi ha la maggioranza in tutte e due (o nessuno)
 function esito(c){return c[4]=='n'?'nessuno':c[4]=='a'?'cdx':c[4]=='b'?'csx':'nessuno'}
-const conLogo=k=>{const s=el('span',null,'con');s.append(logo(P[k]?.[0]||k,colore(k)),P[k]?.[0]||k);return s};
+const conLogo=k=>{const s=el('span',null,'cl');s.append(logo(P[k]?.[0]||k,colore(k)),el('span',P[k]?.[0]||k));return s};
 function conta(R){const g={cdx:[],nessuno:[],csx:[]};R.campione.forEach(c=>g[esito(c)].push(c));return g}
 function campo(R){
   const box=$('campo'),W=larga(box),st=W<560,g=conta(R),r=st?4.6:7.5,p=st?12.5:21,cw=W/3,per=Math.max(4,Math.floor((cw-(st?10:40))/p)),alt=Math.max(...Object.values(g).map(v=>Math.ceil(v.length/per)));

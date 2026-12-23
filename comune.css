@@ -121,4 +121,5 @@ svg.rv{width:96px;height:48px}.punti circle{fill:var(--acc)}
 @media(max-width:560px){.fat>div{padding:12px 14px}.fat b{font-size:20px}}
 /* simboli dei partiti: tondi come sulla scheda; senza simbolo libero, un cerchio del colore della lista */
 .lg{display:inline-block;flex:none;width:28px;height:28px;object-fit:contain;vertical-align:middle}.lg.vuoto{position:relative}.lg.vuoto::after{content:'';position:absolute;inset:7px;border-radius:50%;background:var(--c)}
+.cl{display:flex;align-items:center;gap:10px;line-height:1.25;text-align:left}@media(max-width:560px){.cl{gap:8px}.cl .lg{width:24px;height:24px}.cl .lg.vuoto::after{inset:6px}}
 .loghi{columns:2;column-gap:32px;font-size:14px;padding-left:18px}.loghi li{break-inside:avoid;margin:0 0 6px}@media(max-width:700px){.loghi{columns:1}}
