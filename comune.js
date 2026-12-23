@@ -58,22 +58,32 @@ function svela(box,e){
 // emiciclo: blocchi [{k,nome,c,n,tipo}] da sinistra a destra; tipo 'premio' = anello, 'sede' = piu' chiaro. I posti restano gli stessi e cambiano colore
 const POSTI={};
 function posti(tot){
-  if(POSTI[tot])return POSTI[tot];const F=tot>250?9:6,R=238,r0=tot>250?116:128,raggi=Array.from({length:F},(_,i)=>r0+(R-r0)*i/(F-1)),s=raggi.reduce((a,b)=>a+b),q=raggi.map(r=>r/s*tot),n=q.map(Math.floor);
+  if(POSTI[tot])return POSTI[tot];const F=tot>250?9:6,R=227,r0=tot>250?114:124,raggi=Array.from({length:F},(_,i)=>r0+(R-r0)*i/(F-1)),s=raggi.reduce((a,b)=>a+b),q=raggi.map(r=>r/s*tot),n=q.map(Math.floor);
   q.map((x,i)=>[x-n[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,tot-n.reduce((a,b)=>a+b)).forEach(([,i])=>n[i]++);const p=[];
   n.forEach((k,i)=>{for(let j=0;j<k;j++){const a=Math.PI*(1-j/(k-1));p.push({a,x:250+raggi[i]*Math.cos(a),y:248-raggi[i]*Math.sin(a)})}});
   p.sort((u,v)=>v.a-u.a||u.y-v.y);p.r=Math.min((R-r0)/(F-1)*.42,Math.PI*r0/(n[0]-1)*.42);return POSTI[tot]=p}
+// dentro i seggi dei partiti, fuori un arco per ogni coalizione (g, con nome gn e colore gc; insieme: ne fanno parte piu' liste). La tacca in alto e' la meta' dell'aula:
+// l'arco che la supera ha la maggioranza
+const ARCO=241;
 function emiciclo(box,{tot,magg,blocchi,testi,titolo}){
   let g=box._em;const p=posti(tot);
-  if(!g){const s=sv('svg',{viewBox:'0 0 500 256',role:'img'});s.append(sv('line',{x1:250,x2:250,y1:2,y2:tot>250?146:134,stroke:'var(--mut)','stroke-dasharray':'3 4',opacity:.55}));const c=p.map(q=>{const e=sv('circle',{cx:q.x.toFixed(1),cy:q.y.toFixed(1),r:p.r.toFixed(1),class:'sg'});e.style.setProperty('--d',Math.round((1-q.a/Math.PI)*260)+'ms');s.append(e);return e});
-    const t=[sv('text',{x:238,y:234,'text-anchor':'end',class:'en'}),sv('text',{x:262,y:234,class:'en'})];s.append(...t);
-    const l=el('div',null,'chips'),w=el('div',null,'g'),q=el('p',null,'m sotto');w.append(s);box.replaceChildren(...(titolo?[el('h3',titolo)]:[]),q,w,l);g=box._em={s,c,t,l,q}}
-  let i=0;const chi=[];blocchi.forEach(b=>{for(let k=0;k<b.n&&i<tot;k++,i++){const e=g.c[i];e.setAttribute('fill',b.c);e.setAttribute('fill-opacity',b.tipo=='premio'?.18:b.tipo=='sede'?.5:1);e.setAttribute('stroke',b.tipo?b.c:'none');e.setAttribute('stroke-width',b.tipo=='premio'?1.6:0);chi[i]=b}});
-  const [a,b]=testi;g.t[0].textContent=a.n;g.t[0].style.fill=a.c;g.t[1].textContent=b.n;g.t[1].style.fill=b.c;g.q.textContent=`${a.nome} ${a.n}, ${b.nome} ${b.n}. Maggioranza: ${magg}`;
-  g.s.setAttribute('aria-label',`${titolo||''} ${blocchi.map(x=>`${x.nome} ${x.n}`).join(', ')}`);
-  const attenua=k=>g.c.forEach((e,j)=>e.classList.toggle('giu',!!k&&chi[j]?.k!=k));let fisso=null;
+  if(!g){const s=sv('svg',{viewBox:'0 0 500 258',role:'img'}),ar=sv('g',{});s.append(ar,sv('line',{x1:250,x2:250,y1:0,y2:tot>250?142:132,stroke:'var(--mut)','stroke-dasharray':'3 4',opacity:.55}));const c=p.map(q=>{const e=sv('circle',{cx:q.x.toFixed(1),cy:q.y.toFixed(1),r:p.r.toFixed(1),class:'sg'});e.style.setProperty('--d',Math.round((1-q.a/Math.PI)*260)+'ms');s.append(e);return e});
+    const t=[sv('text',{x:240,y:218,'text-anchor':'end',class:'en'}),sv('text',{x:260,y:218,class:'en'}),sv('text',{x:250,y:242,'text-anchor':'middle',class:'em'})];s.append(...t);
+    const l=el('div',null,'chips'),w=el('div',null,'g'),q=el('div',null,'chips coal');w.append(s);box.replaceChildren(...(titolo?[el('h3',titolo)]:[]),q,w,l);g=box._em={s,c,t,l,q,ar}}
+  let i=0;const chi=[],gruppi=[];blocchi.forEach(b=>{const k=b.g||b.k,da=i;for(let k=0;k<b.n&&i<tot;k++,i++){const e=g.c[i];e.setAttribute('fill',b.c);e.setAttribute('fill-opacity',b.tipo=='premio'?.18:b.tipo=='sede'?.5:1);e.setAttribute('stroke',b.tipo?b.c:'none');e.setAttribute('stroke-width',b.tipo=='premio'?1.6:0);chi[i]=b}
+    if(i==da)return;let u=gruppi.at(-1);if(u?.k!=k)gruppi.push(u={k,da,nome:b.gn||b.nome,c:b.gc||b.c,insieme:b.insieme});u.a=i});
+  const lato=i=>i<=0?Math.PI:i>=tot?0:(p[i-1].a+p[i].a)/2,xy=a=>`${(250+ARCO*Math.cos(a)).toFixed(1)} ${(248-ARCO*Math.sin(a)).toFixed(1)}`;
+  g.ar.replaceChildren(...gruppi.map(u=>{const a=lato(u.da),b=lato(u.a),v=Math.min(.012,(a-b)*.25),e=sv('path',{d:`M${xy(a-(u.da?v:0))}A${ARCO} ${ARCO} 0 0 1 ${xy(b+(u.a<tot?v:0))}`,fill:'none',stroke:u.c,'stroke-width':5,class:'ar'});u.e=e;return e}));
+  const [a,b]=testi;g.t[0].textContent=a.n;g.t[0].style.fill=a.c;g.t[1].textContent=b.n;g.t[1].style.fill=b.c;g.t[2].textContent='Maggioranza '+magg;
+  g.s.setAttribute('aria-label',`${titolo||''}: ${a.nome} ${a.n}, ${b.nome} ${b.n}, maggioranza ${magg}. ${blocchi.filter(x=>x.n).map(x=>`${x.nome} ${x.n}`).join(', ')}`);
+  // scelta: una lista (k) o una coalizione intera (g)
+  const attenua=q=>{const mia=b=>!q||(q.g?(b.g||b.k)==q.g:b.k==q.k);g.c.forEach((e,j)=>e.classList.toggle('giu',!chi[j]||!mia(chi[j])));gruppi.forEach(u=>u.e.classList.toggle('giu',!blocchi.some(b=>b.n&&(b.g||b.k)==u.k&&mia(b))))};let fisso=null;
+  const tasti=()=>[...g.q.children,...g.l.children],tasto=(x,q,classe,c,nome,n)=>{const e=el('button',null,'chip '+classe);e.type='button';e.style.setProperty('--c',c);e.append(el('i'),el('span',nome),el('b',n));e.title=x.nome;e.setAttribute('aria-pressed','false');
+    e.onclick=()=>{fisso=fisso==q?null:q;tasti().forEach(y=>y.setAttribute('aria-pressed',y==e&&!!fisso));attenua(fisso)};e.onpointerenter=v=>{if(v.pointerType=='mouse')attenua(q)};e.onpointerleave=v=>{if(v.pointerType=='mouse')attenua(fisso)};return e};
+  g.q.replaceChildren(...gruppi.filter(u=>u.insieme).map(u=>tasto(u,{g:u.k},'arco',u.c,u.nome,u.a-u.da)));
   // una pastiglia per voce: gli eletti fuori dal riparto nazionale stanno insieme, qualunque sia la coalizione
   const voci=[];blocchi.filter(x=>x.n).forEach(x=>{const v=voci.find(y=>y.k==x.k);if(v)v.n+=x.n;else voci.push({...x})});
-  g.l.replaceChildren(...voci.map(x=>{const q=el('button',null,'chip '+(x.tipo||''));q.type='button';q.style.setProperty('--c',x.tipo=='sede'?'#b6cec2':x.c);q.append(el('i'),el('span',x.sigla||x.nome),el('b',x.n));q.title=x.nome;q.setAttribute('aria-pressed','false');q.onclick=()=>{fisso=fisso==x.k?null:x.k;[...g.l.children].forEach(y=>y.setAttribute('aria-pressed',y==q&&!!fisso));attenua(fisso)};q.onpointerenter=e=>{if(e.pointerType=='mouse')attenua(x.k)};q.onpointerleave=e=>{if(e.pointerType=='mouse')attenua(fisso)};return q}));attenua(null)}
+  g.l.replaceChildren(...voci.map(x=>tasto(x,{k:x.k},x.tipo||'',x.tipo=='sede'?'#b6cec2':x.c,x.sigla||x.nome,x.n)));attenua(null)}
 function linee(box,date,serie,nomi,{max,min=0,dec=1,punti,scelti,cambia,evidenzia}={}){
   const W=larga(box),H=W<500?360:300,L=W<500?30:34,R=W<500?100:112,T=10,B=26,tutti=Object.keys(serie),ids=tutti.filter(c=>!scelti||scelti.has(c)),t=date.map(d=>+new Date(d+'T12:00'));
   punti=(punti||[]).filter(q=>ids.includes(q.c)&&+new Date(q.d+'T12:00')>=t[0]);max??=Math.ceil(Math.max(10,...ids.flatMap(c=>serie[c].filter(v=>v!=null)),...punti.map(q=>q.v))/10)*10;

@@ -74,9 +74,17 @@ const Motore=(()=>{
       fuori.push({sc,ss,vince,lc:o.camera,ls:o.senato,xc,xs,premio:o.premio,quota:o.quotaC})}
     return{nomi,casi:fuori}}
   const esiti=r=>{const n=r.casi.length,a=r.nomi.indexOf('cdx'),b=r.nomi.indexOf('csx'),x=[0,0,0];r.casi.forEach(c=>x[c.vince==a?0:c.vince==b?1:2]++);return x.map(v=>100*v/n)};
+  // il Parlamento tipico di ogni esito. Un risultato si riassume in una riga: seggi di cdx e csx alla Camera e al Senato, poi quelli di ogni lista nelle due Camere
+  const mediane=X=>X[0].map((_,j)=>{const a=X.map(x=>x[j]).sort((p,q)=>p-q),h=a.length>>1;return a.length%2?a[h]:(a[h-1]+a[h])/2}),vicino=(X,m)=>{const d=X.map(x=>x.reduce((s,y,j)=>s+Math.abs(y-m[j]),0));return d.indexOf(Math.min(...d))};
+  function perEsito(r){const a=r.nomi.indexOf('cdx'),b=r.nomi.indexOf('csx'),g={csx:[],nessuno:[],cdx:[]};r.casi.forEach(c=>g[c.vince==a?'cdx':c.vince==b?'csx':'nessuno'].push({c,x:[c.sc[a],c.sc[b],c.ss[a],c.ss[b],...c.lc,...c.ls]}));return g}
+  // la prova del lettore. base: gli stessi numeri a caso senza spostamenti. tipici: le righe mostrate nella previsione ufficiale: anche qui si parte da quelle e si aggiunge la differenza,
+  // poi si sceglie la simulazione vera piu' vicina, cosi' un piccolo spostamento cambia poco anche l'emiciclo
+  const base=r=>({e:esiti(r),m:Object.fromEntries(Object.entries(perEsito(r)).map(([k,v])=>[k,v.length?mediane(v.map(y=>y.x)):null]))});
+  function prova(r,z,tipici){const v=esiti(r),tip={};for(const[k,g]of Object.entries(perEsito(r))){if(!g.length)continue;const X=g.map(y=>y.x),m=mediane(X),t=tipici[k],u=z.m[k],{lc,ls,xc,xs,premio}=g[vicino(X,t&&u?m.map((y,j)=>t[j]+y-u[j]):m)].c;tip[k]={lc,ls,xc,xs,premio}}
+    return{d:v.map((y,i)=>y-z.e[i]),tip}}
   // sposta: {lista: variazione}. Le liste spostate prendono il loro valore, tutte le altre (anche quelle fuori elenco) si dividono in proporzione cio' che resta
   function sposta(m,L,d){const q=m.map((v,i)=>d[L[i]]?Math.max(.3,v+d[L[i]]):v),mosse=L.map(l=>!!d[l]),a=somma(q.filter((_,i)=>mosse[i])),b=somma(m.filter((_,i)=>mosse[i])),r=(100-a)/(100-b);return q.map((v,i)=>mosse[i]?v:v*r)}
-  return{resti,assegna,corri,esiti,sposta}})();
+  return{resti,assegna,corri,esiti,sposta,mediane,vicino,base,prova}})();
 if(typeof module!='undefined')module.exports=Motore;
 // lo stesso file, caricato come lavoratore a parte: cosi' il conto non blocca la pagina
-if(typeof WorkerGlobalScope!='undefined'&&self instanceof WorkerGlobalScope){let M,base={};onmessage=({data:x})=>{if(x.M){M=x.M;base={};return}const{id,chiave,...o}=x,z=base[chiave]??=Motore.esiti(Motore.corri(M,{...o,m:o.m0})),v=Motore.esiti(Motore.corri(M,o));postMessage({id,d:v.map((y,i)=>y-z[i])})}}
+if(typeof WorkerGlobalScope!='undefined'&&self instanceof WorkerGlobalScope){let M,basi={};onmessage=({data:x})=>{if(x.M){M=x.M;basi={};return}const{id,chiave,tipici,...o}=x,z=basi[chiave]??=Motore.base(Motore.corri(M,{...o,m:o.m0}));postMessage({id,...Motore.prova(Motore.corri(M,o),z,tipici)})}}

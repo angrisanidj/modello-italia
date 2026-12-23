@@ -126,7 +126,7 @@ svg.rv{width:96px;height:48px}.punti circle{fill:var(--acc)}
 @media print{.menu{display:none}}
 main:focus,h2:focus{outline:none}
 /* emiciclo e pastiglie: ogni pastiglia mette in evidenza la sua parte */
-.sg{transition:fill .35s var(--d,0s),fill-opacity .35s var(--d,0s),stroke-width .35s var(--d,0s),opacity .2s}.g .giu{opacity:.1!important}.g [data-c]{transition:opacity .2s}.g text.en{font:600 44px var(--serif)}.g text[data-c]{transition:opacity .2s}
+.sg{transition:fill .35s var(--d,0s),fill-opacity .35s var(--d,0s),stroke-width .35s var(--d,0s),opacity .2s}.g .giu{opacity:.1!important}.g [data-c]{transition:opacity .2s}.g text.en{font:600 42px var(--serif)}.g text.em{font:400 15px var(--sans);fill:var(--mut)}.ar{transition:opacity .2s}.g text[data-c]{transition:opacity .2s}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.chips.linee{margin:0 0 12px}button.chip{min-height:32px;padding:3px 11px 3px 9px;gap:7px;border-radius:99px;border-color:var(--line);background:color-mix(in srgb,var(--c) 10%,transparent);font-weight:400;font-size:14px}.chip b{font-weight:700}.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}.chip.premio i{background:color-mix(in srgb,var(--c) 20%,transparent);box-shadow:inset 0 0 0 2px var(--c)}.chip.sede i{opacity:.5}
 button.chip[aria-pressed=true]{background:color-mix(in srgb,var(--c) 34%,var(--card));border-color:var(--c);color:var(--fg)}
 @media(hover:hover){button.chip:hover,button.chip[aria-pressed=true]:hover{background:color-mix(in srgb,var(--c) 28%,var(--card));border-color:var(--c)}}
