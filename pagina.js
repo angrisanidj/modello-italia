@@ -22,6 +22,9 @@ function conta(R){const g={csx:[],nessuno:[],cdx:[]};R.campione.forEach((c,i)=>g
 // e cento cadrebbe quasi sempre su un pareggio, che e' l'esito piu' raro: con il premio i risultati stanno in due gruppi lontani
 const riga=c=>[...c.slice(0,4),...c[5],...c[6]];
 function tipica(v){const X=v.map(riga);return v[Motore.vicino(X,Motore.mediane(X))].i}
+// l'esito da mostrare per primo: il piu' probabile, ma tra due coalizioni quasi alla pari quella avanti nei voti (dv: voti del Campo Largo meno centrodestra)
+const vicini=2,dvDi=R=>R.coalizioni.csx.voti[0]-R.coalizioni.cdx.voti[0];
+const ordineEsiti=(p,dv)=>['csx','cdx','nessuno'].sort((a,b)=>a!='nessuno'&&b!='nessuno'&&Math.abs(p.csx-p.cdx)<vicini&&dv?(a=='csx'?-dv:dv):p[b]-p[a]);
 let PRIMA=null;                                                                  // dov'erano i punti prima dell'ultimo cambiamento: da li' si muovono verso il posto nuovo
 const cento=x=>num(x)+'%';
 // le cento simulazioni cadono al loro posto una alla volta, in ordine casuale tra le colonne, e i numeri salgono con loro. Una volta all'apertura, poi solo
@@ -37,7 +40,7 @@ function campo(R){
   const pr={csx:R.maggioranza.csx||0,nessuno:R.nessuna||0,cdx:R.maggioranza.cdx||0},T=st?82:102,H=T+alt*p+6,s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Probabilità di avere la maggioranza. '+Object.entries(g).map(([k,v])=>`${k=='nessuno'?'Nessuna maggioranza':B[k][0]}: ${cento(pr[k])}`).join('; ')}),f=el('div',null,'g'),ora={W,n:{},p:{}},nascita=!PRIMA&&!calmo.matches,prima=PRIMA?.W==W&&!calmo.matches?PRIMA:null,voli=[];
   // all'inizio, e a ogni cambio di ipotesi, si mostra l'esito piu' probabile; se il lettore ne ha scelto uno resta quello
   const ip=[S.sc,S.le,S.qu].join();S.tip=Object.fromEntries(Object.entries(g).map(([k,v])=>[k,v.length?tipica(v):null]));S.quanti=Object.fromEntries(Object.entries(g).map(([k,v])=>[k,v.length]));
-  if(S.ip!=ip){S.ip=ip;const q={csx:R.maggioranza.csx||0,cdx:R.maggioranza.cdx||0,nessuno:R.nessuna||0},k=S.gr&&g[S.gr].length?S.gr:Object.keys(q).filter(k=>g[k].length).sort((a,b)=>q[b]-q[a])[0];S.cs=S.tip[k]}
+  if(S.ip!=ip){S.ip=ip;const q={csx:R.maggioranza.csx||0,cdx:R.maggioranza.cdx||0,nessuno:R.nessuna||0},k=S.gr&&g[S.gr].length?S.gr:ordineEsiti(q,dvDi(R)).find(k=>g[k].length);S.cs=S.tip[k]}
   Object.entries(g).forEach(([k,v],i)=>{const x0=i*cw+(i?st?6:20:0),n=sv('text',{x:x0,y:st?48:60,class:'cp'},cento(pr[k]));ora.n[k]=pr[k];ora.p[k]=[];
     s.append(sv('text',{x:x0,y:14,class:'cz'},k=='nessuno'?(st?'Nessuno':'Nessuna maggioranza'):B[k][0]),n,sv('text',{x:x0,y:st?67:83,class:'cq'},'di probabilità'));if(prima)contaFino(n,prima.n[k],pr[k],600,cento);
     v.sort((a,b)=>(a.i-b.i)*(k=='cdx'?-1:1)).forEach((c,j)=>{const x=x0+r+j%per*p,y=T+r+Math.floor(j/per)*p,q=sv('circle',{cx:x,cy:y,r,fill:B[k][1],'data-i':c.i});ora.p[k].push([x,y]);
@@ -49,12 +52,10 @@ function campo(R){
   PRIMA=ora;parlamento();scrutinio.fine?.();if(nascita)scrutinio();
   const a=g.cdx.length,b=g.csx.length,n=g.nessuno.length,primo=a>b?'centrodestra':'Campo Largo',altro=a>b?'Campo Largo':'centrodestra';
   $('csc').textContent=`${J.scenari.scenari[S.sc].nome} · ${S.le=='180-2026'?'legge in vigore':'senza premio'} · ${S.qu=='oggi'?'se si votasse oggi':'voto il '+lungo(dataDi(S.qu))}`;
-  // davanti nei voti uno, nelle probabilita' l'altro: puo' succedere davvero (vedi CLAUDE.md), ma con distacchi cosi' piccoli sono alla pari e va detto
-  const dv=R.coalizioni.csx.voti[0]-R.coalizioni.cdx.voti[0],dp=(R.maggioranza.csx||0)-(R.maggioranza.cdx||0),pari=dv*dp<0&&Math.abs(dv)<.25&&Math.abs(dp)<.45;
-  const vo=k=>`<b>${cento(R.coalizioni[k].voti[0])}</b>`;$('cvo').innerHTML=`<span>I voti previsti sono invece</span> <span>Campo Largo ${vo('csx')}</span> <span>Centrodestra ${vo('cdx')}</span>`+(pari?' <span>In pratica sono alla pari: differenze di un decimo non contano.</span>':['csx','cdx'].every(k=>Math.abs(R.coalizioni[k].voti[0]-(R.maggioranza[k]||0))<3)?' <span>I due numeri si somigliano per caso: misurano cose diverse.</span>':'');
+  const V=votiPrevisti(R);$('cvo').innerHTML='<span>I voti previsti sono invece</span> '+(V.testa?`<span>circa <b>${V.testa}</b> a testa</span>`:`<span>Campo Largo <b>${V.csx}</b></span> <span>Centrodestra <b>${V.cdx}</b></span>`)+(R.pari?' <span>In pratica sono alla pari: differenze di pochi decimi non contano.</span>':['csx','cdx'].every(k=>Math.abs(R.coalizioni[k].voti[0]-(R.maggioranza[k]||0))<3)?' <span>I due numeri si somigliano per caso: misurano cose diverse.</span>':'');
   $('cat').textContent=n>=60?'Il risultato più probabile è un Parlamento senza maggioranza':Math.abs(a-b)<=6?'Testa a testa tra Campo Largo e centrodestra':Math.max(a,b)>=75?`Il ${primo} è nettamente avanti`:`Il ${primo} è avanti, ma il ${altro} può ancora vincere`;
   if(n<60&&Math.min(a,b)<=2&&Math.abs(a-b)>6)$('cat').textContent=`Solo il ${primo} può avere la maggioranza, ma non è certo`}
-const riassumi=R=>`Probabilità di avere la maggioranza in tutte e due le Camere: Campo Largo ${cento(R.maggioranza.csx||0)}, centrodestra ${cento(R.maggioranza.cdx||0)}, nessuno ${cento(R.nessuna||0)}. Voti previsti: Campo Largo ${cento(R.coalizioni.csx.voti[0])}, centrodestra ${cento(R.coalizioni.cdx.voti[0])}.`;
+const riassumi=R=>`Probabilità di avere la maggioranza in tutte e due le Camere: Campo Largo ${cento(R.maggioranza.csx||0)}, centrodestra ${cento(R.maggioranza.cdx||0)}, nessuno ${cento(R.nessuna||0)}. Voti previsti: ${(V=>V.testa?`circa ${V.testa} a testa`:`Campo Largo ${V.csx}, centrodestra ${V.cdx}`)(votiPrevisti(R))}.`;
 
 // ---------- il Parlamento di una simulazione ----------
 // da sinistra a destra: Campo Largo, liste fuori dalle due coalizioni, centrodestra. Cosi' chi supera la linea di mezzo ha la maggioranza
@@ -185,16 +186,20 @@ function tipiciDi(k=chiaveProva()){
   if(!TIPICI.has(k))TIPICI.set(k,Object.fromEntries(Object.entries(conta(J.risultati[k])).filter(([,v])=>v.length).map(([e,v])=>{const i=tipica(v),c=J.risultati[k].campione[i];return[e,{i,riga:riga(c),lc:c[5],ls:c[6],xc:c[7],xs:c[8],premio:c[9]}]})));return TIPICI.get(k)}
 // l'emiciclo della prova: come quello in alto mostra il Parlamento tipico di un esito, e parte dal piu' probabile (senza spostamenti, da quello scelto in alto)
 function aulaProva(tip,v,fermo){
-  const n=v?quote(v,fermo):null,p=v?{cdx:v[0],csx:v[1],nessuno:v[2]}:{csx:0,cdx:0,nessuno:0},E=['csx','nessuno','cdx'],c=E.map((e,i)=>tip[e]&&(!n||n[i]>0)),alto=fermo&&S.gr,ok=e=>e&&c[E.indexOf(e)],k=ok(S.grp)?S.grp:ok(alto)?alto:['csx','cdx','nessuno'].filter(ok).sort((a,b)=>p[b]-p[a])[0],x=tip[k];
+  const n=v?quote(v,fermo):null,p=v?{cdx:v[0],csx:v[1],nessuno:v[2]}:{csx:0,cdx:0,nessuno:0},E=['csx','nessuno','cdx'],c=E.map((e,i)=>tip[e]&&(!n||n[i]>0)),alto=fermo&&S.gr,ok=e=>e&&c[E.indexOf(e)],k=ok(S.grp)?S.grp:ok(alto)?alto:ordineEsiti(p,dvProva()).find(ok),x=tip[k];
   S.aulaProva=disegnaAule('mpc1','mps1',Object.keys(J.scenari.scenari[S.sc].coalizioni),x);
   gruppo($('mpo'),[['csx','Vince il Campo Largo'],['nessuno','Nessuna maggioranza'],['cdx','Vince il centrodestra']],k,e=>{S.grp=e;mostraProva()});[...$('mpo').children].forEach((b,i)=>b.disabled=!c[i]);
   $('mpx').textContent=(k=='nessuno'?'Se nessuno ha la maggioranza in tutte e due le Camere':`Se la maggioranza va al ${inFrase(k)}`)+`, il Parlamento tipico è questo.${n?` Succede in ${quanti(n[E.indexOf(k)],'simulazione','simulazioni')} su 100.`:''}${fermo&&S.qu==vq()&&x.i==S.cs?' È lo stesso che vedi in alto, finché non muovi un cursore.':S.qu=='oggi'?` Qui il voto è ${pre('il',lungo(dataDi(vq())))}, mentre in alto stai guardando che cosa succederebbe se si votasse oggi.`:''}`}
+// il distacco nei voti con gli spostamenti d, e le probabilita' [cdx, csx, nessuno] rese uguali se per pochi punti danno avanti chi nei voti e' dietro (come simula.accordo)
+function dvProva(d=Object.fromEntries(mosse())){
+  const L=J.ordine,m0=L.map(l=>J.partenza[l]),m=Motore.sposta(m0,L,d),co=J.scenari.scenari[S.sc].coalizioni,t=k=>co[k].reduce((s,l)=>s+m[L.indexOf(l)]-m0[L.indexOf(l)],0);return dvDi(J.risultati[chiaveProva()])+t('csx')-t('cdx')}
+const accorda=(v,dv)=>{if((v[1]-v[0])*dv>=0||Math.abs(v[1]-v[0])>=vicini)return v;const x=Math.floor((v[0]+v[1])/2);return[x,x,100-2*x]};
 // su 100: Campo Largo, nessuno, centrodestra
 const quote=(v,fermo)=>fermo?Object.values(conta(J.risultati[chiaveProva()])).map(x=>x.length):interi([v[1],v[2],v[0]]);
 // il conto per gli spostamenti d: se manca lo chiede. Quello del lettore ha la precedenza, quelli degli errori passati aspettano il loro turno
 function calcola(d=Object.fromEntries(mosse()),dopo=false){
   const k=chiaveProva(),id=k+JSON.stringify(d),R=J.risultati[k],vero=[R.maggioranza.cdx,R.maggioranza.csx,R.nessuna];
-  if(!Object.keys(d).length)return{v:vero,id,tip:tipiciDi(k)};if(PROVA.fatti.has(id)){const f=PROVA.fatti.get(id);return{v:f.d.map((x,i)=>Math.max(0,vero[i]+x)),id,tip:f.tip}}
+  if(!Object.keys(d).length)return{v:vero,id,tip:tipiciDi(k)};if(PROVA.fatti.has(id)){const f=PROVA.fatti.get(id);return{v:accorda(f.d.map((x,i)=>Math.max(0,vero[i]+x)),dvProva(d)),id,tip:f.tip}}
   const L=J.ordine,m0=L.map(l=>J.partenza[l]),x={id,chiave:k,m0,m:Motore.sposta(m0,L,d),L,coalizioni:J.scenari.scenari[S.sc].coalizioni,regole:J.legge[S.le],giorni:J.giorni[vq()],n:PROVA.n,tipici:Object.fromEntries(Object.entries(tipiciDi(k)).map(([e,c])=>[e,c.riga]))};
   if(dopo){if(PROVA.adesso!=id&&!PROVA.altre.some(y=>y.id==id))PROVA.altre.push(x);if(!PROVA.occupato)manda(PROVA.altre.shift())}else if(PROVA.adesso==id);else if(PROVA.occupato)PROVA.coda=x;else manda(x);return{id}}
 function manda(x){

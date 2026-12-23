@@ -77,17 +77,24 @@ def decimi(conti,n):
     q=np.array(conti)*1000/n;c=np.floor(q+1e-9).astype(int)
     for i in np.argsort(-(q-c),kind='stable')[:1000-c.sum()]:c[i]+=1
     return [int(x)/10 for x in c]
+def accordo(a,b,ness,va,vb,n):
+    """(prob. cdx, prob. csx, nessuna, pari). Chi e' avanti lo dicono i voti: se le probabilita' indicano l'altra coalizione per una differenza che n simulazioni non
+    distinguono dal caso (tre errori standard, circa 2 punti con 20.000), le due si pubblicano uguali. Se la differenza e' piu' grande resta, perche' e' vera"""
+    if (a-b)*(va-vb)>=0 or abs(a-b)>300*((a+b)/100/n)**.5:return a,b,ness,False
+    x=round(10*(a+b))//2;return x/10,x/10,(1000-2*x)/10,True
 def riassunto(nomi,L,o,campione=100):
     MC,MS=G.L['seggi']['camera']['maggioranza'],G.L['seggi']['senato']['maggioranza'];n=len(o['sc']);p=lambda x:round(100*float(np.mean(x)),1);mag=(o['sc'][:,:-1]>=MC)&(o['ss'][:,:-1]>=MS)
     *mg,ness=decimi([int(mag[:,i].sum()) for i in range(len(nomi))]+[int((~mag.any(1)).sum())],n)
-    r=dict(premio={c:p(o['premio']==i) for i,c in enumerate(nomi)},maggioranza=dict(zip(nomi,mg)),nessuna=ness,
+    a,b=nomi.index('cdx'),nomi.index('csx');mg[a],mg[b],ness,pari=accordo(mg[a],mg[b],ness,*(banda(o['qc'][:,i])[0] for i in(a,b)),n)
+    r=dict(premio={c:p(o['premio']==i) for i,c in enumerate(nomi)},pari=pari,maggioranza=dict(zip(nomi,mg)),nessuna=ness,
       prima={c:p(o['qc'].argmax(1)==i) for i,c in enumerate(nomi)},
       coalizioni={c:dict(voti=banda(o['qc'][:,i]),camera=banda(o['sc'][:,i],0),senato=banda(o['ss'][:,i],0)) for i,c in enumerate(nomi)}|{'altri':dict(camera=banda(o['sc'][:,-1],0),senato=banda(o['ss'][:,-1],0))},
       liste={l:dict(voti=banda(o['PC'][:,j]),camera=banda(o['lc'][:,j],0),senato=banda(o['ls'][:,j],0),entra=p(o['lc'][:,j]>0)) for j,l in enumerate(L)})
-    r['premio']['nessuno']=p(o['premio']<0);a,b=nomi.index('cdx'),nomi.index('csx')
+    r['premio']['nessuno']=p(o['premio']<0)
     # cento simulazioni da mostrare: ogni esito ne ha quante gliene spettano (resti piu' alti), prese a distanza regolare dal piu' favorevole al csx al piu' favorevole al cdx
     e=np.where(mag[:,a],0,np.where(mag[:,b],1,2));q=np.bincount(e,minlength=3)*campione/n;c=np.floor(q).astype(int)
     for i in np.argsort(-(q-c),kind='stable')[:campione-c.sum()]:c[i]+=1
+    if pari:x=int(mg[a]*campione/100+.5);c=np.array([x,x,campione-2*x])                 # alla pari anche tra i cento punti
     v=o['sc'][:,a]-o['sc'][:,b];d=[]
     for i in range(3):
         g=np.flatnonzero(e==i);g=g[np.argsort(v[g],kind='stable')];d+=list(g[((np.arange(c[i])+.5)*len(g)/max(1,c[i])).astype(int)]) if c[i] else []

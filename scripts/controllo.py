@@ -76,7 +76,7 @@ def varianti(x):
     lib=np.array([M.con_memoria(y,list(t['memoria'].get(l,{}).values())) for l,y in zip(L,b)]);ul=np.array([ultimi5([(p,p['y'][l]) for p in P if l in p['y']]) for l in L]);out={};q,g=next(iter(CAL.date(CAL.leggi(),oggi).items()))
     for k,v in dict(ufficiale=m,senza=b,libera=lib,ultimi=ul,**ombre(L,m,b,g)).items():
         if k in solo:continue
-        nomi,o=S.corri(v,L,sc,[S.G.L['attiva']],t,g,J('regioni.json'),n);o=o[S.G.L['attiva']];out[k]=dict(p=[round(z,1) for z in S.esiti(nomi,o)],v=[round(float(o['qc'][:,nomi.index(c)].mean()),1) for c in('cdx','csx')],liste={l:round(float(y),2) for l,y in zip(L,v)})
+        nomi,o=S.corri(v,L,sc,[S.G.L['attiva']],t,g,J('regioni.json'),n);o=o[S.G.L['attiva']];vo=[round(float(o['qc'][:,nomi.index(c)].mean()),1) for c in('cdx','csx')];out[k]=dict(p=list(S.accordo(*(round(z,1) for z in S.esiti(nomi,o)),*vo,n)[:3]),v=vo,liste={l:round(float(y),2) for l,y in zip(L,v)})
     return dict(data=str(oggi),quando=q,var=out)
 def di_oggi(oggi):
     """la riga ufficiale e' quella pubblicata, non un secondo calcolo"""
