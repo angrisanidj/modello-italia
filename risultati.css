@@ -23,3 +23,10 @@ html{scroll-padding-top:calc(var(--mh) + 76px)}.modi{margin:4px 0 14px;align-ite
 @media(max-width:560px){.doppia{grid-template-columns:minmax(0,1fr)}.leg.orizz{gap:4px 14px;font-size:13.5px}.zoom button{min-width:38px;min-height:38px}#bcom .g text{font-size:12px}.tcom td{white-space:normal}.azm>#gioca{min-height:40px;border-radius:99px;font-size:15px}}
 #fuori{position:absolute;left:-9999px;top:0;width:900px}#bcom .leg{margin:12px 0}
 @media(max-width:560px){html{scroll-padding-top:calc(var(--mh) + 112px)}}
+/* anno aperto nel grafico «Come è cambiato il voto» */
+.st>div[role=button]{cursor:pointer;border-radius:3px}.st>div[aria-expanded=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--acc)}
+.st>.stx{display:block;height:auto;grid-column:1/-1;margin:6px 0 14px;padding:16px;border:1px solid var(--line2);border-radius:10px;background:var(--trk)}.stx h3{margin:0}.stx p{margin:6px 0 12px}.stx .stl+p{margin:12px 0 0}
+.stl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}.st .stl button{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:46px;padding:7px 12px;border:1px solid var(--line2);border-left:4px solid var(--c);color:var(--fg);text-align:left;font-weight:500;line-height:1.25;white-space:normal}.st .stl button.scelta1{background:color-mix(in srgb,var(--c) 26%,transparent);border-color:var(--c)}
+.st .stx .testa button{padding:6px 13px;border:1px solid var(--line2);min-height:38px;color:var(--fg)}
+@media(hover:hover){.st>div[role=button]:hover i{filter:brightness(1.1)}.st .stl button:hover{background:color-mix(in srgb,var(--c) 18%,transparent);border-color:var(--c)}}
+@media(max-width:560px){.st>.stx{padding:12px}.stl{grid-template-columns:minmax(0,1fr)}}
