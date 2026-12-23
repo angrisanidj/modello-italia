@@ -30,3 +30,4 @@ html{scroll-padding-top:calc(var(--mh) + 76px)}.modi{margin:4px 0 14px;align-ite
 .st .stx .testa button{padding:6px 13px;border:1px solid var(--line2);min-height:38px;color:var(--fg)}
 @media(hover:hover){.st>div[role=button]:hover i{filter:brightness(1.1)}.st .stl button:hover{background:color-mix(in srgb,var(--c) 18%,transparent);border-color:var(--c)}}
 @media(max-width:560px){.st>.stx{padding:12px}.stl{grid-template-columns:minmax(0,1fr)}}
+.rnome{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--acc)}

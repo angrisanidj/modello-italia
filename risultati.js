@@ -48,28 +48,41 @@ const legenda=(q,a)=>{const d=el('div',null,'leg orizz');if(a)d.append(el('b',a)
 
 // ---------- disegno ----------
 const V={k:1,x:0,y:0};let W=0,H=0,dpr=1;
-const adatta=()=>{V.k=Math.min(W/G.W,H/G.H)*.97;V.x=(W-G.W*V.k)/2;V.y=(H-G.H*V.k)/2;V.min=V.k};
+const adatta=()=>{V.volo=0;S.regione=null;V.k=Math.min(W/G.W,H/G.H)*.97;V.x=(W-G.W*V.k)/2;V.y=(H-G.H*V.k)/2;V.min=V.k};
 function dipingi(x,k,ox,oy,scala,Q_=Q){
   const Q=Q_;  x.setTransform(k*scala,0,0,k*scala,ox*scala,oy*scala);x.lineJoin='round';Q.F.forEach((p,c)=>{x.fillStyle=c;x.fill(p,'evenodd');x.strokeStyle=c;x.lineWidth=.7/k;x.stroke(p)});
   const z=k/(V.min||k);if(S.liv!='comuni'||z>2.5){x.strokeStyle='#0a1812';x.lineWidth=(S.liv=='comuni'?.6:1.1)/k;x.stroke(Q.bordi)}if(S.liv=='comuni'||S.liv=='province'){x.strokeStyle=S.liv=='comuni'?'#0a1812':'#eaf5ef';x.lineWidth=1.3/k;x.stroke(Q.reg)}}
 let attesa=0;const disegna=()=>{if(attesa)return;attesa=requestAnimationFrame(()=>{attesa=0;const c=$('tela'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);
   const scelto=(Q,s)=>{if(s==null||!Q.M.has(s))return;const p=new Path2D();G.own.forEach(([a,b],k)=>{const d=Q.chiave[a]==s,e=b>=0&&Q.chiave[b]==s;if(d!=e){const q=G.A[k];p.moveTo(q[0],q[1]);for(let j=2;j<q.length;j+=2)p.lineTo(q[j],q[j+1])}});x.strokeStyle='#fff';x.lineWidth=2.4/V.k;x.stroke(p)};
-  if(!Q2){dipingi(x,V.k,V.x,V.y,dpr);scelto(Q,S.sel)}
-  else{const m=S.taglio*W;[[Q,0,m,S.sel],[Q2,m,W-m,S.com!=null&&S.sel!=null?Q2.chiave[S.com]:null]].forEach(([q,a,l,s])=>{x.save();x.setTransform(dpr,0,0,dpr,0,0);x.beginPath();x.rect(a,0,l,H);x.clip();dipingi(x,V.k,V.x,V.y,dpr,q);scelto(q,s);x.restore()})}
+  const spegni=()=>{if(S.regione==null||!fitte())return;x.fillStyle='#0a1812b8';x.fill(ombra(S.regione))};
+  if(!Q2){dipingi(x,V.k,V.x,V.y,dpr);spegni();scelto(Q,S.sel)}
+  else{const m=S.taglio*W;[[Q,0,m,S.sel],[Q2,m,W-m,S.com!=null&&S.sel!=null?Q2.chiave[S.com]:null]].forEach(([q,a,l,s])=>{x.save();x.setTransform(dpr,0,0,dpr,0,0);x.beginPath();x.rect(a,0,l,H);x.clip();dipingi(x,V.k,V.x,V.y,dpr,q);spegni();scelto(q,s);x.restore()})}
+  const n=$('rnome'),u=S.liv=='comuni'?'un comune':'una provincia';n.hidden=!fitte()||S.regione==null&&(!matchMedia('(pointer:coarse)').matches||V.k>V.min*1.01);if(!n.hidden)n.textContent=S.regione==null?'Tocca una regione per ingrandirla':`${nomeRegione(S.regione)}: tocca ${u}`;
   $('ztutta').hidden=V.k<=V.min*1.01;c.style.touchAction=V.k>V.min*1.01?'none':'pan-y'})};
 function misura(){const c=$('tela');W=$('box').clientWidth;H=Math.round(Math.min(W*1.28,Math.max(460,Math.min(820,innerHeight*.86))));dpr=Math.min(2,devicePixelRatio||1);c.width=W*dpr;c.height=H*dpr;c.style.height=H+'px';adatta();disegna()}
-const zoom=(f,x=W/2,y=H/2)=>{const k=Math.max(V.min,Math.min(V.min*40,V.k*f));V.x=x-(x-V.x)*k/V.k;V.y=y-(y-V.y)*k/V.k;V.k=k;if(k==V.min)adatta();disegna()};
-function verso(i){const b=G.box.subarray(i*4,i*4+4),k=Math.max(V.min,Math.min(V.min*14,.3*Math.min(W/(b[2]-b[0]),H/(b[3]-b[1]))));V.k=k;V.x=W/2-(b[0]+b[2])/2*k;V.y=H/2-(b[1]+b[3])/2*k;disegna()}
+const zoom=(f,x=W/2,y=H/2)=>{V.volo=0;const k=Math.max(V.min,Math.min(V.min*40,V.k*f));V.x=x-(x-V.x)*k/V.k;V.y=y-(y-V.y)*k/V.k;V.k=k;if(k==V.min)adatta();disegna()};
+// sul telefono i comuni sono troppo piccoli da toccare: il primo tocco ingrandisce la regione, il secondo sceglie il comune (o la provincia)
+const fitte=()=>S.liv=='comuni'||S.liv=='province',tutta=()=>{const k=Math.min(W/G.W,H/G.H)*.97;return{k,x:(W-G.W*k)/2,y:(H-G.H*k)/2}};
+function vista(r){const b=[1e9,1e9,-1,-1];G.comuni.forEach((c,i)=>{if(c[2]!=r)return;for(let j=0;j<2;j++){b[j]=Math.min(b[j],G.box[i*4+j]);b[j+2]=Math.max(b[j+2],G.box[i*4+j+2])}});const k=Math.min(V.min*14,.92*Math.min(W/(b[2]-b[0]),H/(b[3]-b[1])));return{k,x:W/2-(b[0]+b[2])/2*k,y:H/2-(b[1]+b[3])/2*k}}
+// da ingrandire se la regione e' ancora piccola, o se se ne tocca un'altra dopo averne aperta una; chi ha ingrandito da solo con due dita sceglie subito
+const daAprire=r=>V.k<.8*vista(r).k||(S.regione!=null&&S.regione!=r&&V.k<=V.aperta*1.3);
+function vola(a,fine){
+  const da={k:V.k,x:V.x,y:V.y},io=V.volo=Math.random(),t0=performance.now(),ms=calmo.matches?0:380,cx=W/2,cy=H/2,centro=v=>[(cx-v.x)/v.k,(cy-v.y)/v.k],[ax,ay]=centro(da),[bx,by]=centro(a);
+  const passo=()=>{if(V.volo!=io)return;const t=ms?Math.min(1,(performance.now()-t0)/ms):1,q=t*t*(3-2*t),k=da.k*(a.k/da.k)**q,z=a.k==da.k?q:(1/da.k-1/k)/(1/da.k-1/a.k);V.k=k;V.x=cx-(ax+(bx-ax)*z)*k;V.y=cy-(ay+(by-ay)*z)*k;if(t<1){disegna();requestAnimationFrame(passo)}else{Object.assign(V,a,{volo:0});fine?.();disegna()}};passo()}
+function apriRegione(r){const a=vista(r);S.regione=r;V.aperta=a.k;S.sel=null;schedaRegione(r);vola(a)}
+// le altre regioni restano visibili ma spente
+const OMBRE=new Map();function ombra(r){if(!OMBRE.has(r)){const p=new Path2D();G.comuni.forEach(c=>{if(c[2]!=r)c[3].forEach(q=>anello(p,q))});OMBRE.set(r,p)}return OMBRE.get(r)}
+function verso(i){V.volo=0;S.regione=null;const b=G.box.subarray(i*4,i*4+4),k=Math.max(V.min,Math.min(V.min*14,.3*Math.min(W/(b[2]-b[0]),H/(b[3]-b[1]))));V.k=k;V.x=W/2-(b[0]+b[2])/2*k;V.y=H/2-(b[1]+b[3])/2*k;disegna()}
 function righe(g,n=5){return g.o.slice(0,n).map(([l,v])=>`${lista(l).n}: ${num(perc(v,g.t))}%`)}
 function interazione(){
   const c=$('tela'),box=$('box'),D=new Map();let mosso=0,dist=0;const xy=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},sotto=e=>{const[x,y]=xy(e);return trova((x-V.x)/V.k,(y-V.y)/V.k)};
-  c.addEventListener('pointerdown',e=>{D.set(e.pointerId,xy(e));mosso=0;if(D.size==2){const[a,b]=[...D.values()];dist=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+  c.addEventListener('pointerdown',e=>{V.volo=0;D.set(e.pointerId,xy(e));mosso=0;if(D.size==2){const[a,b]=[...D.values()];dist=Math.hypot(a[0]-b[0],a[1]-b[1])}});
   c.addEventListener('pointermove',e=>{const p=xy(e);if(D.has(e.pointerId)){const o=D.get(e.pointerId);D.set(e.pointerId,p);mosso+=Math.abs(p[0]-o[0])+Math.abs(p[1]-o[1]);
       if(D.size==2){const[a,b]=[...D.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(dist)zoom(d/dist,(a[0]+b[0])/2,(a[1]+b[1])/2);dist=d}else if(mosso>4&&V.k>V.min*1.01){if(!c.hasPointerCapture(e.pointerId))c.setPointerCapture(e.pointerId);box.classList.add('presa');V.x+=p[0]-o[0];V.y+=p[1]-o[1];disegna()}via(box);return}
     if(e.pointerType=='touch')return;const i=sotto(e),due=Q2&&xy(e)[0]>S.taglio*W,g=i<0?null:due?Q2.M.get(Q2.chiave[i]):Q.M.get(Q.chiave[i]);if(!g){if(i>=0)fumetto(box,e,[G.comuni[i][0],'Dati mancanti'],null);else via(box);return}fumetto(box,e,[g.nome+(Q2?`, ${due?S.cf:S.a}`:''),...(due?conE(()=>righe(g,4)):righe(g,4)),`Affluenza: ${num(perc(g.v,g.e))}%`],null)});
-  const su=e=>{if(D.has(e.pointerId)&&e.type=='pointerup'&&mosso<8&&D.size==1){const i=sotto(e);if(i>=0){S.com=i;S.sel=Q.chiave[i];scheda(i);disegna()}}D.delete(e.pointerId);dist=0;box.classList.remove('presa')};['pointerup','pointercancel'].forEach(t=>c.addEventListener(t,su));c.addEventListener('pointerleave',()=>via(box));
+  const su=e=>{if(D.has(e.pointerId)&&e.type=='pointerup'&&mosso<8&&D.size==1){const i=sotto(e);if(i>=0&&e.pointerType=='touch'&&fitte()&&daAprire(G.comuni[i][2]))apriRegione(G.comuni[i][2]);else if(i>=0){S.com=i;S.sel=Q.chiave[i];scheda(i);disegna()}}D.delete(e.pointerId);dist=0;box.classList.remove('presa')};['pointerup','pointercancel'].forEach(t=>c.addEventListener(t,su));c.addEventListener('pointerleave',()=>via(box));
   c.addEventListener('wheel',e=>{if(!e.ctrlKey&&V.k<=V.min*1.01&&e.deltaY>0)return;e.preventDefault();const[x,y]=xy(e);zoom(Math.exp(-e.deltaY*.0018),x,y)},{passive:false});c.addEventListener('dblclick',e=>{const[x,y]=xy(e);zoom(2,x,y)});
-  $('zpiu').onclick=()=>zoom(1.8);$('zmeno').onclick=()=>zoom(1/1.8);$('ztutta').onclick=()=>{adatta();disegna()};
+  $('zpiu').onclick=()=>zoom(1.8);$('zmeno').onclick=()=>zoom(1/1.8);$('ztutta').onclick=()=>{if(S.regione!=null){S.regione=null;if(S.sel==null)$('det').replaceChildren()}vola(tutta(),adatta)};
   cercaComune($('cerca'),$('rcom'),i=>{if(S.liv!='comuni'){S.liv='comuni';mappa()}S.com=i;S.sel=Q.chiave[i];verso(i);scheda(i)});cercaComune($('cerca2'),$('rcom2'),i=>storiaComune(i));
   document.addEventListener('pointerdown',e=>{if(!e.target.closest('.cerca'))document.querySelectorAll('.rcom').forEach(r=>r.replaceChildren())})}
 const semplice=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();let NOMIC;
@@ -79,6 +92,12 @@ function cercaComune(q,r,scegli){
   q.addEventListener('keydown',e=>{if(e.key=='Enter'&&r.children.length){e.preventDefault();r.children[0].click()}})}
 function barrette(g,n=99,min=0,coal=true){
   const b=el('div',null,'br');g.o.filter(([l,v])=>perc(v,g.t)>=min||l>=E.liste.length).sort((a,b)=>(a[0]>=E.liste.length)-(b[0]>=E.liste.length)).slice(0,n).forEach(([l,v])=>{const o=lista(l),t=el('div',null,'t'),i=el('i'),s=el('span'),z=el('b',num(perc(v,g.t))+'%');i.style.width=perc(v,g.o[0][1])+'%';i.style.setProperty('--c',o.c);t.append(i);const q=el('span',o.n);if(l<E.liste.length){s.className='cl';s.append(logo(o.n,o.c,+E.data.slice(0,4)))}s.append(q);if(coal&&o.k)q.append(el('small',E.coal[o.k].n));z.append(el('small',mil(v)));b.append(s,t,z)});return b}
+const nomeRegione=r=>G.regioni[r].split('/')[0];
+// il risultato della regione aperta, sommando i suoi comuni
+function sommaRegione(r){const g={e:0,v:0,n:0,l:{}};E.i.forEach((c,j)=>{if(G.comuni[c][2]!=r)return;g.e+=E.e[j];g.v+=E.v[j];g.n++;const f=E.l[j];for(let q=0;q<f.length;q+=2)g.l[f[q]]=(g.l[f[q]]||0)+f[q+1]});g.o=Object.entries(g.l).map(([a,b])=>[+a,b]).sort((a,b)=>b[1]-a[1]);g.t=g.o.reduce((a,b)=>a+b[1],0);return g}
+function schedaRegione(r){
+  const uno=(a,n)=>{const g=sommaRegione(r),x=el('div');x.append(el('h3',nomeRegione(r)+(a?`, ${a}`:'')));if(!g.t)x.append(el('p','Mancano i dati.','m'));else x.append(el('p',`${a?'':`${mil(g.e)} elettori, ${mil(g.v)} votanti: a`}${a?'A':''}ffluenza ${num(perc(g.v,g.e))}%.${a?'':` Tocca ${S.liv=='comuni'?'un comune':'una provincia'} sulla mappa per il suo risultato.`}`,'m'),barrette(g,n,0,!a));return x};
+  if(!Q2){$('det').replaceChildren(...uno('',6).childNodes);return}const c=el('div',null,'doppia');c.append(uno(S.a,5),conE(()=>uno(S.cf,5)));$('det').replaceChildren(c)}
 function scheda(i){
   if(Q2){const d=$('det'),c=el('div',null,'doppia');[[S.a,Q,f=>f()],[S.cf,Q2,conE]].forEach(([a,q,f])=>{const g=q.M.get(q.chiave[i]),x=el('div');x.append(el('h3',`${g?g.nome:G.comuni[i][0]}, ${a}`));if(g)f(()=>x.append(el('p',`Affluenza ${num(perc(g.v,g.e))}%`,'m'),barrette(g,6,0,false)));else x.append(el('p','Mancano i dati.','m'));c.append(x)});d.replaceChildren(c,...versoStoria(i));return}
   const k=Q.chiave[i],g=Q.M.get(k),d=$('det');if(!g){d.replaceChildren(el('h3',G.comuni[i][0]),el('p',S.a<1954&&G.province[G.comuni[i][1]]=='Trieste'?'Nel 1948 e nel 1953 Trieste e i comuni vicini facevano parte del Territorio libero e non votarono per il Parlamento italiano.':E.manca.includes(i)?'L’archivio del Ministero non ha i dati di questo comune per questa elezione.':'Non era ancora un comune, e non sappiamo con sicurezza con quale votassero i suoi abitanti.','m'));return}
@@ -137,7 +156,7 @@ function mappa(){
   scelta($('cfs'),[['','Nessuna'],...I.filter(x=>x.cam=='camera'&&x.data.slice(0,4)!=S.a).map(x=>[x.data.slice(0,4),x.data.slice(0,4)])],S.cf||'');$('cfs').onchange=()=>{ferma();S.cf=$('cfs').value||null;S.sel=null;$('det').replaceChildren();carica()};const T={comuni:'nei comuni',province:'nelle province',regioni:'nelle regioni',circoscrizioni:'nelle circoscrizioni'}[S.liv],c=S.cam=='camera'?'Camera':'Senato';
   Q.titolo=`${c} ${S.a}${Q2?` e ${S.cf}`:''}: ${S.mod=='vince'?'la lista più votata':S.mod=='coal'?'la coalizione più votata':S.mod=='affluenza'?'l’affluenza':lista(S.lis).n} ${T}`;$('tmap').textContent=Q.titolo;
   $('smap').textContent=S.mod=='vince'||S.mod=='coal'?`Il colore è più intenso dove il primo classificato ha una quota più alta. Tra parentesi, in quanti ${S.liv=='comuni'?'comuni':'territori'} è primo.`:'Il colore è più intenso dove la percentuale è più alta.';
-  const x=anno(),p=[];if(x.assenti)p.push(`${mil(x.assenti)} comuni sono senza dati nell’archivio`);if(x.dedotti)p.push(`${mil(x.dedotti)} comuni nati dopo il voto hanno il risultato di quello da cui si sono staccati`);if(S.mod=='coal'&&S.a=='1994')p.push('nel 1994 il centrodestra era diviso in due alleanze, Polo delle Libertà al Nord e Polo del Buon Governo altrove: qui le liste sono sommate');$('nota').textContent=p.length?(t=>t[0].toUpperCase()+t.slice(1))(p.join('; '))+'.':'';if(S.sel==null)$('det').replaceChildren();disegna()}
+  const x=anno(),p=[];if(x.assenti)p.push(`${mil(x.assenti)} comuni sono senza dati nell’archivio`);if(x.dedotti)p.push(`${mil(x.dedotti)} comuni nati dopo il voto hanno il risultato di quello da cui si sono staccati`);if(S.mod=='coal'&&S.a=='1994')p.push('nel 1994 il centrodestra era diviso in due alleanze, Polo delle Libertà al Nord e Polo del Buon Governo altrove: qui le liste sono sommate');$('nota').textContent=p.length?(t=>t[0].toUpperCase()+t.slice(1))(p.join('; '))+'.':'';if(S.sel==null){if(S.regione!=null&&fitte())schedaRegione(S.regione);else $('det').replaceChildren()}disegna()}
 function nazionale(){
   const t=E.tot.reduce((a,b)=>a+b),x=anno(),g={o:E.tot.map((v,i)=>[i,v]),t},reg=E.liste.map((l,i)=>[l,E.tot[i]]).sort((a,b)=>b[1]-a[1]);
   $('kpi').replaceChildren(...[['Prima lista',reg[0][0].n,num(perc(reg[0][1],t))+'% dei voti'],['Seconda lista',reg[1][0].n,num(perc(reg[1][1],t))+'% dei voti'],['Affluenza',num(perc(E.vo,E.el))+'%',`${mil(E.vo)} votanti`],['Data del voto',lungo(E.data).replace(/ \d{4}$/,''),`${S.cam=='camera'?'Camera dei deputati':'Senato della Repubblica'}, ${S.a}`]].map(([a,b,c])=>{const d=el('div');d.append(el('span',a),el('b',b),el('span',c));return d}));
