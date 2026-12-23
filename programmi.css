@@ -1,13 +1,13 @@
 /* solo pagina dei programmi */
 .gbox .w{border-radius:6px}.griglia{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;min-width:860px}.griglia th,.griglia td{white-space:normal;text-align:center;padding:4px;border-bottom:1px solid var(--line)}
 .griglia thead th{font:600 13.5px/1.25 var(--sans);color:var(--fg);vertical-align:bottom;padding:0 4px 10px}.griglia thead th:first-child{width:250px}.griglia thead .lg{display:block;width:36px;height:36px;margin:0 auto 6px}
-.griglia tbody th{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;font-weight:600;color:var(--fg);font-size:15px;line-height:1.3;padding:8px 10px 8px 0}.griglia thead th:first-child{position:sticky;left:0;background:var(--card);z-index:1}
+.griglia tbody th{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;font-weight:600;color:var(--fg);font-size:15px;line-height:1.3;padding:8px 10px 8px 0}.griglia thead th:first-child{position:sticky;left:0;text-align:left;padding-left:0;background:var(--card);z-index:1}
 .griglia .sez th{color:var(--mut);font-size:14px;padding-top:18px}
 .pos{display:grid;place-items:center;width:100%;min-height:42px;padding:0;background:none;border:0;border-radius:4px;position:relative}.pos[aria-expanded=true]{background:var(--su);box-shadow:inset 0 0 0 1px var(--line2)}
 .leg{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;font-size:15px;color:var(--mut)}.leg span{display:inline-flex;align-items:center;gap:8px}.leg .seg{font-style:normal}
 .det blockquote{margin:8px 0;font:500 21px/1.35 var(--serif)}.det .cap{display:flex;align-items:center;gap:10px;font-weight:600;margin:0 0 6px}.det .cap i{font-style:normal}
 #doc>div{padding:12px 0;border-top:1px solid var(--line)}#doc>div:first-child{border:0;padding-top:0}#doc p{margin:2px 0 0}
-.porte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media(max-width:900px){.porte{grid-template-columns:minmax(0,1fr);gap:0}}
+.porte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media(max-width:900px){.porte{grid-template-columns:minmax(0,1fr);gap:14px}}
 @media(max-width:560px){.griglia{min-width:720px}.griglia thead th:first-child{width:150px}.griglia tbody th{font-size:14px}.det blockquote{font-size:18px}}
 .griglia .rdet td{padding:0;text-align:left;background:var(--su)}.det{position:sticky;left:0;padding:14px 16px}.det p{margin:0 0 8px}.det p:last-child{margin:0}
 /* due partiti a confronto */

@@ -1,6 +1,6 @@
 /* solo pagina del test (dopo comune.css) */
 #tutto,header,.tdue{max-width:920px}.qscelta h2{font-size:22px;margin:0 0 4px}.qscelta .m{margin:0 0 14px}.qscelta .gr button{min-height:44px}
-.qavv{padding:12px 16px;border-left:3px solid var(--acc);background:var(--card);border-radius:0 8px 8px 0}
+.qavv{padding:12px 16px;border:1px solid var(--line2);background:var(--card);border-radius:6px}
 .qth{position:sticky;top:calc(var(--mh) - 1px);z-index:3;display:flex;justify-content:space-between;align-items:end;gap:16px;padding:12px 0 10px;background:var(--bg);border-bottom:2px solid var(--line2);margin-top:36px}.qth h2{font-size:25px;margin:0}
 .qconta{font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap;padding:2px 10px;border:1px solid var(--line);border-radius:99px}.finito .qconta{color:var(--bg);background:var(--acc);border-color:var(--acc)}
 .qlista{list-style:none;margin:0;padding:0}.qd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 28px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}.qd:first-child{border:0}
@@ -13,7 +13,7 @@
 #qbarra{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));z-index:6;width:min(600px,calc(100% - 28px));display:flex;align-items:center;gap:18px;padding:9px 9px 9px 18px;background:var(--su);border:1px solid var(--line2);border-radius:12px;transform:translateX(-50%);transition:opacity .2s,visibility .2s}#qbarra:not(.vis){opacity:0;visibility:hidden}
 .qav{flex:1;min-width:0}.qav p{margin:0 0 6px;font-size:14px;color:var(--mut);line-height:1.2}.qav b{color:var(--fg);font-size:16px}.qtrk{height:6px;border-radius:3px;background:var(--trk);overflow:hidden}.qtrk i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}#qvai{flex:none;min-height:44px}
 body.qconbarra .condf{opacity:0;visibility:hidden;pointer-events:none}.porte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:900px){.porte{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:900px){.porte{grid-template-columns:minmax(0,1fr);gap:14px}}
 @media(max-width:760px){.qd{grid-template-columns:minmax(0,1fr)}.qc{margin-left:46px}.qsn{flex:1;grid-template-columns:1fr 1fr 1fr}.qsn button{min-width:0}}
 @media(max-width:560px){.qd>p{grid-template-columns:30px minmax(0,1fr);gap:10px;font-size:16.5px}.qc{margin-left:0}.qth h2{font-size:21px}#qbarra{gap:12px;padding:8px 8px 8px 14px}}
 @media print{#qbarra{display:none}.qth{position:static}}
@@ -26,3 +26,4 @@ body.fermo{overflow:hidden}#qsch{width:100%;height:100dvh;max-width:none;max-hei
 .qdue{display:grid;grid-template-columns:1fr 1fr;gap:12px}.qdue button{justify-content:center;min-height:84px;font:600 28px/1 var(--serif);border-width:2px;border-radius:14px}.qaltro{display:flex;gap:10px;margin-top:14px}.qaltro button{flex:1;justify-content:center;min-height:48px}.qcarta .grande{margin-top:20px}.qcarta .gr button{min-height:46px}
 .qpodio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 22px;text-align:center}.qpodio>div{display:grid;justify-items:center;gap:2px;align-content:start}.qpodio b{font:600 34px/1.1 var(--serif);margin-top:8px}.qan{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:radial-gradient(var(--card) 0 61%,#0000 62%),conic-gradient(var(--c) calc(var(--p)*1%),var(--trk) 0)}.qan .lg{width:62px;height:62px;margin:0}
 @media(max-width:560px){.qan{width:82px;height:82px}.qan .lg{width:48px;height:48px}.qpodio{gap:8px;font-size:15px}.qpodio b{font-size:28px}#qris .testa{flex-wrap:wrap}}
+#qgioco>.es{margin-bottom:0}#qinizia,#qelenco{font-weight:600}#qdom[hidden]+#qris{margin-top:16px}
