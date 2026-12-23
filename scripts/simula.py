@@ -72,9 +72,15 @@ def corri(m,L,scen,leggi,t,giorni,R,n=N,seme=2027):
 BLOCCO=dict(fdi='cdx',lega='cdx',fi='cdx',nm='cdx',pd='csx',avs='csx',pe='csx',iv='csx')   # chi si scambia voti piu' facilmente. M5S e Futuro Nazionale da soli: nelle elezioni usate per la taratura non erano in coalizione
 AREA=BLOCCO|{'sud-chiama-nord':'cdx'}                                              # entro queste aree la memoria degli errori sposta voti senza cambiare il totale (media.nelle_aree)
 def banda(x,d=1):q=np.quantile(x,[.05,.95]);return [round(float(np.mean(x)),d),round(float(q[0]),d),round(float(q[1]),d)]
+def decimi(conti,n):
+    """percentuali con un decimale che sommano sempre a 100 (resti piu' alti)"""
+    q=np.array(conti)*1000/n;c=np.floor(q+1e-9).astype(int)
+    for i in np.argsort(-(q-c),kind='stable')[:1000-c.sum()]:c[i]+=1
+    return [int(x)/10 for x in c]
 def riassunto(nomi,L,o,campione=100):
     MC,MS=G.L['seggi']['camera']['maggioranza'],G.L['seggi']['senato']['maggioranza'];n=len(o['sc']);p=lambda x:round(100*float(np.mean(x)),1);mag=(o['sc'][:,:-1]>=MC)&(o['ss'][:,:-1]>=MS)
-    r=dict(premio={c:p(o['premio']==i) for i,c in enumerate(nomi)},maggioranza={c:p(mag[:,i]) for i,c in enumerate(nomi)},nessuna=p(~mag.any(1)),
+    *mg,ness=decimi([int(mag[:,i].sum()) for i in range(len(nomi))]+[int((~mag.any(1)).sum())],n)
+    r=dict(premio={c:p(o['premio']==i) for i,c in enumerate(nomi)},maggioranza=dict(zip(nomi,mg)),nessuna=ness,
       prima={c:p(o['qc'].argmax(1)==i) for i,c in enumerate(nomi)},
       coalizioni={c:dict(voti=banda(o['qc'][:,i]),camera=banda(o['sc'][:,i],0),senato=banda(o['ss'][:,i],0)) for i,c in enumerate(nomi)}|{'altri':dict(camera=banda(o['sc'][:,-1],0),senato=banda(o['ss'][:,-1],0))},
       liste={l:dict(voti=banda(o['PC'][:,j]),camera=banda(o['lc'][:,j],0),senato=banda(o['ls'][:,j],0),entra=p(o['lc'][:,j]>0)) for j,l in enumerate(L)})

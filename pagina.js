@@ -21,26 +21,35 @@ function conta(R){const g={csx:[],nessuno:[],cdx:[]};R.campione.forEach((c,i)=>g
 // e cento cadrebbe quasi sempre su un pareggio, che e' l'esito piu' raro: con il premio i risultati stanno in due gruppi lontani
 function tipica(v){const f=c=>[...c.slice(0,4),...c[5],...c[6]],X=v.map(f),m=X[0].map((_,j)=>{const a=X.map(x=>x[j]).sort((p,q)=>p-q),h=a.length>>1;return a.length%2?a[h]:(a[h-1]+a[h])/2}),d=X.map(x=>x.reduce((s,y,j)=>s+Math.abs(y-m[j]),0));return v[d.indexOf(Math.min(...d))].i}
 let PRIMA=null;                                                                  // dov'erano i punti prima dell'ultimo cambiamento: da li' si muovono verso il posto nuovo
+const cento=x=>num(x)+'%';
+// le cento simulazioni cadono al loro posto una alla volta, in ordine casuale tra le colonne, e i numeri salgono con loro. Una volta all'apertura, poi solo
+// con il pulsante, che vale anche per chi ha chiesto meno movimento: in quel caso e' il lettore a volerlo
+function scrutinio(){
+  scrutinio.fine?.();const s=$('campo').querySelector('svg'),R=ora(),col=['csx','nessuno','cdx'],testi=[...s.querySelectorAll('.cp')],fini=testi.map(t=>t.textContent),punti=[...s.querySelectorAll('circle')],g=conta(R),per=col.map(k=>g[k].length);let i0=0;const file=per.map(n=>punti.slice(i0,i0+=n)),fila=per.flatMap((n,i)=>Array(n).fill(i));
+  for(let i=fila.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fila[i],fila[j]]=[fila[j],fila[i]]}
+  const passo=20,volo=420,posto=[0,0,0],an=fila.map((c,i)=>file[c][posto[c]++].animate([{transform:'translateY(-46px)',opacity:0},{transform:'translateY(3px)',opacity:1,offset:.75},{transform:'none',opacity:1}],{duration:volo,delay:i*passo,easing:'ease-in',fill:'backwards'})),t0=performance.now();let vivo=true;
+  const fine=scrutinio.fine=()=>{if(!vivo)return;vivo=false;scrutinio.fine=null;an.forEach(a=>a.cancel());testi.forEach((t,i)=>t.textContent=fini[i])};
+  const giro=()=>{if(!vivo)return;const q=Math.floor((performance.now()-t0-volo*.75)/passo)+1,n=[0,0,0];fila.slice(0,Math.max(0,q)).forEach(c=>n[c]++);if(q>fila.length+8){fine();return}testi.forEach((t,i)=>t.textContent=q>=fila.length?fini[i]:n[i]);requestAnimationFrame(giro)};giro();setTimeout(fine,fila.length*passo+volo+600)}
 function campo(R){
   const box=$('campo'),W=larga(box),st=W<560,g=conta(R),r=st?4.6:7.5,p=st?12.5:21,cw=W/3,per=Math.max(4,Math.floor((cw-(st?10:40))/p)),alt=Math.max(...Object.values(g).map(v=>Math.ceil(v.length/per)));
-  const T=st?62:78,H=T+alt*p+6,s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':Object.entries(g).map(([k,v])=>`${k=='nessuno'?'Nessuna maggioranza':B[k][0]}: ${v.length} simulazioni su 100`).join('; ')}),f=el('div',null,'g'),ora={W,n:{},p:{}},prima=PRIMA?.W==W&&!calmo.matches?PRIMA:null,voli=[];
+  const pr={csx:R.maggioranza.csx||0,nessuno:R.nessuna||0,cdx:R.maggioranza.cdx||0},T=st?62:78,H=T+alt*p+6,s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':Object.entries(g).map(([k,v])=>`${k=='nessuno'?'Nessuna maggioranza':B[k][0]}: ${cento(pr[k])}`).join('; ')}),f=el('div',null,'g'),ora={W,n:{},p:{}},nascita=!PRIMA&&!calmo.matches,prima=PRIMA?.W==W&&!calmo.matches?PRIMA:null,voli=[];
   // all'inizio, e a ogni cambio di ipotesi, si mostra l'esito piu' probabile; se il lettore ne ha scelto uno resta quello
   const ip=[S.sc,S.le,S.qu].join();S.tip=Object.fromEntries(Object.entries(g).map(([k,v])=>[k,v.length?tipica(v):null]));S.quanti=Object.fromEntries(Object.entries(g).map(([k,v])=>[k,v.length]));
   if(S.ip!=ip){S.ip=ip;const q={csx:R.maggioranza.csx||0,cdx:R.maggioranza.cdx||0,nessuno:R.nessuna||0},k=S.gr&&g[S.gr].length?S.gr:Object.keys(q).filter(k=>g[k].length).sort((a,b)=>q[b]-q[a])[0];S.cs=S.tip[k]}
-  Object.entries(g).forEach(([k,v],i)=>{const x0=i*cw+(i?st?6:20:0),n=sv('text',{x:x0,y:st?48:60,class:'cp'},v.length);ora.n[k]=v.length;ora.p[k]=[];
-    s.append(sv('text',{x:x0,y:14,class:'cz'},k=='nessuno'?(st?'Nessuno':'Nessuna maggioranza'):B[k][0]),n);if(prima)contaFino(n,prima.n[k],v.length);
+  Object.entries(g).forEach(([k,v],i)=>{const x0=i*cw+(i?st?6:20:0),n=sv('text',{x:x0,y:st?48:60,class:'cp'},cento(pr[k]));ora.n[k]=pr[k];ora.p[k]=[];
+    s.append(sv('text',{x:x0,y:14,class:'cz'},k=='nessuno'?(st?'Nessuno':'Nessuna maggioranza'):B[k][0]),n);if(prima)contaFino(n,prima.n[k],pr[k],600,cento);
     v.sort((a,b)=>(a.i-b.i)*(k=='cdx'?-1:1)).forEach((c,j)=>{const x=x0+r+j%per*p,y=T+r+Math.floor(j/per)*p,q=sv('circle',{cx:x,cy:y,r,fill:B[k][1],'data-i':c.i});ora.p[k].push([x,y]);
       q.addEventListener('pointermove',e=>{if(e.pointerType=='mouse')fumetto(f,e,[k=='nessuno'?'Nessuna maggioranza':`Maggioranza al ${B[k][0].toLowerCase()}`,`Camera: centrosinistra ${c[1]}, centrodestra ${c[0]}`,`Senato: centrosinistra ${c[3]}, centrodestra ${c[2]}`,'Clic per vedere il Parlamento'],null)});q.addEventListener('pointerleave',()=>via(f));
       q.addEventListener('click',()=>{S.gr=null;S.cs=c.i;parlamento();const b=$('aula').getBoundingClientRect();if(b.top>innerHeight*.55)$('aula').scrollIntoView({block:b.height<innerHeight*.8?'end':'start'})});s.append(q);voli.push([q,k,j,x,y])})});
   f.append(s);box.replaceChildren(f);
   // chi resta nella stessa colonna scivola al suo posto; chi e' in piu' in una colonna vola in quella che ne ha di meno
   if(prima){const liberi=Object.keys(g).flatMap(k=>prima.p[k].slice(g[k].length).map(q=>[k,...q]));voli.forEach(([q,k,j,x,y],i)=>{const a=j<prima.p[k].length?[k,...prima.p[k][j]]:liberi.shift();if(!a||(a[0]==k&&a[1]==x&&a[2]==y))return;q.animate?.([{transform:`translate(${a[1]-x}px,${a[2]-y}px)`,fill:B[a[0]][1]},{transform:'none',fill:B[k][1]}],{duration:650,delay:a[0]==k?0:Math.min(300,i*6),easing:'cubic-bezier(.4,.1,.2,1)',fill:'backwards'})})}
-  PRIMA=ora;parlamento();
+  PRIMA=ora;parlamento();scrutinio.fine?.();if(nascita)scrutinio();
   const a=g.cdx.length,b=g.csx.length,n=g.nessuno.length,primo=a>b?'centrodestra':'centrosinistra',altro=a>b?'centrosinistra':'centrodestra';
   $('csc').textContent=`${J.scenari.scenari[S.sc].nome} · ${S.le=='180-2026'?'legge in vigore':'senza premio'} · ${S.qu=='oggi'?'se si votasse oggi':'voto il '+lungo(dataDi(S.qu))}`;
   $('cat').textContent=n>=60?'Il risultato più probabile è un Parlamento senza maggioranza':Math.abs(a-b)<=6?'Testa a testa tra centrosinistra e centrodestra':Math.max(a,b)>=75?`Il ${primo} è nettamente avanti`:`Il ${primo} è avanti, ma il ${altro} può ancora vincere`;
   if(n<60&&Math.min(a,b)<=2&&Math.abs(a-b)>6)$('cat').textContent=`Solo il ${primo} può avere la maggioranza, ma non è certo`}
-const riassumi=R=>{const g=conta(R);return`Su 100 simulazioni, ${g.csx.length} danno la maggioranza in tutte e due le Camere al centrosinistra, ${g.cdx.length} al centrodestra e ${g.nessuno.length} a nessuno.`};
+const riassumi=R=>`Probabilità di avere la maggioranza in tutte e due le Camere: centrosinistra ${cento(R.maggioranza.csx||0)}, centrodestra ${cento(R.maggioranza.cdx||0)}, nessuno ${cento(R.nessuna||0)}.`;
 
 // ---------- il Parlamento di una simulazione ----------
 // da sinistra a destra: centrosinistra, liste fuori dalle due coalizioni, centrodestra. Cosi' chi supera la linea di mezzo ha la maggioranza
@@ -48,9 +57,12 @@ const FILA=['avs','m5s','pd','pe','iv','az','fn','fi','nm','sud-chiama-nord','le
 function blocchiAula(nomi,liste,sede,premio,quanti){                             // liste: seggi per partito, nell'ordine J.ordine; sede: eletti fuori dal riparto nazionale, per coalizione e poi gli altri
   const co=J.scenari.scenari[S.sc].coalizioni,out=[],gruppi=['csx',...nomi.filter(n=>n!='csx'&&n!='cdx'),'cdx'].filter(n=>nomi.includes(n));
   gruppi.forEach(c=>{const i=nomi.indexOf(c),p=FILA.filter(l=>co[c].includes(l)).map(l=>({k:l,nome:P[l][0],sigla:P[l][1],c:colore(l),n:liste[J.ordine.indexOf(l)]})),x=[{k:'premio',nome:'Premio di maggioranza',sigla:'Premio',c:colore(c),n:premio==i?quanti:0,tipo:'premio'},{k:'sede',nome:'Eletti all’estero, in Valle d’Aosta e in Trentino-Alto Adige',sigla:'Estero e autonomie',c:colore(c),n:sede[i],tipo:'sede'}];
-    out.push(...(c=='cdx'?[...x.reverse(),...p]:[...p,...x]));if(c=='csx')out.push({k:'altri',nome:'Autonomisti e liste degli italiani all’estero',sigla:'Altri',c:'#98a59e',n:sede.at(-1)})});return out}
+    out.push(...(c=='cdx'?[...x.reverse(),...p]:[...p,...x]).map(b=>({...b,g:c})));if(c=='csx')out.push({k:'altri',nome:'Autonomisti e liste degli italiani all’estero',sigla:'Altri',c:'#98a59e',n:sede.at(-1)})});return out}
+// vista per coalizioni: un colore solo per tutti i seggi di ognuna, premio ed eletti fuori dal riparto compresi
+const perCoalizioni=bl=>{const o=[];bl.forEach(b=>{const g=b.g||b.k,u=o.at(-1);if(u?.k==g)u.n+=b.n;else o.push(b.g?{k:g,nome:B[g][0],sigla:B[g][0],c:B[g][1],n:b.n}:{...b})});return o};
+function comandiVista(){document.querySelectorAll('.vis2').forEach(g=>gruppo(g,[['partiti','Per partito'],['coal','Per coalizione']],S.vista||'partiti',v=>{S.vista=v;comandiVista();parlamento();mostraProva()}))}
 function disegnaAule(a,b,nomi,r){                                                // r: {lc,ls,xc,xs,premio}
-  const L=J.legge[S.le],M=J.motore.seggi;return[[a,r.lc,r.xc,L.premio_camera,'camera','Camera'],[b,r.ls,r.xs,L.premio_senato,'senato','Senato']].map(([box,l,x,p,c,t])=>{const bl=blocchiAula(nomi,l,x,r.premio,p),co=J.scenari.scenari[S.sc].coalizioni,tot=k=>co[k].reduce((s,q)=>s+l[J.ordine.indexOf(q)],0)+x[nomi.indexOf(k)]+(r.premio==nomi.indexOf(k)?p:0),v={csx:tot('csx'),cdx:tot('cdx')};
+  const L=J.legge[S.le],M=J.motore.seggi;return[[a,r.lc,r.xc,L.premio_camera,'camera','Camera'],[b,r.ls,r.xs,L.premio_senato,'senato','Senato']].map(([box,l,x,p,c,t])=>{const bx=blocchiAula(nomi,l,x,r.premio,p),bl=S.vista=='coal'?perCoalizioni(bx):bx,co=J.scenari.scenari[S.sc].coalizioni,tot=k=>co[k].reduce((s,q)=>s+l[J.ordine.indexOf(q)],0)+x[nomi.indexOf(k)]+(r.premio==nomi.indexOf(k)?p:0),v={csx:tot('csx'),cdx:tot('cdx')};
     emiciclo($(box),{tot:M[c].totale,magg:M[c].maggioranza,blocchi:bl,titolo:t,testi:[{n:v.csx,c:colore('csx'),nome:'Centrosinistra'},{n:v.cdx,c:colore('cdx'),nome:'centrodestra'}]});return{...v,bl,t}})}
 const elencoSeggi=a=>a.map(x=>{const v={};x.bl.forEach(b=>v[b.sigla]=(v[b.sigla]||0)+b.n);return`${x.t}: ${Object.entries(v).filter(([,n])=>n).sort((p,q)=>q[1]-p[1]).map(([s,n])=>`${s} ${n}`).join(', ')}.`}).join(' ');
 function parlamento(){
@@ -60,7 +72,7 @@ function parlamento(){
   const volte=quanti(S.quanti[k],'simulazione','simulazioni')+' su 100';
   $('aut').textContent=S.tip[k]==S.cs?`${k=='nessuno'?'Se nessuno ha la maggioranza in tutte e due le Camere':`Se la maggioranza va al ${B[k][0].toLowerCase()}`}, il Parlamento tipico è questo. Succede in ${volte}.`:`Simulazione ${S.cs+1} su 100: ${k=='nessuno'?'nessuna coalizione ha la maggioranza in tutte e due le Camere':`maggioranza al ${B[k][0].toLowerCase()}`}${c[9]>=0?'':S.le=='180-2026'?' e il premio non scatta':''}.`;
   $('aur').value=S.cs;$('aur').setAttribute('aria-valuetext',$('aut').textContent);$('aum').disabled=S.cs==0;$('aup').disabled=S.cs==99;$('campo').querySelectorAll('circle').forEach(q=>q.classList.toggle('scelto',+q.dataset.i==S.cs))}
-function comandiAula(){document.querySelectorAll('.cam2').forEach(g=>{const a=g.nextElementSibling,m=v=>{a.classList.toggle('sen',v=='s');gruppo(g,[['c','Camera'],['s','Senato']],v,m)};m('c')});const v=n=>{S.gr=null;S.cs=Math.max(0,Math.min(99,n));parlamento()};$('aur').oninput=()=>v(+$('aur').value);$('aum').onclick=()=>v(S.cs-1);$('aup').onclick=()=>v(S.cs+1);$('auc').onclick=()=>{let n;do n=Math.floor(Math.random()*100);while(n==S.cs);v(n)};
+function comandiAula(){comandiVista();document.querySelectorAll('.cam2').forEach(g=>{const a=g.parentNode.querySelector('.aule'),m=v=>{a.classList.toggle('sen',v=='s');gruppo(g,[['c','Camera'],['s','Senato']],v,m)};m('c')});const v=n=>{S.gr=null;S.cs=Math.max(0,Math.min(99,n));parlamento()};$('aur').oninput=()=>v(+$('aur').value);$('aum').onclick=()=>v(S.cs-1);$('aup').onclick=()=>v(S.cs+1);$('auc').onclick=()=>{let n;do n=Math.floor(Math.random()*100);while(n==S.cs);v(n)};
   salva('im5','parlamento',()=>['Il Parlamento in una simulazione',`${$('aut').textContent} ${$('csc').textContent}. ${elencoSeggi(S.aula)}`,[['Camera (maggioranza 201)',$('auc1').querySelector('svg')],['Senato (maggioranza 101)',$('aus1').querySelector('svg')]]])}
 
 // quanto conta la data: la stessa ipotesi con un'altra data del voto. Senza questa riga, quando i numeri arrotondati coincidono, sembra che il comando non funzioni
@@ -162,46 +174,56 @@ function settimana(R){
 // ---------- «metti alla prova» ----------
 // i cursori spostano la stima di partenza di uno o piu' partiti. Il Parlamento «con esattamente questi voti» si calcola subito; le probabilita' le rifa' motore.js in un lavoratore a parte,
 // e si mostrano come previsione ufficiale + differenza, con gli stessi numeri a caso prima e dopo lo spostamento
-const PROVA={n:1500,lavora:null,occupato:false,coda:null,id:0,fatti:new Map()},MASSIMO=6;
+const PROVA={n:1500,lavora:null,occupato:false,coda:null,altre:[],visto:false,id:0,fatti:new Map()},MASSIMO=8;
 const chiaveProva=()=>`${S.sc}|${S.le}|${vq()}`,mosse=()=>Object.entries(S.mv).filter(([,d])=>d);
 const interi=v=>Motore.resti(v.map(x=>x*1e6),100)[0];
-function calcola(){
-  const k=chiaveProva(),d=Object.fromEntries(mosse()),id=k+JSON.stringify(d),R=J.risultati[k],vero=[R.maggioranza.cdx,R.maggioranza.csx,R.nessuna];
-  if(!mosse().length)return{v:vero,id};if(PROVA.fatti.has(id))return{v:PROVA.fatti.get(id).map((x,i)=>Math.max(0,vero[i]+x)),id};
+// il conto per gli spostamenti d: se manca lo chiede. Quello del lettore ha la precedenza, quelli degli errori passati aspettano il loro turno
+function calcola(d=Object.fromEntries(mosse()),dopo=false){
+  const k=chiaveProva(),id=k+JSON.stringify(d),R=J.risultati[k],vero=[R.maggioranza.cdx,R.maggioranza.csx,R.nessuna];
+  if(!Object.keys(d).length)return{v:vero,id};if(PROVA.fatti.has(id))return{v:PROVA.fatti.get(id).map((x,i)=>Math.max(0,vero[i]+x)),id};
   const L=J.ordine,m0=L.map(l=>J.partenza[l]),x={id,chiave:k,m0,m:Motore.sposta(m0,L,d),L,coalizioni:J.scenari.scenari[S.sc].coalizioni,regole:J.legge[S.le],giorni:J.giorni[vq()],n:PROVA.n};
-  if(PROVA.occupato)PROVA.coda=x;else manda(x);return{id}}
+  if(dopo){if(PROVA.adesso!=id&&!PROVA.altre.some(y=>y.id==id))PROVA.altre.push(x);if(!PROVA.occupato)manda(PROVA.altre.shift())}else if(PROVA.adesso==id);else if(PROVA.occupato)PROVA.coda=x;else manda(x);return{id}}
 function manda(x){
-  PROVA.occupato=true;const fatto=(id,d)=>{PROVA.occupato=false;PROVA.fatti.set(id,d);if(PROVA.coda){const c=PROVA.coda;PROVA.coda=null;if(!PROVA.fatti.has(c.id)){manda(c);return}}mostraProva()};
+  PROVA.occupato=true;PROVA.adesso=x.id;const fatto=(id,d)=>{PROVA.occupato=false;PROVA.adesso=null;PROVA.fatti.set(id,d);if(PROVA.coda){const c=PROVA.coda;PROVA.coda=null;if(!PROVA.fatti.has(c.id)){manda(c);return}}const p=chiaveProva();PROVA.altre=PROVA.altre.filter(y=>y.chiave==p&&!PROVA.fatti.has(y.id));if(PROVA.altre.length)manda(PROVA.altre.shift());mostraProva()};
   const qui=()=>setTimeout(()=>{const o={...x,n:400},v=Motore.esiti(Motore.corri(J.motore,o)),z=Motore.esiti(Motore.corri(J.motore,{...o,m:x.m0}));fatto(x.id,v.map((y,i)=>y-z[i]))},30);   // senza lavoratore: meno simulazioni, nella pagina
   if(PROVA.lavora===null)try{PROVA.lavora=new Worker(document.querySelector('script[src^="motore.js"]').src);PROVA.lavora.postMessage({M:J.motore})}catch{PROVA.lavora=false}
   if(!PROVA.lavora){qui();return}PROVA.lavora.onmessage=e=>fatto(e.data.id,e.data.d);PROVA.lavora.onerror=()=>{PROVA.lavora=false;qui()};PROVA.lavora.postMessage(x)}
 function mettiAllaProva(){
   const L=[...J.ordine].sort((a,b)=>J.partenza[b]-J.partenza[a]);
   if(!$('mpl').children.length){
-    $('mpl').append(...L.map(p=>{const r=el('div',null,'mpp'),i=el('input'),id='mp-'+p,l=el('label',null,'cl'),v=el('output');l.htmlFor=id;l.append(logo(P[p][0],colore(p)),el('span',P[p][1]));l.title=P[p][0];Object.assign(i,{type:'range',id,min:-MASSIMO,max:MASSIMO,step:.5,value:0});i.style.setProperty('--c',colore(p));v.htmlFor=id;
+    $('mpl').append(...L.map(p=>{const r=el('div',null,'mpp'),i=el('input'),id='mp-'+p,l=el('label',null,'cl'),v=el('output');l.htmlFor=id;l.append(logo(P[p][0],colore(p)),el('span',P[p][1]));l.title=P[p][0];Object.assign(i,{type:'range',id,min:-MASSIMO,max:MASSIMO,step:.1,value:0});i.style.setProperty('--c',colore(p));v.htmlFor=id;
       i.oninput=()=>{let d=+i.value;const altri=J.ordine.filter(q=>q!=p&&!S.mv[q]).length;                              // almeno due liste restano libere di cedere o prendere voti
         if(d&&altri<2)d=0;S.mv[p]=d;const m=Motore.sposta(J.ordine.map(l=>J.partenza[l]),J.ordine,Object.fromEntries(mosse()));if(m.some(x=>!(x>0)))S.mv[p]=0;mostraProva()};
       i.ondblclick=()=>{S.mv[p]=0;mostraProva()};r.append(l,i,v);return r}));
     const imposta=o=>{S.mv={...o};mostraProva()};
-    $('mpes').append(...J.simula.esempi.map(([p,a,d])=>{const b=el('button',`${P[p][1]} come nel ${a} (${seg(d)})`);b.type='button';b.dataset.es=JSON.stringify({[p]:d});b.onclick=()=>imposta({[p]:d});return b}),(()=>{const b=el('button','Ripristina');b.type='button';b.id='mpz';b.onclick=()=>imposta({});return b})());
+    $('mpes').append(...['2018','2022'].map(a=>{const b=el('button',null,'err');b.type='button';b.dataset.a=a;b.append(el('b','Come nel '+a),el('span'),el('i',null,'errb'),el('small'));b.onclick=()=>imposta(b.getAttribute('aria-pressed')=='true'?{}:erroreDi(a));return b}));
+    $('mpz').onclick=()=>imposta({});
+    if('IntersectionObserver' in window)new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();PROVA.visto=true;errori()}},{rootMargin:'300px'}).observe($('mpk'));else PROVA.visto=true;
     $('mpc2').onclick=async()=>{const u=linkProva(),t='Il mio scenario per le elezioni politiche';let m='Link copiato: chi lo apre vede questo scenario.';if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share({title:t,text:$('mpf').textContent,url:u});return}catch(e){if(e.name=='AbortError')return}}try{await navigator.clipboard.writeText(u)}catch{m='Copia a mano: '+u}$('mpe').textContent=m};
     salva('im6','il-mio-scenario',()=>['Il mio scenario',`${$('mpf').textContent} ${$('csc').textContent}. ${elencoSeggi(S.aulaProva)}`,[['Camera, se i voti fossero esattamente questi',$('mpc1').querySelector('svg')],['Senato',$('mps1').querySelector('svg')]]])}
   mostraProva()}
+// se si ripetessero gli sbagli del 2018 o del 2022, su tutte le liste insieme e alla stessa distanza dal voto (pubblica.py)
+const erroreDi=a=>Object.fromEntries(Object.entries(J.simula.errori[vq()][a].sposta).filter(([,d])=>d).map(([l,d])=>[l,Math.max(-MASSIMO,Math.min(MASSIMO,d))])),uguale=(a,b)=>J.ordine.every(l=>(a[l]||0)==(b[l]||0));
+function errori(){
+  $('mpes').querySelectorAll('.err').forEach(b=>{const a=b.dataset.a,x=J.simula.errori[vq()][a],d=erroreDi(a),su=Object.entries(x.allora).sort((p,q)=>Math.abs(q[1])-Math.abs(p[1])).slice(0,2),[,t,barra,n]=b.children;b.setAttribute('aria-pressed',uguale(d,S.mv));
+    t.textContent=su.map(([l,e])=>`${P[l][1]} ${num(Math.abs(e))} punti ${e>0?'sopra':'sotto'}`).join(', ')+' i sondaggi';if(!PROVA.visto)return;const{v}=calcola(d,true);b.classList.toggle('attende',!v);if(!v){n.textContent='Sto facendo le simulazioni…';return}
+    const q=interi([v[1],v[2],v[0]]);barra.replaceChildren(...['csx','nessuno','cdx'].map((k,i)=>{const s=el('i');s.style.background=B[k][1];s.style.flex=Math.max(.001,q[i]);return s}));n.textContent=`Centrosinistra ${q[0]}, nessuno ${q[1]}, centrodestra ${q[2]}`});
+  const o=J.simula.errori[vq()]['2018'].giorni;$('mpeg').textContent=o==16?'due settimane':o<45?o+' giorni':`${Math.round(o/30)} mesi`}
 const linkProva=()=>`${location.href.split('#')[0]}#prova~${S.sc}~${S.le}~${vq()}~${mosse().map(([p,d])=>p+':'+d).join(',')}`;
 function leggiLink(){
   let h='';try{h=decodeURIComponent(location.hash)}catch{}const x=h.match(/^#prova~([\w-]+)~([\w-]+)~(\w+)~([\w:.,-]*)$/);if(!x||!J.scenari.scenari[x[1]]||!J.legge[x[2]])return false;
-  S.sc=x[1];S.le=x[2];if(J.giorni[x[3]]!=null)S.qu=x[3];S.mv={};x[4].split(',').forEach(q=>{const[p,d]=q.split(':'),v=Math.round(2*d)/2;if(J.partenza[p]!=null&&v&&Math.abs(v)<=MASSIMO&&mosse().length<J.ordine.length-2)S.mv[p]=v});return true}
+  S.sc=x[1];S.le=x[2];if(J.giorni[x[3]]!=null)S.qu=x[3];S.mv={};x[4].split(',').forEach(q=>{const[p,d]=q.split(':'),v=Math.round(10*d)/10;if(J.partenza[p]!=null&&v&&Math.abs(v)<=MASSIMO&&mosse().length<J.ordine.length-2)S.mv[p]=v});return true}
 function mostraProva(){
   const L=J.ordine,m0=L.map(l=>J.partenza[l]),mv=mosse(),m=Motore.sposta(m0,L,Object.fromEntries(mv)),sce=J.scenari.scenari[S.sc].coalizioni,{v,id}=calcola(),vero=Object.values(conta(J.risultati[chiaveProva()])).map(x=>x.length);
   L.forEach((l,i)=>{const e=$('mp-'+l),d=S.mv[l]||0,o=e.nextSibling;e.value=d;e.setAttribute('aria-valuetext',`${P[l][0]}: ${num(m[i])}%${d?`, ${seg(d)} punti`:''}`);o.replaceChildren(num(m[i])+'%',...(d?[el('small',seg(d))]:[]));e.parentNode.classList.toggle('mosso',!!d)});
-  $('mpz').disabled=!mv.length;$('mpes').querySelectorAll('[data-es]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.es==JSON.stringify(Object.fromEntries(mv))));$('mpdt').textContent=lungo(dataDi(vq()));$('mpe').textContent='';
+  $('mpz').disabled=!mv.length;errori();const come=['2018','2022'].find(a=>mv.length&&uguale(erroreDi(a),S.mv));$('mpdt').textContent=lungo(dataDi(vq()));$('mpe').textContent='';
   const c=Motore.corri(J.motore,{m,L,coalizioni:sce,regole:J.legge[S.le],giorni:0,n:0}).casi[0];S.aulaProva=disegnaAule('mpc1','mps1',Object.keys(sce),c);
   $('mpr').classList.toggle('attende',!v);if(!v){if(PROVA.mostrato==null)return;$('mpf').textContent='Sto rifacendo le simulazioni…';return}
   const q=mv.length?interi([v[1],v[2],v[0]]):vero,K=[['csx','Centrosinistra'],['nessuno','Nessuno'],['cdx','Centrodestra']];PROVA.mostrato=id;
   if(!$('mpv').children.length){$('mpv').append(...K.map(([k,n])=>{const d=el('div');d.style.setProperty('--c',B[k][1]);d.append(el('span',n),el('b',String(vero[0])),el('small'));return d}));$('mpb').append(...K.map(([k])=>{const i=el('i');i.style.setProperty('--c',B[k][1]);return i}))}
   K.forEach((_,i)=>{const d=$('mpv').children[i],b=d.children[1];contaFino(b,+b.textContent||0,q[i],350);d.children[2].textContent=q[i]!=vero[i]?`(${vero[i]})`:'';$('mpb').children[i].style.flexGrow=Math.max(.001,q[i])});
   const e=mv.map(([l])=>`${P[l][1]} al ${num(m[L.indexOf(l)])}%`);
-  $('mpf').textContent=mv.length?`Con ${e.length>1?e.slice(0,-1).join(', ')+' e '+e.at(-1):e[0]}, il centrosinistra avrebbe la maggioranza in ${su(q[0])} su 100, il centrodestra in ${q[2]}, nessuno in ${q[1]}.`:'Per ora questi sono i numeri della previsione. Muovi un cursore per cambiarli.'}
+  $('mpf').textContent=mv.length?`${come?`Se i sondaggi sbagliassero come nel ${come}`:`Con ${e.length>1?e.slice(0,-1).join(', ')+' e '+e.at(-1):e[0]}`}, il centrosinistra avrebbe la maggioranza in ${su(q[0])} su 100, il centrodestra in ${q[2]}, nessuno in ${q[1]}.`:'Per ora questi sono i numeri della previsione. Muovi un cursore per cambiarli.'}
 
 // ---------- date e fatti ----------
 function fatti(){
@@ -228,7 +250,7 @@ async function via_(){
   if(F!='silenzio'){$('dso').addEventListener('toggle',()=>$('dso').open&&elenco());$('dis').addEventListener('toggle',()=>$('dis').open&&istituti());
     salva('im2','media-sondaggi',()=>['La media dei sondaggi',`Intenzioni di voto alle politiche, aggiornate al ${lungo(J.oggi)}.`,[['',$('med').querySelector('svg')]]]);
     salva('im3','ultimo-sondaggio',()=>[`Il sondaggio ${J.elenco[S.ul][1]} del ${lungo(J.elenco[S.ul][0])}`,$('uln').textContent,[['',$('ulg').querySelector('svg')]]])}
-  if(F=='attiva'){salva('im1','maggioranza',()=>['Chi avrà la maggioranza?',`${riassumi(ora())} ${$('csc').textContent}.`,[['',$('campo').querySelector('svg')]]]);
+  if(F=='attiva'){$('cri').onclick=scrutinio;salva('im1','maggioranza',()=>(scrutinio.fine?.(),['Chi avrà la maggioranza?',`${riassumi(ora())} ${$('csc').textContent}.`,[['',$('campo').querySelector('svg')]]]));
     salva('im4','andamento',()=>['Come è cambiata la previsione',$('andn').textContent,[['',$('andg').querySelector('svg')]]])}
   let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!=w){w=innerWidth;clearTimeout(via_.t);via_.t=setTimeout(()=>{PRIMA=null;tutto()},150)}});condividi(F=='attiva'?'Chi avrà la maggioranza nel prossimo Parlamento?':$('tit').textContent);if(scenario)$('mpc').scrollIntoView();else if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()}
 via_().catch(async e=>{console.error(e);if(await riparti(e))return;$('agg').textContent='I dati non si sono caricati. Prova a ricaricare la pagina.'});

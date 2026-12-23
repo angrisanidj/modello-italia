@@ -20,7 +20,13 @@ def main():
     # l'effetto dei partiti in ascesa: sondaggi, nostra stima e risultato in quattro casi, a 16 e a 150 giorni; e gli scarti da provare con «metti alla prova»
     er={(r['lista'],r['data'][:4],int(r['giorni'])):r for r in righe('errori_storici.csv')};casi=[('m5s','2013'),('m5s','2018'),('m5s','2022'),('fdi','2022')]
     prova['ascesa']=[dict(l=l,anno=a,**{f'g{g}':[float(er[l,a,g][k]) for k in('curva','media')] for g in(150,16)},v=float(er[l,a,16]['risultato'])) for l,a in casi]
-    prova['regole']=CF['regole'];prova['altri']=j('metodi.json');simula=dict(esempi=[[l,a,round(2*(float(er[l,a,150]['risultato'])-float(er[l,a,150]['media'])))/2] for l,a in(('m5s','2018'),('fdi','2022'))])
+    prova['regole']=CF['regole'];prova['altri']=j('metodi.json');simula=dict(errori={})
+    # «se si ripetesse l'errore del 2018 o del 2022»: per ogni data possibile, gli sbagli dei sondaggi su tutte le liste alla stessa distanza dal voto, sulle radici come in media.con_memoria.
+    # Si riparte dalla stima senza memoria: quella corretta contiene gia' una parte degli stessi errori. sposta = differenza dalla stima di partenza; allora = punti sbagliati quella volta
+    for k in V['giorni']:
+        g=vicine[k];simula['errori'][k]={}
+        for a in('2018','2022'):
+            q={l:er[l,a,g] for l in V['partenza'] if (l,a,g) in er};simula['errori'][k][a]=dict(giorni=g,sposta={l:round(max(.3,(V['senza_memoria'][l]**.5+float(r['risultato'])**.5-float(r['senza_memoria'])**.5)**2)-V['partenza'][l],1) for l,r in q.items()},allora={l:round(float(r['risultato'])-float(r['senza_memoria']),1) for l,r in q.items()})
     # quello che serve a motore.js per rifare il conto nel browser: gli stessi numeri usati da simula.py
     X=j('regioni.json');sp=j('speciali.json');motore=dict(regioni=dict(seggi=[L['regioni'][r] for r in L['regioni']],voti=X['voti'],rumore=X['rumore'],indici=[X['indici'].get(l,[1]*18) for l in V['ordine']],at=[X['aosta_trentino']['indici'].get(l,.7) for l in V['ordine']],voti_at=X['aosta_trentino']['voti']),
         speciali={k:sp[k] for k in('quote_2022','camera','senato','estero_camera','estero_senato')},errori=[TA['a'],TA['b'],TA['legame'],TA['gradi']],blocchi=BLOCCO,seggi=L['seggi'],rumori=[SENATO,RUMORE_COLLEGIO]);assert list(L['regioni'])==X['regioni']
