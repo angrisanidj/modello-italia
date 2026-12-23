@@ -133,12 +133,25 @@
     "v": "bb02c398",
     "dal": 2018,
     "al": 2022,
-    "oggi": true,
+    "oggi": false,
     "autore": "Lega per Salvini Premier",
     "licenza": "pubblico dominio",
     "licenza_url": "",
     "pagina": "https://commons.wikimedia.org/wiki/File:LpSP_Political_Logo.png",
     "libero": true
+   },
+   {
+    "file": "lega-italia-federale-2026-m.webp",
+    "v": "071fa8d2",
+    "dal": 2027,
+    "al": 2027,
+    "oggi": true,
+    "autore": "autore non indicato",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "",
+    "libero": false,
+    "nota": "presentato al congresso di ottobre 2026"
    }
   ],
   "Noi Moderati": [

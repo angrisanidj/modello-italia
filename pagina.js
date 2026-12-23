@@ -104,9 +104,20 @@ function previsione(){
   const forc=(id,campo,max,riga,passo)=>forchette($(id),K.filter(k=>R.coalizioni[k][campo]&&k!='altri').map(k=>{const v=R.coalizioni[k][campo];return{nome:B[k]?.[0]=='Movimento 5 Stelle'?'M5S':B[k]?.[0]=='Futuro Nazionale'?'Futuro Naz.':blocco(k),c:colore(k),min90:v[1],max90:v[2],mediana:v[0],fumetto:[blocco(k),`in media ${num(v[0],campo=='voti'?1:0)}`,`nove volte su dieci: da ${num(v[1],campo=='voti'?1:0)} a ${num(v[2],campo=='voti'?1:0)}`]}}),{min:0,max,riga,passo});
   forc('cv','voti',60,S.le=='180-2026'?42:null,20);forc('cc','camera',250,201,50);forc('cs','senato',125,101,25);
   const w=R.senza_premio_perche;$('perche').textContent=(S.le=='180-2026'&&w?`Quando il premio non scatta i motivi più frequenti sono due: nessuna coalizione arriva al 42% (${num(w.sotto42,0)} simulazioni su 100) oppure le due Camere hanno un primo classificato diverso (${num(w.divise,0)} su 100). La linea tratteggiata indica la soglia del premio nel primo grafico, la maggioranza negli altri due.`:'La linea tratteggiata indica la maggioranza.');
-  const t=$('par');t.replaceChildren();const f=(v,d)=>{const s=el('span',num(v[0],d)+' ');s.append(el('small',`(${num(v[1],d)}–${num(v[2],d)})`));return s};
-  tabella(t,['Lista','Voti %','Camera','Senato','Entra'],Object.entries(R.liste).sort((a,b)=>b[1].voti[0]-a[1].voti[0]).map(([k,v])=>[conLogo(k),f(v.voti,1),f(v.camera,0),f(v.senato,0),pct(v.entra)]),'t1');
+  const f=(v,d)=>{const s=el('span',num(v[0],d)+' ');s.append(el('small',`(${num(v[1],d)}–${num(v[2],d)})`));return s};
+  perCoalizione($('par'),['Lista','Voti %','Camera','Senato','Entra'],Object.entries(R.liste).sort((a,b)=>b[1].voti[0]-a[1].voti[0]).map(([k,v])=>[k,[f(v.voti,1),f(v.camera,0),f(v.senato,0),pct(v.entra)]]),c=>[f(R.coalizioni[c].voti,1)]);ultimoMese();
   const x=$('lex');x.replaceChildren();tabella(x,['Maggioranza in 100 simulazioni','Campo Largo','Nessuno','Centrodestra'],[['180-2026','Con il premio (legge in vigore)'],['senza-premio','Senza premio']].map(([l,n])=>{const q=J.risultati[`${S.sc}|${l}|${S.qu}`].maggioranza,z=J.risultati[`${S.sc}|${l}|${S.qu}`].nessuna;return[n,pct(q.csx).replace('%',''),pct(z).replace('%',''),pct(q.cdx).replace('%','')]}))}
+// una tabella di partiti divisa per coalizione, secondo l'ipotesi sulle alleanze scelta nella pagina: chi cambia l'ipotesi, anche dall'elenco sopra la tabella, vede i
+// partiti spostarsi da un gruppo all'altro. L'ordine dei gruppi e' lo stesso delle pastiglie sotto l'emiciclo. voci: [[partito, celle]]; totale(c): le prime celle della coalizione
+function perCoalizione(box,testa,voci,totale){
+  const co=J.scenari.scenari[S.sc].coalizioni,due=['csx','cdx'],G=[...due.map(c=>[c,B[c][0],voci.filter(([k])=>co[c].includes(k))]),['fuori','Fuori dalle due coalizioni',voci.filter(([k])=>!due.some(c=>co[c].includes(k)))]].filter(g=>g[2].length);
+  let l=box.querySelector('.alle');const att=faseVoto(J.calendario)=='attiva';if(!l&&att){l=el('label',null,'alle');const s=el('select');l.append(el('span','Coalizioni secondo l’ipotesi'),s);scelta(s,Object.entries(J.scenari.scenari).map(([k,v])=>[k,v.nome]),S.sc);s.onchange=()=>{const y=box.getBoundingClientRect().top;S.sc=s.value;previsione();scrollBy({top:box.getBoundingClientRect().top-y,behavior:'instant'})};box.append(l)}
+  if(l)l.querySelector('select').value=S.sc;box.querySelector('.w')?.remove();
+  const t=el('table',null,'tco'),h=el('tr'),a=el('thead');testa.forEach(x=>{const q=el('th',x);q.scope='col';h.append(q)});a.append(h);t.append(a);
+  G.forEach(([c,n,v])=>{const b=el('tbody'),r=el('tr',null,'gco'),q=el('th'),s=el('span');q.scope='rowgroup';b.style.setProperty('--c',c=='fuori'?'#98a59e':colore(c));s.append(el('i'),n);q.append(s);r.append(q);const T=c=='fuori'?[]:totale(c);if(!T.length)q.colSpan=testa.length;
+    T.forEach((x,i)=>{const d=el('td');d.append(x);r.append(d)});for(let i=T.length;T.length&&i<testa.length-1;i++)r.append(el('td'));b.append(r);
+    v.forEach(([k,celle])=>{const r=el('tr'),q=el('th');q.scope='row';q.append(conLogo(k));r.append(q,...celle.map(x=>{const d=el('td');d.append(x);return d}));b.append(r)});t.append(b)});
+  const w=el('div',null,'w');w.append(t);box.append(w)}
 // i comandi stanno sotto il titolo e, quando escono dallo schermo, in un riquadro del menu: li disegna la stessa funzione
 function comandi(box,largo){
   const cambia=(k,v)=>{S[k]=v;if(k=='qu')S.pg=null;previsione()},LE=[['180-2026','In vigore'],['senza-premio','Senza premio']],QU=[...Object.keys(J.giorni),'oggi'].map(k=>[k,k=='oggi'&&!largo?'Oggi':nomeData(k)]);
@@ -125,8 +136,13 @@ function media(){
   gruppo($('per'),[['3','Tre mesi'],['12','Un anno'],['0','Dal 2025']],S.per,k=>{S.per=k;media()});
   const D=J.serie.date,da=S.per=='0'?0:Math.max(0,D.length-1-Math.round(+S.per*4.35)),ids=Object.keys(J.serie.partiti).filter(p=>J.serie.partiti[p].at(-1)>=3||p=='iv');
   linee($('med'),D.slice(da),Object.fromEntries(ids.map(p=>[p,J.serie.partiti[p].slice(da)])),NOMI,{evidenzia:true,punti:J.elenco.flatMap(e=>ids.filter(p=>e[4][p]!=null).map(p=>({d:e[0],c:p,v:e[4][p]}))),max:35});
-  const i=D.length-1,k=i-4,box=$('var');$('vn').textContent=`La media di oggi e la differenza, in punti, rispetto al ${lungo(D[k])}. Sotto il mezzo punto la variazione può essere casuale.`;box.replaceChildren();
-  tabella(box,['Lista','Media di oggi','Un mese prima','Differenza'],Object.entries(J.medie).sort((a,b)=>b[1]-a[1]).map(([p,v])=>{const q=J.serie.partiti[p]?.[k],d=q==null?null:scarto(v,q),z=d==null?'–':seg(d),e=el(Math.abs(d)>=.5?'b':'span',z);return[conLogo(p),num(v)+'%',q==null?'–':num(q)+'%',e]}))}
+  if(faseVoto(J.calendario)!='attiva')ultimoMese();                       // dopo il voto la previsione non c'e' piu': la tabella si riempie da qui
+}
+function ultimoMese(){
+  const D=J.serie.date,k=D.length-5,co=J.scenari.scenari[S.sc].coalizioni,prima=p=>J.serie.partiti[p]?.[k],
+    celle=(v,q)=>{const d=q==null?null:scarto(v,q);return[num(v)+'%',q==null?'–':num(q)+'%',el(Math.abs(d)>=.5?'b':'span',d==null?'–':seg(d))]},somma=(c,f)=>co[c].filter(p=>J.medie[p]!=null).reduce((s,p)=>s+(f(p)??0),0);
+  $('vn').textContent=`La media di oggi e la differenza, in punti, rispetto al ${lungo(D[k])}. Sotto il mezzo punto la variazione può essere casuale. Il totale di una coalizione somma i sondaggi dei suoi partiti: può differire di un decimo o due da quello delle cifre arrotondate.`;
+  perCoalizione($('var'),['Lista','Oggi','Un mese fa','Differenza'],Object.entries(J.medie).sort((a,b)=>b[1]-a[1]).map(([p,v])=>[p,celle(v,prima(p))]),c=>celle(somma(c,p=>J.medie[p]),somma(c,prima)))}
 function elenco(){
   const I=[...new Set(J.elenco.map(e=>e[1]))].sort((a,b)=>a.localeCompare(b,'it'));if(!$('fi').options.length){scelta($('fi'),[['','Tutti gli istituti'],...I.map(x=>[x,x])],'');$('fi').onchange=()=>{S.n=20;elenco()};$('altri').onclick=()=>{S.n+=40;elenco()}}
   const v=J.elenco.filter(e=>!$('fi').value||e[1]==$('fi').value),ids=['fdi','pd','m5s','fi','lega','avs','fn','az','iv','pe','nm'],b=$('elenco');b.replaceChildren();$('fn').textContent=`${mil(v.length)} sondaggi, dal più recente.`;

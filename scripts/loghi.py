@@ -13,7 +13,7 @@ R=Path(__file__).resolve().parent.parent;C=R/'cache'/'loghi';OUT=R/'immagini'/'l
 T=[('Movimento 5 Stelle','MoVimento 5 Stelle logo.png',2013,2013,0),('Movimento 5 Stelle','Five Star Movement.svg',2018,2018,0),('Movimento 5 Stelle','M5S logo 2050.svg',2022,2022,1),
 ('Partito Democratico','PartitoDemocratico logo.png',2008,2018,1),('Partito Democratico','Partito Democratico 2022.png',2022,2022,0),
 ('Forza Italia','Forza Italia - Electoral logo (Italy, 1994).svg',1994,1994,0),('Forza Italia','Forza Italia - Electoral logo (Italy, 1996).svg',1996,1996,0),('Forza Italia','Forza Italia - logo (Italy, 1993-2009).svg',2001,2006,0),('Forza Italia','FI circle.jpg',2018,2018,1),('Forza Italia','Forza Italia 2022 electoral logo.png',2022,2022,0),
-('Lega','LpSP Political Logo.png',2018,2022,1),('Noi Moderati','Noi Moderati - logo (Italy, 2024).svg',0,0,1),('Noi con l’Italia / Noi Moderati','Logo Noi con l\'Italia.svg',2018,2018,0),
+('Lega','LpSP Political Logo.png',2018,2022,0),('Noi Moderati','Noi Moderati - logo (Italy, 2024).svg',0,0,1),('Noi con l’Italia / Noi Moderati','Logo Noi con l\'Italia.svg',2018,2018,0),
 ('Azione','Azionelogo2022.jpg',0,0,1),('+Europa','Più Europa con Emma Bonino.png',2018,2022,1),
 ('Democrazia Cristiana','Democrazia Cristiana - Logo elettorale.svg',1948,1963,0),('Democrazia Cristiana','DC Party Logo (1968-1992).svg',1968,1992,0),
 ('Fronte Democratico Popolare','FDP-Fronte Democratico Popolare logo (1947-1948).svg',1948,1948,0),('Unità Socialista','Unita Socialista.jpg',1948,1948,0),('Blocco Nazionale','Blocco Nazionale.jpg',1948,1948,0),
@@ -46,7 +46,7 @@ T=[('Movimento 5 Stelle','MoVimento 5 Stelle logo.png',2013,2013,0),('Movimento 
 ('La Sinistra l’Arcobaleno','en:SINISTRA ARCOBALENO.jpg',2008,2008,0),('La Destra','it:La Destra.PNG',2008,2008,0),('Movimento per l’Autonomia','it:Movimento per le Autonomie.jpg',2008,2008,0),
 ('Sinistra Ecologia Libertà','it:Sinistra Ecologia Libertà.svg',2013,2013,0),('Rivoluzione Civile','it:Rivoluzione Civile.svg',2013,2013,0),('Fare per Fermare il Declino','it:Logo Fare per fermare il declino.png',2013,2013,0)]
 # simboli forniti da Daniele, in immagini/loghi/originali: di questi non conosciamo un file su Commons o Wikipedia
-PROPRI=[('Partito Nazionale Monarchico','stella-e-corona.png',1948,1958),('Monarchici (PDIUM)','stella-e-corona.png',1963,1968),('Lista Pannella','lista-pannella-sgarbi-1996.png',1996,1996),('CCD-CDU','ccd-cdu-1996.png',1996,1996),('Il Girasole','il-girasole-2001.png',2001,2001)]
+PROPRI=[('Lega','lega-italia-federale-2026.png',2027,2027,1,'presentato al congresso di ottobre 2026'),('Partito Nazionale Monarchico','stella-e-corona.png',1948,1958),('Monarchici (PDIUM)','stella-e-corona.png',1963,1968),('Lista Pannella','lista-pannella-sgarbi-1996.png',1996,1996),('CCD-CDU','ccd-cdu-1996.png',1996,1996),('Il Girasole','il-girasole-2001.png',2001,2001)]
 # contrassegni ufficiali visti nell'archivio storico delle elezioni del Ministero dell'Interno (elezionistorico.interno.gov.it), abbinati alle liste per numero di voti; ritagliati in originali/ministero
 MINISTERO=[('Südtiroler Volkspartei', 'sudtiroler-volkspartei-1948.png', 1948, 1948), ('Südtiroler Volkspartei', 'sudtiroler-volkspartei-1953.png', 1953, 1992), ('Südtiroler Volkspartei', 'sudtiroler-volkspartei-1994.png', 1994, 1994),
     ('Südtiroler Volkspartei', 'sudtiroler-volkspartei-2001.png', 2001, 2001), ('Südtiroler Volkspartei', 'sudtiroler-volkspartei-2006.png', 2006, 2006), ('Südtiroler Volkspartei', 'sudtiroler-volkspartei-2008.png', 2008, 2008),
@@ -129,12 +129,12 @@ def main():
         tondo(Image.open(io.BytesIO(p.read_bytes())),n in PIENI).save(OUT/f,'WEBP',quality=88,method=6);file[n]=(f,hashlib.sha256((OUT/f).read_bytes()).hexdigest()[:8])
     for l,n,dal,al,oggi,*nota in T:
         i=I[n];L.setdefault(l,[]).append(dict(file=file[n][0],v=file[n][1],dal=dal,al=al,oggi=bool(oggi),autore=i['autore'],licenza=i['licenza'],licenza_url=i['licenza_url'],pagina=i['pagina'],libero=i['libero'],**({'nota':nota[0]} if nota else {})))
-    for l,n,dal,al in PROPRI:
+    for l,n,dal,al,*x in PROPRI:                                    # in fondo, se servono: 1 se e' il simbolo di oggi, nota
         f=n[:-4]+'-m.webp';im=Image.open(OUT/'originali'/n).convert('RGBA')
         if max(im.getpixel((0,0))[:3])>60 or im.getpixel((0,0))[3]<40:im=tondo(im,False)                    # fondo chiaro: come gli altri; con gli angoli neri si ritaglia il cerchio
         else:im=im.crop((2,2,im.width-2,im.height-2));m=Image.new('L',(im.width*4,im.height*4),0);ImageDraw.Draw(m).ellipse((4,4,m.width-5,m.height-5),fill=255);im.putalpha(m.resize(im.size,Image.LANCZOS))
         im.resize((LATO,LATO),Image.LANCZOS).save(OUT/f,'WEBP',quality=88,method=6);v=hashlib.sha256((OUT/f).read_bytes()).hexdigest()[:8];file[f]=(f,v)
-        L.setdefault(l,[]).append(dict(file=f,v=v,dal=dal,al=al,oggi=False,autore='autore non indicato',licenza='marchio del partito',licenza_url='',pagina='',libero=False))
+        L.setdefault(l,[]).append(dict(file=f,v=v,dal=dal,al=al,oggi=bool(x and x[0]),autore='autore non indicato',licenza='marchio del partito',licenza_url='',pagina='',libero=False,**({'nota':x[1]} if len(x)>1 else {})))
     for l,n,dal,al in MINISTERO:
         f='min-'+n[:-4]+'.webp';Image.open(OUT/'originali'/'ministero'/n).resize((LATO,LATO),Image.LANCZOS).save(OUT/f,'WEBP',quality=88,method=6);v=hashlib.sha256((OUT/f).read_bytes()).hexdigest()[:8];file[f]=(f,v)
         assert not any(x['dal']<=al and dal<=x['al'] for x in L.get(l,[])),(l,dal)
