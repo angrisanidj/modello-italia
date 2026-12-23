@@ -235,14 +235,31 @@ function pulsanteCopia(b,testo,fare){
 // ---------- sezioni che si aprono ----------
 // sul telefono le sezioni segnate con «piega» partono chiuse: si vede il titolo e un tocco le apre
 document.querySelectorAll('section.piega').forEach(s=>{const h=s.querySelector('h2');if(!h)return;const b=el('button',h.textContent,'pieg');b.type='button';h.dataset.menu=h.textContent;const m=v=>{s.classList.toggle('chiusa',!v);b.setAttribute('aria-expanded',v)};b.onclick=()=>{if(matchMedia('(max-width:700px)').matches)m(s.classList.contains('chiusa'))};s.apri=()=>m(true);h.replaceChildren(b);m(false)});
+// un collegamento a una sezione chiusa la apre
+document.addEventListener('click',e=>{const h=e.target.closest?.('a[href^="#"]')?.getAttribute('href');if(h?.length>1)document.getElementById(h.slice(1))?.closest('.chiusa')?.apri?.()});
+// ---------- schede ----------
+// piu' contenuti nello stesso riquadro, uno alla volta. voci: [[id del pannello, titolo, funzione che lo ridisegna]]: un grafico disegnato mentre e' nascosto non conosce la sua larghezza
+function schede(id,voci){
+  const b=$(id);voci=voci.filter(([k])=>$(k));if(!b||!voci.length)return;b.setAttribute('role','tablist');b.setAttribute('aria-label',b.closest('section')?.querySelector('h2')?.textContent||'Schede');
+  const apri=(i,su)=>{voci.forEach(([k],j)=>{const t=b.children[j];$(k).hidden=j!=i;t.setAttribute('aria-selected',j==i);t.tabIndex=j==i?0:-1});if(su){voci[i][2]?.();b.children[i].focus({preventScroll:true})}};
+  b.replaceChildren(...voci.map(([k,n],i)=>{const t=el('button',n),p=$(k);t.type='button';t.id=k+'-t';t.setAttribute('role','tab');t.setAttribute('aria-controls',k);p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',t.id);t.onclick=()=>apri(i,true);return t}));
+  b.onkeydown=e=>{const i=[...b.children].indexOf(document.activeElement),n=voci.length,k={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];if(i>=0&&k!=null){e.preventDefault();apri(k,true)}};apri(0)}
 // ---------- menu in alto ----------
 // le pagine sono scritte nell'HTML; qui si aggiungono l'elenco delle sezioni (dai titoli della pagina) e il ritorno al punto da cui si era partiti
 (()=>{const m=$('menu');if(!m)return;const b=$('mse'),p=$('mpan'),casa=[...m.querySelectorAll('a')].filter(a=>a.getAttribute('href')=='./');
   const qui=location.pathname.replace(/index\.html$/,'').endsWith('/'),dalla=!qui&&document.referrer&&new URL(document.referrer,location.href).origin==location.origin&&/\/(index\.html)?$/.test(new URL(document.referrer).pathname);
   casa.forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;if(qui){e.preventDefault();scrollTo({top:0})}else if(dalla&&history.length>1){e.preventDefault();history.back()}}));
   const chiudi=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+  // le sezioni della pagina, dai titoli; quella che si sta leggendo e' l'ultima passata sotto il menu
+  const sezioni=()=>[...document.querySelectorAll('main h1[data-menu],main h2')].filter(h=>h.offsetParent&&(h.id=='altre-t'||!h.closest('nav,details'))),qui_=S=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)return S.at(-1);let o=S[0];S.forEach(h=>{if((h.closest('.card')&&!h.closest('section:not(.card)')?h.closest('.card'):h).getBoundingClientRect().top<=140)o=h});return o},
+    voce=(h,dopo)=>{const a=el('a',h.dataset.menu||h.textContent);a.href='#';a.onclick=e=>{e.preventDefault();dopo?.();h.closest('.chiusa')?.apri?.();(h.closest('section,.card')||h).scrollIntoView();h.tabIndex=-1;h.focus({preventScroll:true})};return a},
+    muovi=()=>{const a=el('button','Animazioni','muovi'),v=el('b');a.type='button';const m=()=>{v.textContent=calmo.matches?'spente':'accese';a.setAttribute('aria-pressed',!calmo.matches);a.style.cssText='background:none;color:var(--fg)'};a.append(v);m();a.onclick=()=>{calmo.cambia();m()};return a};
   b.onclick=()=>{if(!p.hidden){chiudi();return}
-    const S=[...document.querySelectorAll('main h2')].filter(h=>h.offsetParent&&!h.closest('nav,details')),y=scrollY+140;let ora=null;S.forEach(h=>{if(h.getBoundingClientRect().top+scrollY<=y)ora=h});
-    p.replaceChildren(...S.map(h=>{const a=el('a',h.dataset.menu||h.textContent);a.href='#';if(h==ora)a.setAttribute('aria-current','true');a.onclick=e=>{e.preventDefault();chiudi();h.closest('.chiusa')?.apri?.();(h.closest('section,.card')||h).scrollIntoView();h.tabIndex=-1;h.focus({preventScroll:true})};return a}),(()=>{const a=el('button','Animazioni','muovi'),v=el('b');a.type='button';const m=()=>{v.textContent=calmo.matches?'spente':'accese';a.setAttribute('aria-pressed',!calmo.matches);a.style.cssText='background:none;color:var(--fg)'};a.append(v);m();a.onclick=()=>{calmo.cambia();m()};return a})());p.hidden=false;b.setAttribute('aria-expanded','true');window.chiudiIpotesi?.()};
+    const S=sezioni(),ora=qui_(S);p.replaceChildren(...S.map(h=>{const a=voce(h,chiudi);if(h==ora)a.setAttribute('aria-current','true');return a}),muovi());p.hidden=false;b.setAttribute('aria-expanded','true');window.chiudiIpotesi?.()};
+  // sul computer l'indice sta sempre a sinistra, al posto del pulsante «Sezioni» (comune.css, #indice): segue la lettura e si aggiorna quando una parte compare o sparisce
+  const ind=el('nav');ind.id='indice';ind.setAttribute('aria-label','Indice della pagina');const li=el('div');ind.append(el('p','In questa pagina'),li,muovi());m.after(ind);document.body.classList.add('conindice');let H=[],giro=0;
+  const segna=()=>{const o=qui_(H);[...li.children].forEach((a,i)=>{if(H[i]==o){if(!a.hasAttribute('aria-current')){a.setAttribute('aria-current','true');if(li.scrollHeight>li.clientHeight)li.scrollTop=a.offsetTop-li.clientHeight/2}}else a.removeAttribute('aria-current')})},
+    aggiorna=()=>{giro=0;if(!ind.offsetParent&&getComputedStyle(ind).display=='none')return;const N=sezioni();if(N.length!=H.length||N.some((h,i)=>h!=H[i]||li.children[i].textContent!=(h.dataset.menu||h.textContent))){H=N;li.replaceChildren(...H.map(h=>voce(h)));ind.classList.toggle('poche',H.length<2)}segna()},poi=()=>{giro||=requestAnimationFrame(aggiorna)};
+  addEventListener('scroll',poi,{passive:true});addEventListener('resize',poi);if('ResizeObserver' in window)new ResizeObserver(poi).observe(document.querySelector('main'));poi();
   document.addEventListener('pointerdown',e=>{if(!m.contains(e.target))chiudi()});m.addEventListener('keydown',e=>{if(e.key=='Escape'){chiudi();b.focus()}});window.chiudiSezioni=chiudi;
   const su=()=>m.classList.toggle('su',scrollY>8);addEventListener('scroll',su,{passive:true});su()})();

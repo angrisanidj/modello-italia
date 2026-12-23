@@ -126,6 +126,14 @@ def griglia(S,dt_,m,L,leggi,t,R,risultati,ex):
                     v=np.array([vero+(np.array(q[s,k,l,d][le])-z if d else 0) for d in PASSI]).clip(0,100);o[l]=(100*v/v.sum(1,keepdims=True)).round(1).tolist()
                 out[f'{s}|{le}|{k}']=o
     return out
+# ---------- se cadesse l'obbligo di raccogliere tante firme ----------
+# e' una delle questioni davanti alla Corte costituzionale: con piu' liste minori sulla scheda, quelle che non seguiamo una per una prenderebbero qualche voto in piu',
+# tolto a tutti in proporzione, e il 42% del premio sarebbe piu' lontano. Quanti voti in piu' e' un'ipotesi: un punto. Stessi numeri a caso della previsione
+MINORI=1
+def con_minori(x):
+    s,sc,quando,m,L,leggi,t,g,R,n=x;nomi,o=corri(m*(1-MINORI/m.sum()),L,sc,leggi,t,g,R,n);z={}
+    for k in leggi:r=riassunto(nomi,L,o[k]);z[f'{s}|{k}|{quando}']=[r['maggioranza']['cdx'],r['maggioranza']['csx'],r['nessuna']]
+    return z
 def dati(oggi):
     P=M.carica(D/'sondaggi.csv');cur=M.di_oggi(P,oggi.toordinal());L=[l for l in M.PARTITI if l in cur];P=[p for p in P if p['pub']<=oggi.toordinal()]
     t=J('taratura.json')['memoria'];b=np.array([M.partenza(cur[l],[(p,p['y'][l]) for p in P if l in p['y']],oggi.toordinal()) for l in L]);m=M.nelle_aree([M.con_memoria(x,list(t.get(l,{}).values())) for l,x in zip(L,b)],b,[M.area(l,AREA.get(l)) for l in L]);return P,L,m,{l:float(cur[l].media(oggi.toordinal())[0][0]) for l in L},b
@@ -145,7 +153,9 @@ def principale(oggi,n):
     quando=[*giorni.items(),('oggi',0)];lav=[(s,sc,q,m,L,leggi,t,g,R,n) for s,sc in S['scenari'].items() for q,g in quando]
     with F.ProcessPoolExecutor(min(8,os.cpu_count() or 2)) as ex:
         for x in ex.map(lavoro,lav):out['risultati'].update(x)
+        minori={k:v for x in ex.map(con_minori,lav) for k,v in x.items()}
         out['prova']=dict(passi=PASSI,griglia=griglia(S['scenari'],list(giorni.items()),m,L,leggi,t,R,out['risultati'],ex))
+    out['minori']=dict(piu=MINORI,risultati=minori)
     for s in S['scenari']:
         for k in giorni:r=out['risultati'][f'{s}|{G.L["attiva"]}|{k}'];print(f"{s:9} {k:9} maggioranza {r['maggioranza']} nessuna {r['nessuna']}",{c:(v.get('voti'),v['camera'],v['senato']) for c,v in r['coalizioni'].items() if c in('cdx','csx')})
     (D/'previsione.json').write_text(json.dumps(out,ensure_ascii=False,separators=(',',':')),encoding='utf-8')

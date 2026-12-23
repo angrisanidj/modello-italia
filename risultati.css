@@ -35,3 +35,5 @@ html{scroll-padding-top:calc(var(--mh) + 76px)}.modi{margin:4px 0 14px;align-ite
 @media(hover:hover){.st>div[role=button]:hover i{filter:brightness(1.1)}.st .stl button:hover{background:color-mix(in srgb,var(--c) 18%,transparent);border-color:var(--c)}}
 @media(max-width:560px){.st>.stx{padding:12px}.stl{grid-template-columns:minmax(0,1fr)}}
 .rnome{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--acc)}
+/* con l'indice a sinistra i diciannove anni stanno ancora su una riga */
+@media(min-width:1180px) and (max-width:1420px){.conindice .anni{gap:3px}.conindice .anni button{padding:6px 4px;font-size:14px;min-width:0}}

@@ -27,3 +27,4 @@ body.fermo{overflow:hidden}#qsch{width:100%;height:100dvh;max-width:none;max-hei
 .qpodio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 22px;text-align:center}.qpodio>div{display:grid;justify-items:center;gap:2px;align-content:start}.qpodio b{font:600 34px/1.1 var(--serif);margin-top:8px}.qan{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:radial-gradient(var(--card) 0 61%,#0000 62%),conic-gradient(var(--c) calc(var(--p)*1%),var(--trk) 0)}.qan .lg{width:62px;height:62px;margin:0}
 @media(max-width:560px){.qan{width:82px;height:82px}.qan .lg{width:48px;height:48px}.qpodio{gap:8px;font-size:15px}.qpodio b{font-size:28px}#qris .testa{flex-wrap:wrap}}
 #qgioco>.es{margin-bottom:0}#qinizia,#qelenco{font-weight:600}#qdom[hidden]+#qris{margin-top:16px}
+@media(min-width:1180px){.conindice #qbarra{left:calc(50% + 115px)}}

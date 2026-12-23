@@ -11,6 +11,7 @@ Camera, art. 83 d.P.R. 361/1957:
 Senato, art. 16-bis d.lgs. 533/1993: soglie nazionali, seggi divisi regione per regione (154 con il premio, 189 senza), tetto di 113: i seggi in piu' si
 tolgono dove il vincitore li ha presi con i resti piu' piccoli, poi dove e' piu' debole, e vanno al miglior resto non usato tra gli altri (1-ter).
 Il premio (70 e 35) c'e' solo se la stessa coalizione e' prima in tutte e due le Camere con almeno il 42% in tutte e due.
+Un premio di un'altra misura (premio-dimezzato, un esempio nostro) dichiara in "premio_regioni" quanti seggi toglie a ogni regione al Senato: quelli di oggi in proporzione, con i resti piu' alti.
 Non sono simulati i collegi plurinominali: decidono CHI viene eletto e dove, non quanti seggi ha ogni lista.
 
 Lavora su molti casi insieme: ogni riga dei voti e' un'elezione (vera o simulata)."""
@@ -74,7 +75,7 @@ def assegna(VC,VR,coal,R,at_c=None,at_s=None,TC=None,TS=None,ATC=None,ATS=None):
     kc=sciolte(CC,PC,coal,R)
     for c in np.flatnonzero(kc.any(1)):camera[c],sc[c]=a_mano(VC[c],cif[c],kc[c],coal,int(S[c]),0 if not premio[c] else int(a[c]),bool(oltre[c]),R,at_c[c])
     # --- Senato
-    ks=sciolte(CS,PS,coal,R,(100*VR/np.maximum(VR.sum(2),1)[:,:,None]).max(1));PSR=PREMIO*(R['premio_senato']/35.);ss=np.zeros((n,len(REGIONI),g),int);re=np.zeros(ss.shape);pi=np.zeros(ss.shape,bool)
+    ks=sciolte(CS,PS,coal,R,(100*VR/np.maximum(VR.sum(2),1)[:,:,None]).max(1));PSR=np.array(R.get('premio_regioni',PREMIO));assert PSR.sum()==R['premio_senato'];ss=np.zeros((n,len(REGIONI),g),int);re=np.zeros(ss.shape);pi=np.zeros(ss.shape,bool)
     CR=np.stack([VR[:,:,coal==k].sum(2) for k in range(g)],2)*okS[:,None,:]
     if ks.any():                                                                 # le liste di coalizioni sciolte diventano gruppi in piu', in fondo
         CR=np.concatenate([CR,VR*ks[:,None,:]],2);ss,re,pi=z(CR.shape,int),z(CR.shape),z(CR.shape,bool)

@@ -42,7 +42,7 @@ const Motore=(()=>{
     else camera=dentro(sc,VC.map((v,i)=>c.li[i]?v:0),coal,g);
     // Senato, regione per regione
     const ks=sciolte(s.C,PS,coal,g,R,PR),sole=ks.some(Boolean),CR=VR.map(r=>{const x=Array(g).fill(0);r.forEach((v,i)=>{if(s.ok[coal[i]])x[coal[i]]+=v});return sole?[...x,...r.map((v,i)=>ks[i]?v:0)]:x}),ss=[],re=[],pi=[];
-    CR.forEach((x,k)=>{const[n,r,p]=resti(x,premio?M.regioni.seggi[k][0]-M.regioni.seggi[k][1]*(R.premio_senato/35):M.regioni.seggi[k][0]);ss.push(n);re.push(r);pi.push(p)});
+    CR.forEach((x,k)=>{const[n,r,p]=resti(x,premio?M.regioni.seggi[k][0]-(R.premio_regioni?R.premio_regioni[k]:M.regioni.seggi[k][1]):M.regioni.seggi[k][0]);ss.push(n);re.push(r);pi.push(p)});
     if(premio){const t=ss.reduce((x,r)=>x+r[a],0)+atS[a]+R.premio_senato-R.tetto_senato;if(t>0)togli(ss,re,pi,CR,tr,a,t)}
     const senato=Array(L).fill(0);ss.forEach((r,k)=>{dentro(r.slice(0,g),VR[k].map((v,i)=>s.li[i]?v:0),coal,g).forEach((n,i)=>senato[i]+=n);if(sole)for(let i=0;i<L;i++)senato[i]+=r[g+i]});
     return{camera,senato,premio:premio?a:-1,quotaC:c.C,quotaS:s.C}}
