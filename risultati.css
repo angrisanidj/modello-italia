@@ -1,8 +1,8 @@
 /* solo pagina dei risultati storici */
 .scelta{position:sticky;top:calc(var(--mh) - 1px);z-index:5;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin:22px -20px 0;padding:10px 20px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.anni{flex:1;gap:5px}.anni button{flex:none;padding:4px 8px;min-height:34px;font-size:14px}
+.anni{flex:1;gap:4px}.anni button{flex:none;padding:4px 6px;min-height:34px;font-size:13.5px}
 html{scroll-padding-top:calc(var(--mh) + 76px)}.modi{margin:4px 0 14px;align-items:flex-end}.modi .gr{margin-top:4px}.f.modi select{margin-top:4px}
-.cerca{position:relative;max-width:360px;margin:0 0 14px}.cerca label{display:block;margin-bottom:4px}.cerca input{width:100%}
+.cerca{position:relative;max-width:360px;margin:0 0 14px}.azm{display:flex;flex-wrap:wrap;gap:8px}#gioca{border-color:var(--acc);color:var(--acc)}#gioca[aria-pressed=true]{color:var(--bg)}.cerca label{display:block;margin-bottom:4px}.cerca input{width:100%}
 .rcom{position:absolute;z-index:4;left:0;right:0;top:100%;display:flex;flex-direction:column;background:var(--su);border:1px solid var(--line2);border-radius:4px;box-shadow:0 8px 24px #000a}.rcom:empty{display:none}.rcom button{border:0;border-radius:0;justify-content:flex-start;font-weight:400;text-align:left;min-height:42px}
 .tela{position:relative;background:#0a1812;border-radius:4px;overflow:hidden}.tela canvas{display:block;width:100%;cursor:pointer}.tela.presa canvas{cursor:grabbing}
 .zoom{position:absolute;z-index:2;right:10px;top:10px;display:flex;gap:6px}.zoom button{background:color-mix(in srgb,var(--bg) 86%,transparent);min-width:42px;min-height:42px;justify-content:center}
@@ -15,3 +15,11 @@ html{scroll-padding-top:calc(var(--mh) + 76px)}.modi{margin:4px 0 14px;align-ite
 @media(max-width:700px){.porte{grid-template-columns:minmax(0,1fr);gap:0}}
 @media(max-width:560px){.st .lun{display:none}.scelta{margin:18px -14px 0;padding:8px 14px}.anni{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.anni::-webkit-scrollbar{display:none}.anni button{min-height:40px;padding:6px 10px}#cam{width:100%}#cam button{flex:1;justify-content:center}.br{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;grid-auto-flow:dense}.br .t{grid-column:1/-1;height:9px;margin-bottom:8px}.br>span{grid-row:auto}.st i{font-size:12px;padding:0 4px}.modi button{padding:6px 9px;font-size:14px}}
 @media(max-width:560px){#btutte{font-size:14px}}
+.modi label select{display:block}#velo{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.annone{position:absolute;left:18px;bottom:10px;font:600 clamp(34px,7vw,64px)/1 var(--serif);color:var(--fg);opacity:.85;pointer-events:none;letter-spacing:-.02em;text-shadow:0 2px 12px #000}.annone.destra{left:auto;right:18px}
+.taglio{position:absolute;z-index:1;top:0;bottom:0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none}.taglio::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 8px #000}.taglio i{position:absolute;left:2px;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:#fff;color:#0a1812;display:grid;place-items:center;font:700 13px/1 var(--sans);box-shadow:0 2px 12px #000a}.taglio:focus-visible{outline:none}.taglio:focus-visible i{outline:3px solid var(--acc);outline-offset:2px}
+.leg.orizz b{flex:0 0 46px;font-family:var(--serif);font-size:17px}.doppia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 36px}.doppia .br{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;grid-auto-flow:dense}.doppia .br .t{grid-column:1/-1;height:9px;margin-bottom:6px}.vst{margin-top:14px}
+.g text.sc{fill:#0a1812;font-weight:600}.tcom td,.tcom th{text-align:left!important}.fine{align-items:center;margin-top:14px}.st{position:relative}
+@media(max-width:560px){.doppia{grid-template-columns:minmax(0,1fr)}.leg.orizz{gap:4px 14px;font-size:13.5px}.zoom button{min-width:38px;min-height:38px}#bcom .g text{font-size:12px}.tcom td{white-space:normal}.azm>#gioca{min-height:40px;border-radius:99px;font-size:15px}}
+#fuori{position:absolute;left:-9999px;top:0;width:900px}#bcom .leg{margin:12px 0}
+@media(max-width:560px){html{scroll-padding-top:calc(var(--mh) + 112px)}}
