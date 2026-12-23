@@ -87,8 +87,8 @@ function emiciclo(box,{tot,magg,blocchi,testi,titolo}){
   // sotto, una pastiglia per partito, divise per coalizione: le pastiglie di ogni gruppo sommano al suo totale. Tra parentesi i seggi del premio
   const somma=v=>v.reduce((s,x)=>s+x.n,0),insieme=gruppi.filter(u=>u.insieme),soli=gruppi.filter(u=>!u.insieme);
   const riquadro=(nome,c,us)=>{const bl=blocchi.filter(b=>b.n&&us.some(u=>u.k==(b.g||b.k))),d=el('div'),h=el('p'),v=el('div',null,'chips'),voci=[],pr=somma(bl.filter(b=>b.tipo=='premio'));d.style.setProperty('--c',c);
-    bl.forEach(b=>{let x=voci.find(y=>y.k==b.k);if(!x)voci.push(x={...b,n:0,p:0});x.n+=b.n;if(b.tipo=='premio')x.p+=b.n});voci.sort((x,y)=>(x.tipo=='sede')-(y.tipo=='sede')||y.n-x.n);
-    h.append(el('b',nome),` ${quanti(somma(bl),'seggio','seggi')}${pr?`, di cui ${pr} dal premio (tra parentesi)`:''}`);v.append(...voci.map(x=>tasto(x,{k:x.k,g:x.g||x.k},x.tipo=='sede'?'sede':'',x.c,x.sigla||x.nome,x.n,x.p)));d.append(h,v);return d};
+    bl.forEach(b=>{let x=voci.find(y=>y.k==b.k);if(!x)voci.push(x={...b,n:0,p:0});x.n+=b.n;if(b.tipo=='premio')x.p+=b.n});voci.sort((x,y)=>(x.tipo=='sede')-(y.tipo=='sede')||(x.k=='premio')-(y.k=='premio')||y.n-x.n);
+    h.append(el('b',nome),` ${quanti(somma(bl),'seggio','seggi')}${pr?`, di cui ${pr} dal premio${voci.some(x=>x.p&&x.k!='premio')?' (tra parentesi, ipotesi)':''}`:''}`);v.append(...voci.map(x=>tasto(x,{k:x.k,g:x.g||x.k},x.tipo=='sede'?'sede':x.k=='premio'?'premio':'',x.c,x.sigla||x.nome,x.n,x.k!='premio'&&x.p)));d.append(h,v);return d};
   g.l.replaceChildren(...insieme.map(u=>riquadro(u.nome,u.c,[u])),...(soli.length?[riquadro('Fuori dalle due coalizioni','#98a59e',soli)]:[]));attenua(null)}
 function linee(box,date,serie,nomi,{max,min=0,dec=1,punti,scelti,cambia,evidenzia}={}){
   const W=larga(box),H=W<500?360:300,L=W<500?30:34,R=W<500?100:112,T=10,B=26,tutti=Object.keys(serie),ids=tutti.filter(c=>!scelti||scelti.has(c)),t=date.map(d=>+new Date(d+'T12:00'));
