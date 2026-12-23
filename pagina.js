@@ -34,12 +34,12 @@ function scrutinio(){
   const giro=()=>{if(!vivo)return;const q=Math.floor((performance.now()-t0-volo*.75)/passo)+1,n=[0,0,0];fila.slice(0,Math.max(0,q)).forEach(c=>n[c]++);if(q>fila.length+8){fine();return}testi.forEach((t,i)=>t.textContent=q>=fila.length?fini[i]:n[i]);requestAnimationFrame(giro)};giro();setTimeout(fine,fila.length*passo+volo+600)}
 function campo(R){
   const box=$('campo'),W=larga(box),st=W<560,g=conta(R),r=st?4.6:7.5,p=st?12.5:21,cw=W/3,per=Math.max(4,Math.floor((cw-(st?10:40))/p)),alt=Math.max(...Object.values(g).map(v=>Math.ceil(v.length/per)));
-  const pr={csx:R.maggioranza.csx||0,nessuno:R.nessuna||0,cdx:R.maggioranza.cdx||0},T=st?62:78,H=T+alt*p+6,s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':Object.entries(g).map(([k,v])=>`${k=='nessuno'?'Nessuna maggioranza':B[k][0]}: ${cento(pr[k])}`).join('; ')}),f=el('div',null,'g'),ora={W,n:{},p:{}},nascita=!PRIMA&&!calmo.matches,prima=PRIMA?.W==W&&!calmo.matches?PRIMA:null,voli=[];
+  const pr={csx:R.maggioranza.csx||0,nessuno:R.nessuna||0,cdx:R.maggioranza.cdx||0},T=st?82:102,H=T+alt*p+6,s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Probabilità di avere la maggioranza. '+Object.entries(g).map(([k,v])=>`${k=='nessuno'?'Nessuna maggioranza':B[k][0]}: ${cento(pr[k])}`).join('; ')}),f=el('div',null,'g'),ora={W,n:{},p:{}},nascita=!PRIMA&&!calmo.matches,prima=PRIMA?.W==W&&!calmo.matches?PRIMA:null,voli=[];
   // all'inizio, e a ogni cambio di ipotesi, si mostra l'esito piu' probabile; se il lettore ne ha scelto uno resta quello
   const ip=[S.sc,S.le,S.qu].join();S.tip=Object.fromEntries(Object.entries(g).map(([k,v])=>[k,v.length?tipica(v):null]));S.quanti=Object.fromEntries(Object.entries(g).map(([k,v])=>[k,v.length]));
   if(S.ip!=ip){S.ip=ip;const q={csx:R.maggioranza.csx||0,cdx:R.maggioranza.cdx||0,nessuno:R.nessuna||0},k=S.gr&&g[S.gr].length?S.gr:Object.keys(q).filter(k=>g[k].length).sort((a,b)=>q[b]-q[a])[0];S.cs=S.tip[k]}
   Object.entries(g).forEach(([k,v],i)=>{const x0=i*cw+(i?st?6:20:0),n=sv('text',{x:x0,y:st?48:60,class:'cp'},cento(pr[k]));ora.n[k]=pr[k];ora.p[k]=[];
-    s.append(sv('text',{x:x0,y:14,class:'cz'},k=='nessuno'?(st?'Nessuno':'Nessuna maggioranza'):B[k][0]),n);if(prima)contaFino(n,prima.n[k],pr[k],600,cento);
+    s.append(sv('text',{x:x0,y:14,class:'cz'},k=='nessuno'?(st?'Nessuno':'Nessuna maggioranza'):B[k][0]),n,sv('text',{x:x0,y:st?67:83,class:'cq'},'di probabilità'));if(prima)contaFino(n,prima.n[k],pr[k],600,cento);
     v.sort((a,b)=>(a.i-b.i)*(k=='cdx'?-1:1)).forEach((c,j)=>{const x=x0+r+j%per*p,y=T+r+Math.floor(j/per)*p,q=sv('circle',{cx:x,cy:y,r,fill:B[k][1],'data-i':c.i});ora.p[k].push([x,y]);
       q.addEventListener('pointermove',e=>{if(e.pointerType=='mouse')fumetto(f,e,[k=='nessuno'?'Nessuna maggioranza':`Maggioranza al ${inFrase(k)}`,`Camera: Campo Largo ${c[1]}, centrodestra ${c[0]}`,`Senato: Campo Largo ${c[3]}, centrodestra ${c[2]}`,'Clic per vedere il Parlamento'],null)});q.addEventListener('pointerleave',()=>via(f));
       q.addEventListener('click',()=>{S.gr=null;S.cs=c.i;parlamento();const b=$('aula').getBoundingClientRect();if(b.top>innerHeight*.55)$('aula').scrollIntoView({block:b.height<innerHeight*.8?'end':'start'})});s.append(q);voli.push([q,k,j,x,y])})});
@@ -49,9 +49,10 @@ function campo(R){
   PRIMA=ora;parlamento();scrutinio.fine?.();if(nascita)scrutinio();
   const a=g.cdx.length,b=g.csx.length,n=g.nessuno.length,primo=a>b?'centrodestra':'Campo Largo',altro=a>b?'Campo Largo':'centrodestra';
   $('csc').textContent=`${J.scenari.scenari[S.sc].nome} · ${S.le=='180-2026'?'legge in vigore':'senza premio'} · ${S.qu=='oggi'?'se si votasse oggi':'voto il '+lungo(dataDi(S.qu))}`;
+  const vo=k=>`<b>${cento(R.coalizioni[k].voti[0])}</b>`;$('cvo').innerHTML=`<span>I voti previsti sono invece</span> <span>Campo Largo ${vo('csx')}</span> <span>Centrodestra ${vo('cdx')}</span>`+(['csx','cdx'].every(k=>Math.abs(R.coalizioni[k].voti[0]-(R.maggioranza[k]||0))<3)?' <span>I due numeri si somigliano per caso: misurano cose diverse.</span>':'');
   $('cat').textContent=n>=60?'Il risultato più probabile è un Parlamento senza maggioranza':Math.abs(a-b)<=6?'Testa a testa tra Campo Largo e centrodestra':Math.max(a,b)>=75?`Il ${primo} è nettamente avanti`:`Il ${primo} è avanti, ma il ${altro} può ancora vincere`;
   if(n<60&&Math.min(a,b)<=2&&Math.abs(a-b)>6)$('cat').textContent=`Solo il ${primo} può avere la maggioranza, ma non è certo`}
-const riassumi=R=>`Probabilità di avere la maggioranza in tutte e due le Camere: Campo Largo ${cento(R.maggioranza.csx||0)}, centrodestra ${cento(R.maggioranza.cdx||0)}, nessuno ${cento(R.nessuna||0)}.`;
+const riassumi=R=>`Probabilità di avere la maggioranza in tutte e due le Camere: Campo Largo ${cento(R.maggioranza.csx||0)}, centrodestra ${cento(R.maggioranza.cdx||0)}, nessuno ${cento(R.nessuna||0)}. Voti previsti: Campo Largo ${cento(R.coalizioni.csx.voti[0])}, centrodestra ${cento(R.coalizioni.cdx.voti[0])}.`;
 
 // ---------- il Parlamento di una simulazione ----------
 // da sinistra a destra: Campo Largo, liste fuori dalle due coalizioni, centrodestra. Cosi' chi supera la linea di mezzo ha la maggioranza
