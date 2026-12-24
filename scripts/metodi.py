@@ -13,7 +13,7 @@ OGGI='oggi'
 METODI=[(OGGI,'La regola usata fino al 24 dicembre 2026'),
     ('ist30','L’ultimo sondaggio di ogni istituto, tutti con lo stesso peso'),
     ('qualita','Lo stesso, dando più peso agli istituti che in passato hanno sbagliato meno'),
-    ('casa','Lo stesso, togliendo a ogni istituto la sua pendenza passata verso un’area'),
+    ('casa','Lo stesso, togliendo a ogni istituto la sua tendenza passata a favorire un’area'),
     ('mediana','Il valore centrale tra gli ultimi sondaggi degli istituti'),
     ('mix','La media di quattro modi diversi di leggere i sondaggi'),
     ('lontano','Dare più peso alla media di lungo periodo quando il voto è lontano'),

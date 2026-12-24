@@ -7,7 +7,7 @@
  "scenari": {
   "base": {"nome": "Alleanze di oggi", "testo": "Centrodestra senza Futuro Nazionale; Campo Largo con PD, M5S, AVS, Italia Viva e +Europa; Azione e Futuro Nazionale da soli.",
    "coalizioni": {"cdx": ["fdi", "lega", "fi", "nm", "sud-chiama-nord"], "csx": ["pd", "m5s", "avs", "iv", "pe"], "az": ["az"], "fn": ["fn"]}},
-  "fn-cdx": {"nome": "Vannacci con il centrodestra", "testo": "Futuro Nazionale entra nella coalizione di governo. Il resto non cambia.",
+  "fn-cdx": {"nome": "Vannacci con il centrodestra", "testo": "Futuro Nazionale, il partito di Roberto Vannacci, entra nel centrodestra. Il resto non cambia.",
    "coalizioni": {"cdx": ["fdi", "lega", "fi", "nm", "sud-chiama-nord", "fn"], "csx": ["pd", "m5s", "avs", "iv", "pe"], "az": ["az"]}},
   "m5s-solo": {"nome": "M5S fuori dal Campo Largo", "testo": "Il Movimento 5 Stelle corre da solo, come nel 2022. Il resto non cambia.",
    "coalizioni": {"cdx": ["fdi", "lega", "fi", "nm", "sud-chiama-nord"], "csx": ["pd", "avs", "iv", "pe"], "m5s": ["m5s"], "az": ["az"], "fn": ["fn"]}},

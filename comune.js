@@ -23,6 +23,7 @@ const num=(x,d=1)=>Number(x).toLocaleString('it-IT',{minimumFractionDigits:d,max
 const gm=(d,o={day:'numeric',month:'short'})=>new Date(d+'T12:00').toLocaleDateString('it-IT',o).replace(/^1 /,'1º '),lungo=d=>gm(d,{day:'numeric',month:'long',year:'numeric'});
 const pre=(p,d)=>/^(8|11) /.test(d)?({al:"all’",dal:"dall’",Dal:"Dall’",del:"dell’",il:"l’"})[p]+d:p+' '+d;        // al 7, all'8
 const pct=x=>x<1?'<1%':x>99?'>99%':Math.round(x)+'%';
+const conPerc=(p,x,d=1)=>{const t=num(x,d)+'%',i=/^(1|8|11|8\d)[,%]/.test(t)?0:/^0/.test(t)?1:2;return{il:['l’','lo ','il '],al:['all’','allo ','al ']}[p][i]+t};
 const larga=box=>Math.max(260,Math.min(1080,box.clientWidth||880));
 function tabella(box,testa,righe,classe){
   const t=el('table',null,classe),h=el('tr');testa.forEach(x=>h.append(el('th',x)));const a=el('thead');a.append(h);
@@ -88,7 +89,7 @@ function emiciclo(box,{tot,magg,blocchi,testi,titolo}){
   const somma=v=>v.reduce((s,x)=>s+x.n,0),insieme=gruppi.filter(u=>u.insieme),soli=gruppi.filter(u=>!u.insieme);
   const riquadro=(nome,c,us)=>{const bl=blocchi.filter(b=>b.n&&us.some(u=>u.k==(b.g||b.k))),d=el('div'),h=el('p'),v=el('div',null,'chips'),voci=[],pr=somma(bl.filter(b=>b.tipo=='premio'));d.style.setProperty('--c',c);
     bl.forEach(b=>{let x=voci.find(y=>y.k==b.k);if(!x)voci.push(x={...b,n:0,p:0});x.n+=b.n;if(b.tipo=='premio')x.p+=b.n});voci.sort((x,y)=>(x.tipo=='sede')-(y.tipo=='sede')||(x.k=='premio')-(y.k=='premio')||y.n-x.n);
-    h.append(el('b',nome),` ${quanti(somma(bl),'seggio','seggi')}${pr?`, di cui ${pr} dal premio${voci.some(x=>x.p&&x.k!='premio')?' (tra parentesi, ipotesi)':''}`:''}`);v.append(...voci.map(x=>tasto(x,{k:x.k,g:x.g||x.k},x.tipo=='sede'?'sede':x.k=='premio'?'premio':'',x.c,x.sigla||x.nome,x.n,x.k!='premio'&&x.p)));d.append(h,v);return d};
+    h.append(el('b',nome),` ${quanti(somma(bl),'seggio','seggi')}${pr?`, di cui ${pr} dal premio${voci.some(x=>x.p&&x.k!='premio')?' (tra parentesi, una nostra ipotesi)':''}`:''}`);v.append(...voci.map(x=>tasto(x,{k:x.k,g:x.g||x.k},x.tipo=='sede'?'sede':x.k=='premio'?'premio':'',x.c,x.sigla||x.nome,x.n,x.k!='premio'&&x.p)));d.append(h,v);return d};
   g.l.replaceChildren(...insieme.map(u=>riquadro(u.nome,u.c,[u])),...(soli.length?[riquadro('Fuori dalle due coalizioni','#98a59e',soli)]:[]));attenua(null)}
 function linee(box,date,serie,nomi,{max,min=0,dec=1,punti,scelti,cambia,evidenzia}={}){
   const W=larga(box),H=W<500?360:300,L=W<500?30:34,R=W<500?100:112,T=10,B=26,tutti=Object.keys(serie),ids=tutti.filter(c=>!scelti||scelti.has(c)),t=date.map(d=>+new Date(d+'T12:00'));
@@ -130,8 +131,8 @@ function linee(box,date,serie,nomi,{max,min=0,dec=1,punti,scelti,cambia,evidenzi
 function forchette(box,righe,{min=0,max,riga,passo=10,segno,L=112,valori}={}){
   let H=0;const alte=righe.map((r,i)=>{const p=r.titolo?i?32:24:r.sotto?26:34,y=H;H+=p;return[y,p]});H+=26;
   const W=larga(box),R=valori?50:16;max??=Math.ceil(Math.max(...righe.map(r=>r.max90))/10)*10;
-  const x=v=>L+(v-min)/(max-min)*(W-L-R),s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Forchette di previsione. I valori sono nella tabella.'}),g=el('div',null,'g');
-  for(let v=min;v<=max;v+=passo)s.append(sv('line',{x1:x(v),x2:x(v),y1:0,y2:H-22,stroke:'var(--line)'}),sv('text',{x:x(v),y:H-6,'text-anchor':'middle'},(segno&&v>0?'+':'')+v));
+  const x=v=>L+(v-min)/(max-min)*(W-L-R),s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':righe.filter(r=>!r.titolo).map(r=>(r.fumetto||[r.nome]).filter(Boolean).join(', ')).join('; ')}),g=el('div',null,'g');
+  for(let v=min;v<=max;v+=passo)s.append(sv('line',{x1:x(v),x2:x(v),y1:0,y2:H-22,stroke:'var(--line)'}),sv('text',{x:x(v),y:H-6,'text-anchor':'middle'},(segno&&v>0?'+':'')+String(v).replace('-','−')));
   if(riga!=null)s.append(sv('line',{x1:x(riga),x2:x(riga),y1:0,y2:H-22,stroke:'var(--mut)','stroke-width':1.5,'stroke-dasharray':'6 4'}));
   const dis=sv('g',{}),sopra=sv('g',{});s.append(dis,sopra);
   righe.forEach((r,i)=>{
@@ -158,7 +159,7 @@ function risultatoFinale(box,J){
   const R=J.risultati[`${J.scenari.base}|180-2026|${Object.keys(J.giorni)[0]}`],c=R.coalizioni,q=[R.maggioranza.csx||0,R.maggioranza.cdx||0,R.nessuna||0],L=Object.entries(R.liste).filter(([,v])=>v.voti[0]>=1).sort((a,b)=>b[1].voti[0]-a[1].voti[0]),v=k=>`${num(c[k].voti[0])}% (tra ${num(c[k].voti[1],0)} e ${num(c[k].voti[2],0)})`;
   const chi=q[2]>Math.max(q[0],q[1])?'L’esito più probabile è un Parlamento senza maggioranza':Math.abs(q[0]-q[1])<=6?'Sulla maggioranza è un testa a testa':`La maggioranza più probabile è quella del ${q[0]>q[1]?'Campo Largo':'centrodestra'}`,g=el('div');
   const V=votiPrevisti(R);
-  box.replaceChildren(el('p',`${V.testa?`Campo Largo e centrodestra sono quasi alla pari, circa ${V.testa} dei voti a testa${V.piu?`, con il ${V.piu} avanti di meno di un decimo di punto`:''}`:`Campo Largo al ${v('csx')}, centrodestra al ${v('cdx')}`}. ${chi}: su 100 simulazioni ${su100(q[0])} al Campo Largo, ${su100(q[1])} al centrodestra, ${su100(q[2])} a nessuno.`),g,el('p',`È la nostra previsione per il voto del ${lungo(J.calendario.voto)}, non la media dei sondaggi. Il punto è il valore centrale; il risultato vero dovrebbe cadere dentro la linea colorata circa nove volte su dieci. Il tratteggio è la soglia del 3%.`,'m'));
+  box.replaceChildren(el('p',`${V.testa?`Campo Largo e centrodestra sono quasi alla pari, circa il ${V.testa} dei voti a testa${V.piu?`, con il ${V.piu} avanti di meno di un decimo di punto`:''}`:`Campo Largo al ${v('csx')}, centrodestra al ${v('cdx')}`}. ${chi}: su 100 simulazioni ${su100(q[0])} al Campo Largo, ${su100(q[1])} al centrodestra, ${su100(q[2])} a nessuno.`),g,el('p',`È la nostra previsione per il voto ${pre('del',lungo(J.calendario.voto))}, non la media dei sondaggi. Il punto è il valore centrale; il risultato vero dovrebbe cadere dentro la linea colorata circa nove volte su dieci. Il tratteggio è la soglia del 3%.`,'m'));
   forchette(g,L.map(([k,x])=>({nome:P[k][1],c:colore(k),mediana:x.voti[0],min90:x.voti[1],max90:x.voti[2],fumetto:[P[k][0],`al centro ${num(x.voti[0])}%`,`nove volte su dieci: da ${num(x.voti[1])} a ${num(x.voti[2])}%`]})),{min:0,max:Math.ceil(Math.max(...L.map(([,x])=>x.voti[2]))/10)*10,riga:3})}
 
 // ---------- date e caricamento ----------
@@ -231,7 +232,7 @@ const puoCopiare=!!(window.ClipboardItem&&navigator.clipboard?.write&&isSecureCo
 function pulsanteCopia(b,testo,fare){
   if(!puoCopiare)return;let c=b._copia;
   if(!c){c=el('button',testo);c.type='button';c.className=b.className;conIcona(c,'copia');const w=el('span',null,'azioni');b.before(w);w.append(b,c);b._copia=c}
-  c.onclick=async()=>{c.disabled=true;let m='Copiata';try{await navigator.clipboard.write([new ClipboardItem({'image/png':fare()})])}catch(e){console.error(e);m='Non riuscito'}
+  c.onclick=async()=>{c.disabled=true;let m='Copiata';try{await navigator.clipboard.write([new ClipboardItem({'image/png':fare()})])}catch(e){console.error(e);m='Non riuscita'}
     mostraEsito(c,m);c.disabled=false}}
 
 // ---------- sezioni che si aprono ----------
