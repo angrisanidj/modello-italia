@@ -17,8 +17,8 @@ T95=(0,38.19,7.65,4.86,3.96,3.53,3.29,3.13,3.02,2.93,2.87,2.82,2.78,2.75,2.72,2.
 METODI=dict(stima='La nostra stima, senza la correzione per il voto',curva='La nostra media, da sola',ultimi='Media semplice degli ultimi cinque sondaggi',ferma='Metà e metà, senza seguire il movimento')
 VARIANTI=dict(ufficiale='Previsione ufficiale',senza='Senza la correzione per gli errori passati',libera='Con la correzione che sposta anche le coalizioni',ultimi='Media semplice degli ultimi cinque sondaggi',onda='Con una spinta ai partiti in crescita',governo='Con il recupero di chi governa',cinque='La regola usata fino al 24 dicembre 2026')
 # quando il metodo ufficiale cambia si cambia METODO: il pannello rifa' da solo le parti ricostruite (nuovo_metodo) e lascia com'erano quelle pubblicate allora. CAMBI finisce nella pagina
-METODO='2026-12-24'
-CAMBI=[dict(data='2026-12-24',testo='Corretti due errori nel calcolo del Senato e cambiato il metodo: al posto degli ultimi cinque sondaggi conta l’ultimo di ogni istituto, la correzione per gli errori passati è più forte, le forchette sono più larghe e gli errori di PD e Movimento 5 Stelle tendono a essere opposti. Le date ricostruite usano già queste regole; quelle pubblicate prima restano com’erano.')]
+METODO='2026-12-24.2'                                                         # il secondo cambiamento dello stesso giorno
+CAMBI=[dict(data='2026-12-24',testo='Corretti due errori nel calcolo del Senato e cambiato il metodo: al posto degli ultimi cinque sondaggi conta l’ultimo di ogni istituto, la correzione per gli errori passati è più forte, il movimento degli ultimi tre mesi sposta i partiti ma non il totale delle coalizioni, le forchette sono più larghe e gli errori di PD e Movimento 5 Stelle tendono a essere opposti. Le date ricostruite usano già queste regole; quelle pubblicate prima restano com’erano.')]
 # due modelli ombra: provati sul passato e non adottati (confronto.py, 23 dicembre 2026), si seguono solo nel pannello. onda: +20% della crescita dall'ultima elezione nazionale,
 # per chi e' sopra il 3%. governo: tra 90 e 180 giorni dal voto il distacco si e' spostato in media di 2,8 punti verso chi governava (8 elezioni): meta' a chi governa, meta' tolta all'altra area
 ONDA=.2;GOVERNO=('fdi','lega','fi','nm');RECUPERO=2.8;QUANDO=(90,180)
@@ -41,7 +41,8 @@ def attese(a):
     for l in M.PARTITI:
         O=[(p,p['y'][l]) for p in prima if l in p['y']]
         if len(O)<8 or max(p['al'] for p,_ in O)<g-45:continue
-        k=M.curva(O);m,e=k.media(g);u=ultimi5(O);c=float(m[0]);s=M.partenza(k,O,g);w=min(M.GIORNI_SPINTA,g-min(p['t'] for p,_ in O));f=M.partenza(k,O,g)-(M.SPINTA*(c-float(k.media(g-int(w))[0][0])) if w>=30 else 0);K[l]=(k,float(e[0]),dict(stima=s,curva=max(.1,c),ultimi=u,ferma=max(.1,f)))
+        k=M.curva(O);m,e=k.media(g);u=ultimi5(O);c=float(m[0]);f,s=M.letture(k,O,g);K[l]=(k,float(e[0]),dict(stima=s,curva=max(.1,c),ultimi=u,ferma=f))
+    for (_,_,v),x in zip(K.values(),M.partenza([(v['ferma'],v['stima']) for _,_,v in K.values()],[M.area(l,S.AREA.get(l)) for l in K]) if K else []):v['stima']=float(x)
     out=[]
     for p in nuovi:
         r={}
@@ -82,13 +83,18 @@ def giudizio(righe):
     d=[abs(x[0]-x[1])<=1.645*x[-1] for r,_ in X for x in r['y'].values() if x[1]>=MINIMO];return dict(sondaggi=n,ricostruiti=sum(r['ric'] for r,_ in X),dal=min(r['al'] for r,_ in X),stato=stato,migliore=meglio['id'],metodi=out,dentro=round(100*float(np.mean(d)),1),giorni=GIORNI,minimo=[MIN_SONDAGGI,MIN_BLOCCHI*GIORNI//7])
 # ---------- 2. la stessa previsione con altre stime di partenza ----------
 def vecchia(P,L,t,oggi):
-    """la stima ufficiale fino al 24 dicembre 2026: ultimi cinque sondaggi e correzione piu' debole. Reagisce prima di quella di oggi, percio' fa da sentinella (vedi avvisi)"""
+    """la stima ufficiale fino al 24 dicembre 2026: ultimi cinque sondaggi, correzione piu' debole, movimento che sposta anche i totali"""
     o=oggi.toordinal();b=[]
-    for l in L:O=[(p,p['y'][l]) for p in P if l in p['y']];b.append(M.partenza(M.curva(O),O,o,ultimi5))
+    for l in L:O=[(p,p['y'][l]) for p in P if l in p['y']];b.append(M.letture(M.curva(O),O,o,ultimi5)[1])
     return M.nelle_aree([M.con_memoria(y,list(t['memoria'].get(l,{}).values()),4) for l,y in zip(L,b)],b,[M.area(l,S.AREA.get(l)) for l in L])
-def divario(v):
-    """distacco in voti, Campo Largo meno centrodestra, nella stima di partenza di una variante"""
-    return sum(x*{'csx':1,'cdx':-1}.get(M.area(l,S.AREA.get(l)),0) for l,x in v['liste'].items())
+def scatto(P,L,oggi):
+    """la sentinella: di quanto il distacco (Campo Largo meno centrodestra) sarebbe diverso leggendo gli ultimi cinque sondaggi al posto dell'ultimo di ogni istituto, a parita' di tutto il resto.
+    Non si usa la differenza dalla regola di prima: quella comprende anche il movimento dei 90 giorni sui totali, che resta fermo per mesi e non dice se i sondaggi corrono"""
+    o=oggi.toordinal();s=0.
+    for l in L:
+        k={'csx':1,'cdx':-1}.get(M.area(l,S.AREA.get(l)),0)
+        if k:O=[(p,p['y'][l]) for p in P if l in p['y']];s+=k*M.RECENTI*(ultimi5(O)-M.recenti(O,o))
+    return s
 def varianti(x):
     """{variante: {p: [cdx, csx, nessuna], v: [voti cdx, voti csx], liste}} per la data del voto usata in pagina, alleanze di base, legge in vigore"""
     oggi,n,solo=x;P,L,m,medie,b=S.dati(oggi);t=J('taratura.json');sc=J('scenari.json');sc=sc['scenari'][sc['base']];sc=dict(sc,coalizioni={k:w for k,v in sc['coalizioni'].items() for w in [[l for l in v if l in L]] if w})
@@ -96,7 +102,7 @@ def varianti(x):
     for k,v in dict(ufficiale=m,senza=b,libera=lib,ultimi=ul,**ombre(L,m,b,g),cinque=vecchia(P,L,t,oggi) if 'cinque' not in solo else None).items():
         if k in solo:continue
         nomi,o=S.corri(v,L,sc,[S.G.L['attiva']],tv if k=='cinque' else t,g,J('regioni.json'),n);o=o[S.G.L['attiva']];vo=[float(o['qc'][:,nomi.index(c)].mean()) for c in('cdx','csx')];out[k]=dict(p=list(S.accordo(*(round(z,1) for z in S.esiti(nomi,o)),*vo,n)[:3]),v=[round(z,1) for z in vo],liste={l:round(float(y),2) for l,y in zip(L,v)})
-    return dict(data=str(oggi),quando=q,var=out)
+    return dict(data=str(oggi),quando=q,var=out,scatto=round(scatto(P,L,oggi),2))
 def di_oggi(oggi):
     """la riga ufficiale e' quella pubblicata, non un secondo calcolo"""
     V=J('previsione.json');r=varianti((oggi,10000,('ufficiale',)));q=r['quando'];x=V['risultati'][f"{J('scenari.json')['base']}|{V['legge']}|{q}"];r['var']=dict(ufficiale=dict(p=[x['maggioranza']['cdx'],x['maggioranza']['csx'],x['nessuna']],v=[x['coalizioni'][c]['voti'][0] for c in('cdx','csx')],liste=V['partenza']),**r['var']);return dict(r,ric=0)
@@ -132,9 +138,9 @@ def avvisi(oggi,righe,storia,g):
         for l,x in r['y'].items():
             z=(x[0]-x[1])/x[-1]
             if x[1]>=MINIMO and abs(z)>=STRANO:A.append(dict(livello='att',titolo=f"{r['ist']} si stacca su {nome(l)}",testo=f"Nel sondaggio chiuso il {r['al'][8:]}/{r['al'][5:7]} è al {it(x[0])}%; ci aspettavamo {it(x[1])}%, già contando le abitudini dell’istituto.",fare='Controlla che il dato sia giusto alla fonte. Un caso isolato pesa poco nella media: non serve fare altro.'))
-    # la regola vecchia segue subito i sondaggi, quella di oggi con qualche giorno di calma: se per PER giorni di fila restano lontane, forse qualcosa si muove davvero
-    d=[divario(r['var']['cinque'])-divario(r['var']['ufficiale']) for r in storia if giorno(r['data'])<PER+2 and 'cinque' in r['var'] and r['data']>=METODO][-PER:]
-    if len(d)==PER and (min(d)>SENTINELLA or max(d)<-SENTINELLA):A.append(dict(livello='att',titolo='I sondaggi si muovono più in fretta della previsione',testo=f"Da {PER} giorni la regola di prima, più veloce, vede il {'Campo Largo' if d[-1]>0 else 'centrodestra'} più avanti di {it(abs(d[-1]))} punti nel distacco rispetto all’ufficiale.",fare='Se lo dicono più istituti, la previsione si sposterà da sola nei prossimi giorni. Se succede spesso, chiedi di rivedere quanto in fretta reagisce il metodo.'))
+    # gli ultimi cinque sondaggi si muovono subito, la previsione con qualche giorno di calma: se per PER giorni di fila restano lontane, forse qualcosa si muove davvero
+    d=[r['scatto'] for r in storia if giorno(r['data'])<PER+2 and 'scatto' in r and not r['ric']][-PER:]
+    if len(d)==PER and (min(d)>SENTINELLA or max(d)<-SENTINELLA):A.append(dict(livello='att',titolo='I sondaggi si muovono più in fretta della previsione',testo=f"Da {PER} giorni gli ultimi cinque sondaggi, da soli, vedono il {'Campo Largo' if d[-1]>0 else 'centrodestra'} più avanti di {it(abs(d[-1]))} punti nel distacco rispetto all’ufficiale.",fare='Se lo dicono più istituti, la previsione si sposterà da sola nei prossimi giorni. Se succede spesso, chiedi di rivedere quanto in fretta reagisce il metodo.'))
     ult=max((r['pub'] for r in righe),default=None)
     if ult and giorno(ult)>FERMI:A.append(dict(livello='att',titolo='Nessun sondaggio nuovo',testo=f'L’ultimo è uscito {giorno(ult)} giorni fa: la previsione vale quanto valeva allora.',fare='Nelle feste è normale. Altrimenti controlla che doppiacifra si legga ancora.'))
     if g['stato']=='altro':A.append(dict(livello='int',titolo='Un altro metodo anticipa meglio i sondaggi',testo=f"{METODI[g['migliore']]}: la differenza supera il margine del caso. Prima di cambiare, rifare la prova sulle elezioni passate.",fare='Chiedi di rifare la prova sul passato con questo metodo. Si cambia solo se migliora anche lì.'))

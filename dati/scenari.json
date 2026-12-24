@@ -1,5 +1,9 @@
 {
  "base": "base",
+ "alleati": {
+  "csx": [{"nome": "Progetto Civico", "id": ["progetto-civico-italia"]}, {"nome": "Più Uno", "id": ["piu-uno", "piu-uno-e-m-ruffini-f-gabrielli", "piu-uno-ernesto-maria-ruffini-franco-gabrielli"]}],
+  "cdx": [{"nome": "Partito Liberaldemocratico", "id": ["partito-liberaldemocratico"]}]
+ },
  "scenari": {
   "base": {"nome": "Alleanze di oggi", "testo": "Centrodestra senza Futuro Nazionale; Campo Largo con PD, M5S, AVS, Italia Viva e +Europa; Azione e Futuro Nazionale da soli.",
    "coalizioni": {"cdx": ["fdi", "lega", "fi", "nm", "sud-chiama-nord"], "csx": ["pd", "m5s", "avs", "iv", "pe"], "az": ["az"], "fn": ["fn"]}},

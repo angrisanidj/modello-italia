@@ -139,9 +139,30 @@ def con_minori(x):
     s,sc,quando,m,L,leggi,t,g,R,n=x;nomi,o=corri(m*(1-MINORI/m.sum()),L,sc,leggi,t,g,R,n);z={}
     for k in leggi:r=riassunto(nomi,L,o[k]);z[f'{s}|{k}|{quando}']=[r['maggioranza']['cdx'],r['maggioranza']['csx'],r['nessuna']]
     return z
+# ---------- gli alleati troppo piccoli per essere seguiti uno per uno ----------
+# scenari.json, "alleati": liste sondate da pochi istituti che stanno in una coalizione o ci vanno. Contarle nella previsione sul passato peggiorava la stima (revisione.py): restano un esempio,
+# uguale per le due parti. Prendono i voti dei sondaggi ridotti come e' successo in passato (resa), e per ogni parte contano come una lista sola
+CASI_ALLEATI={'csx':('csx',),'cdx':('cdx',),'tutti':('csx','cdx')}
+def voti_alleati(P,oggi):
+    o={};resa=J('revisione.json')['alleati']['resa']
+    for c,v in J('scenari.json')['alleati'].items():
+        s=0
+        for x in v:
+            O=[(p,sum(p['y'][i] for i in x['id'] if i in p['y'])) for p in P if any(i in p['y'] for i in x['id'])]
+            if len({p['ist'] for p,_ in O if p['al']>=oggi-M.FINESTRA})>=2:s+=M.recenti(O,oggi)
+        o[c]=dict(sondaggi=round(s,1),voti=round(s*resa,1))
+    return o
+def con_alleati(x):
+    s,sc,quando,m,L,leggi,t,g,R,n,A=x;z={};piu=(t['a']**2+t['b']**2*g/100)*T.GL/(T.GL-2)  # di quanto l'errore sulle radici alza in media ogni lista: tolto, l'esempio vale proprio i voti che dichiara
+    for caso,parti in CASI_ALLEATI.items():
+        q=[c for c in parti if A[c]['voti']>0]
+        if len(q)<len(parti):continue
+        sc2=dict(sc,coalizioni={c:v+(['alleati-'+c] if c in q else []) for c,v in sc['coalizioni'].items()});nomi,o=corri(np.append(m,[max(.05,A[c]['voti']-piu) for c in q]),L+['alleati-'+c for c in q],sc2,leggi,t,g,R,n)
+        for k in leggi:r=riassunto(nomi,L+['alleati-'+c for c in q],o[k]);z.setdefault(f'{s}|{k}|{quando}',{})[caso]=[r['maggioranza']['cdx'],r['maggioranza']['csx'],r['nessuna']]
+    return z
 def dati(oggi):
     P=M.carica(D/'sondaggi.csv');cur=M.di_oggi(P,oggi.toordinal());L=[l for l in M.PARTITI if l in cur];P=[p for p in P if p['pub']<=oggi.toordinal()]
-    t=J('taratura.json')['memoria'];b=np.array([M.partenza(cur[l],[(p,p['y'][l]) for p in P if l in p['y']],oggi.toordinal()) for l in L]);m=M.nelle_aree([M.con_memoria(x,list(t.get(l,{}).values())) for l,x in zip(L,b)],b,[M.area(l,AREA.get(l)) for l in L]);return P,L,m,{l:float(cur[l].media(oggi.toordinal())[0][0]) for l in L},b
+    t=J('taratura.json')['memoria'];ar=[M.area(l,AREA.get(l)) for l in L];b=M.partenza([M.letture(cur[l],[(p,p['y'][l]) for p in P if l in p['y']],oggi.toordinal()) for l in L],ar);m=M.nelle_aree([M.con_memoria(x,list(t.get(l,{}).values())) for l,x in zip(L,b)],b,ar);return P,L,m,{l:float(cur[l].media(oggi.toordinal())[0][0]) for l in L},b
 def registra(righe):
     """dati/registro.csv: una riga per giorno e per data del voto, con le alleanze di base e la legge in vigore. ricostruita=1: calcolata dopo, con i soli sondaggi noti quel giorno"""
     f=D/'registro.csv';v={(r['data'],r['quando']):r for r in csv.DictReader(f.open(encoding='utf-8'))} if f.exists() else {}
@@ -164,8 +185,9 @@ def principale(oggi,n):
     quando=[*giorni.items(),('oggi',0)];lav=[(s,sc,q,m,L,leggi,t,g,R,n) for s,sc in S['scenari'].items() for q,g in quando]
     with F.ProcessPoolExecutor(min(8,os.cpu_count() or 2)) as ex:
         for x in ex.map(lavoro,lav):out['risultati'].update(x)
-        minori={k:v for x in ex.map(con_minori,lav) for k,v in x.items()}
+        minori={k:v for x in ex.map(con_minori,lav) for k,v in x.items()};A=voti_alleati(P,oggi.toordinal());alleati={k:v for x in ex.map(con_alleati,[(*x[:-1],n//2,A) for x in lav]) for k,v in x.items()}
     out['minori']=dict(piu=MINORI,risultati=minori)
+    out['alleati']=dict(resa=J('revisione.json')['alleati']['resa'],voti=A,risultati=alleati)
     for s in S['scenari']:
         for k in giorni:r=out['risultati'][f'{s}|{G.L["attiva"]}|{k}'];print(f"{s:9} {k:9} maggioranza {r['maggioranza']} nessuna {r['nessuna']}",{c:(v.get('voti'),v['camera'],v['senato']) for c,v in r['coalizioni'].items() if c in('cdx','csx')})
     (D/'previsione.json').write_text(json.dumps(out,ensure_ascii=False,separators=(',',':')),encoding='utf-8')

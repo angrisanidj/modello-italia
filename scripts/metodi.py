@@ -114,7 +114,7 @@ def valuta(x):
             for p in range(len(i)):
                 for q in range(p):
                     if bl[p]==bl[q]:KK[p,q]=KK[q,p]=max(RHO,-.9/max(1,bl.count(bl[p])-1))
-            sd=(a*a+b*b*gg/100)**.5*(1+c*fat[i]);Sm=np.maximum(0,np.maximum(m[i],.05)**.5+(rng.standard_normal((4000,len(i)))@np.linalg.cholesky(KK).T)*np.sqrt(GL/rng.chisquare(GL,(4000,1)))*sd)**2;q=np.quantile(Sm,[.05,.95],axis=0);de+=list((q[0]<=v[i])&(v[i]<=q[1]))
+            sd=(a*a+b*b*gg/100)**.5*(1+c*fat[i]);Sm=np.maximum(0,np.maximum(m[i],.05)**.5+(rng.standard_normal((4000,len(i)))@np.linalg.cholesky(KK).T)*np.sqrt(GL/rng.chisquare(GL,(4000,1)))*sd)**2;alt=np.maximum(0,max(.5,100-m[i].sum())**.5+rng.standard_normal((4000,1))*np.sqrt(GL/rng.chisquare(GL,(4000,1)))*(a*a+b*b*gg/100)**.5)**2;Sm=100*Sm/(Sm.sum(1,keepdims=True)+alt);q=np.quantile(Sm,[.05,.95],axis=0);de+=list((q[0]<=v[i])&(v[i]<=q[1]))
             co=lambda M_,t,m5:M_[...,[j for j,y in enumerate(i) if bl[j]==t or (m5 and X[y]['lista']=='m5s' and t=='csx')]].sum(-1)
             t0=[(co(Sm,'cdx',0),co(v[i],'cdx',0)),(co(Sm,'csx',0),co(v[i],'csx',0))]
             for t,x0 in t0+[(t0[0][0]-t0[1][0],t0[0][1]-t0[1][1])]:h=1.06*t.std()*len(t)**-.2;L.append(np.log(np.exp(-.5*((t-x0)/h)**2).mean()/h/2.5066+1e-6))

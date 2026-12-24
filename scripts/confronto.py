@@ -74,13 +74,16 @@ def punti(R,c):
 def lavoro(x):return punti(*x)
 # ---------- le regole provate per l'effetto 5 Stelle 2018 e Fratelli d'Italia 2022 ----------
 REGOLE=[('curva','La nostra media dei sondaggi, da sola',{}),('ultimi','La media semplice degli ultimi cinque sondaggi',{}),('nuova','Una via di mezzo: metà la nostra media, metà l’ultimo sondaggio di ogni istituto, più un quarto del movimento degli ultimi 90 giorni',{}),
-    ('memoria','La via di mezzo, correggendo ogni partito con gli errori passati',dict(memoria=1)),('aree','La stessa correzione, senza spostare il totale delle coalizioni (la regola scelta)',dict(memoria=1,aree=1)),('cinque','La regola usata fino al 24 dicembre 2026: gli ultimi cinque sondaggi e una correzione più debole',dict(memoria=1,aree=1,freno=4)),('onda','La via di mezzo, premiando chi è cresciuto dalle elezioni precedenti',dict(onda=.2)),
+    ('memoria','La via di mezzo, correggendo ogni partito con gli errori passati',dict(memoria=1)),('aree','La stessa regola, ma movimento e correzione spostano voti solo tra alleati, non tra coalizioni (la regola scelta)',dict(memoria=1,aree=1,ferma=1)),('cinque','La regola usata fino al 24 dicembre 2026: gli ultimi cinque sondaggi e una correzione più debole',dict(memoria=1,aree=1,freno=4)),('onda','La via di mezzo, premiando chi è cresciuto dalle elezioni precedenti',dict(onda=.2)),
     ('prima','La via di mezzo, premiando solo il partito più cresciuto',dict(top=.2)),('opposizione','La via di mezzo, premiando chi è all’opposizione',dict(opp=.03)),('salita','La via di mezzo, ma seguendo solo i movimenti in salita',dict(salita=.25))]
 def con_regola(R,k,q):
     """le regole valgono per qualunque lista: scriverne una apposta per due casi gia' noti non sarebbe una prova"""
     base=lambda r:r['stime']['gp'] if k=='curva' else r['stime']['ult5'] if k=='ultimi' else max(.1,(r['stime']['gp']+r['stime']['ult5' if k=='cinque' else 'rec'])/2+.25*r['spinta']['90'])
     X=[dict(data=r['data'],tipo=r['tipo'],giorni=r['giorni'],lista=r['lista'],blocco=r['blocco'],risultato=r['risultato'],senza_memoria=base(r),media=base(r)) for r in R];per=C.defaultdict(list)
     for r,x in zip(R,X):per[r['data'],r['giorni']].append((r,x))
+    if q.get('ferma'):                                                          # il movimento non sposta il totale delle aree (media.partenza)
+        for v in per.values():
+            for (_,x),y in zip(v,M.partenza([(max(.1,x['media']-.25*r['spinta']['90']),x['media']) for r,x in v],[M.area(x['lista'],x['blocco']) for _,x in v])):x['media']=x['senza_memoria']=float(y)
     for v in per.values():
         t=max((z for z in v if z[0]['prima']),key=lambda z:z[1]['media']-z[0]['prima'],default=(None,None))[1]
         for r,x in v:
@@ -136,7 +139,8 @@ def simula(m,bl,a,b,g,lam,gl,k,rho,n,rng):
     for i,j in itertools.combinations(range(len(m)),2):
         if bl[i]==bl[j]:K[i,j]=K[j,i]=max(rho,-.9/max(1,bl.count(bl[i])-1))
     e=rng.standard_normal((n,len(m)))@np.linalg.cholesky(K).T*np.sqrt(gl/rng.chisquare(gl,(n,1)))*(a*a+b*b*(g/100)**k)**.5*2*10**.5*lam*10**(lam-1)
-    return np.maximum(0,np.maximum(m,.05)**lam+e)**(1/lam)
+    f=lambda m,e:np.maximum(0,np.maximum(m,.05)**lam+e)**(1/lam);x=f(max(.5,100-m.sum()),rng.standard_normal(n)*np.sqrt(gl/rng.chisquare(gl,n))*(a*a+b*b*(g/100)**k)**.5*2*10**.5*lam*10**(lam-1));S=f(m,e)
+    return 100*S/(S.sum(1)+x)[:,None]                                           # le quote sommano a 100 con le liste minori, come nella previsione (taratura.quote)
 def forma(x):
     R,c,(lam,gl,k,rho)=x;X=prepara(R,c);E=sorted({r['data'] for r in X});per=C.defaultdict(list);rng=np.random.default_rng(5);o={q:{} for q in('liste','coalizioni','dentro','dentro_coal')}
     for r in X:per[r['data'],r['giorni']].append(r)

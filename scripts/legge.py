@@ -66,14 +66,15 @@ def assegna(VC,VR,coal,R,at_c=None,at_s=None,TC=None,TS=None,ATC=None,ATS=None):
     a,b=np.where(okC,CC,-1).argmax(1),np.where(okS,CS,-1).argmax(1);i=np.arange(n)
     premio=bool(R['premio'])&(a==b)&(CC[i,a]>=R['soglia_premio'])&(CS[i,b]>=R['soglia_premio']);vince=np.where(premio,a,-1)
     # --- Camera
-    tot=L['seggi']['camera']['italia'];cif=np.stack([VC[:,coal==k].sum(1) for k in range(g)],1)*okC;S=np.where(premio,tot-R['premio_camera'],tot);sc,_,_=resti(cif,S)
+    tot=L['seggi']['camera']['italia'];cif=np.stack([VC[:,coal==k].sum(1) for k in range(g)],1)*okC;kc=sciolte(CC,PC,coal,R);S=np.where(premio,tot-R['premio_camera'],tot)
+    if kc.any():cif=np.concatenate([cif,VC*kc],1)                                # le liste di coalizioni sciolte diventano gruppi in piu', in fondo: entrano nel riparto prima di guardare il tetto
+    sc,_,_=resti(cif,S)
     oltre=premio&(sc[i,a]+at_c[i,a]+R['premio_camera']>R['tetto_camera'])
     if oltre.any():
         o=np.flatnonzero(oltre);suoi=R['tetto_camera']-R['premio_camera']-at_c[o,a[o]];altri=cif[o].copy();altri[np.arange(len(o)),a[o]]=0
         x,_,_=resti(altri,tot-R['premio_camera']-suoi);x[np.arange(len(o)),a[o]]=suoi;sc[o]=x
-    camera=dentro(sc,VC*liC,coal)
-    kc=sciolte(CC,PC,coal,R)
-    for c in np.flatnonzero(kc.any(1)):camera[c],sc[c]=a_mano(VC[c],cif[c],kc[c],coal,int(S[c]),0 if not premio[c] else int(a[c]),bool(oltre[c]),R,at_c[c])
+    camera=dentro(sc[:,:g],VC*liC,coal)
+    if kc.any():camera+=sc[:,g:]
     # --- Senato
     ks=sciolte(CS,PS,coal,R,(100*VR/np.maximum(VR.sum(2),1)[:,:,None]).max(1));PSR=np.array(R.get('premio_regioni',PREMIO));assert PSR.sum()==R['premio_senato'];ss=np.zeros((n,len(REGIONI),g),int);re=np.zeros(ss.shape);pi=np.zeros(ss.shape,bool)
     CR=np.stack([VR[:,:,coal==k].sum(2) for k in range(g)],2)*okS[:,None,:]
@@ -92,20 +93,6 @@ def sciolte(C,P,coal,R,PR=None):
     dim=np.bincount(coal,minlength=coal.max()+1);giu=(C<R['soglia_coalizione'])&(dim>1);s=P>=R['soglia_lista']
     if PR is not None:s=s|(PR>=R['soglia_regione_senato'])
     return giu[:,coal]&s
-def a_mano(V,cif,k,coal,S,a,oltre,R,at):
-    """Camera, un solo caso con una coalizione sciolta: coalizioni ammesse e liste rimaste sole insieme. (seggi per lista, seggi per coalizione)"""
-    g=len(cif);x=np.concatenate([cif,V*k])[None]
-    if oltre:
-        suoi=R['tetto_camera']-R['premio_camera']-at[a];x[0,a]=0;n=resti(x,S-suoi)[0][0];n[a]=suoi
-    else:n=resti(x,S)[0][0]
-    tot=np.zeros(len(V),int)+n[g:]
-    for c in np.flatnonzero(n[:g]):
-        m=np.flatnonzero(coal==c)
-        if len(m)==1:tot[m[0]]=n[c];continue
-        q=100*V[m]/V.sum();am=q>=R['soglia_lista']
-        if R['ripescaggio'] and (~am).any():am[np.where(am,-1,q).argmax()]=True
-        tot[m]=resti((V[m]*am)[None],n[c])[0][0]
-    return tot,n[:g]
 def dentro(sc,V,coal):
     """seggi di ogni coalizione divisi tra le sue liste ammesse"""
     out=np.zeros(V.shape,int)

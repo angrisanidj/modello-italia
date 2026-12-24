@@ -40,26 +40,26 @@
     0.01
    ],
    "punteggio": [
-    -0.003,
+    -0.002,
     -0.014,
-    0.007
+    0.008
    ],
    "meglio": 5,
-   "senza_due": 0.01
+   "senza_due": 0.0
   },
   {
    "id": "qualita",
    "nome": "Lo stesso, dando più peso agli istituti che in passato hanno sbagliato meno",
-   "errore": 2.34,
+   "errore": 2.35,
    "diff_errore": [
-    0.0,
+    -0.01,
     -0.02,
     0.01
    ],
    "punteggio": [
-    -0.002,
+    -0.0,
     -0.013,
-    0.008
+    0.01
    ],
    "meglio": 7,
    "senza_due": 0.0
@@ -74,9 +74,9 @@
     0.01
    ],
    "punteggio": [
-    -0.006,
-    -0.02,
-    0.006
+    -0.007,
+    -0.021,
+    0.005
    ],
    "meglio": 5,
    "senza_due": 0.01
@@ -84,16 +84,16 @@
   {
    "id": "mediana",
    "nome": "Il valore centrale tra gli ultimi sondaggi degli istituti",
-   "errore": 2.35,
+   "errore": 2.36,
    "diff_errore": [
     0.0,
     -0.01,
     0.02
    ],
    "punteggio": [
-    0.001,
-    -0.02,
-    0.023
+    0.002,
+    -0.021,
+    0.027
    ],
    "meglio": 5,
    "senza_due": 0.01
@@ -108,11 +108,11 @@
     0.02
    ],
    "punteggio": [
-    -0.013,
-    -0.026,
-    -0.001
+    -0.014,
+    -0.031,
+    0.001
    ],
-   "meglio": 4,
+   "meglio": 3,
    "senza_due": 0.02
   },
   {
@@ -125,9 +125,9 @@
     0.05
    ],
    "punteggio": [
-    -0.006,
+    -0.001,
     -0.017,
-    0.006
+    0.016
    ],
    "meglio": 2,
    "senza_due": 0.04
@@ -135,16 +135,16 @@
   {
    "id": "spintalunga",
    "nome": "Seguire di più i movimenti quando il voto è lontano",
-   "errore": 2.35,
+   "errore": 2.36,
    "diff_errore": [
     0.0,
-    -0.02,
+    -0.03,
     0.03
    ],
    "punteggio": [
-    -0.0,
-    -0.02,
-    0.02
+    -0.004,
+    -0.029,
+    0.022
    ],
    "meglio": 5,
    "senza_due": 0.02
@@ -155,13 +155,13 @@
    "errore": 2.39,
    "diff_errore": [
     0.04,
-    0.01,
+    0.02,
     0.07
    ],
    "punteggio": [
-    -0.021,
-    -0.045,
-    0.002
+    -0.017,
+    -0.044,
+    0.011
    ],
    "meglio": 2,
    "senza_due": 0.05
@@ -169,16 +169,16 @@
   {
    "id": "mem2",
    "nome": "Usare per le politiche anche gli errori delle europee, e viceversa",
-   "errore": 2.45,
+   "errore": 2.46,
    "diff_errore": [
     0.1,
     0.04,
-    0.17
+    0.16
    ],
    "punteggio": [
-    -0.089,
-    -0.143,
-    -0.042
+    -0.091,
+    -0.155,
+    -0.036
    ],
    "meglio": 2,
    "senza_due": 0.13
@@ -186,16 +186,16 @@
   {
    "id": "memforte",
    "nome": "Correggere di più con gli errori passati",
-   "errore": 2.29,
+   "errore": 2.3,
    "diff_errore": [
     -0.06,
     -0.11,
-    -0.01
+    -0.02
    ],
    "punteggio": [
-    0.028,
-    -0.019,
-    0.076
+    0.027,
+    -0.024,
+    0.077
    ],
    "meglio": 8,
    "senza_due": -0.02
@@ -203,33 +203,33 @@
   {
    "id": "memscelta",
    "nome": "Decidere quanto correggere in base alle elezioni precedenti",
-   "errore": 2.27,
+   "errore": 2.26,
    "diff_errore": [
-    -0.08,
-    -0.19,
-    0.0
+    -0.09,
+    -0.2,
+    -0.01
    ],
    "punteggio": [
-    0.047,
-    -0.025,
-    0.128
+    0.053,
+    -0.023,
+    0.138
    ],
-   "meglio": 5,
-   "senza_due": 0.0
+   "meglio": 6,
+   "senza_due": -0.01
   },
   {
    "id": "prima",
    "nome": "Avvicinare la stima al risultato precedente quando il voto è lontano",
-   "errore": 2.47,
+   "errore": 2.48,
    "diff_errore": [
-    0.12,
+    0.13,
     0.02,
     0.24
    ],
    "punteggio": [
-    -0.061,
+    -0.054,
     -0.15,
-    0.016
+    0.029
    ],
    "meglio": 4,
    "senza_due": 0.16
@@ -244,8 +244,8 @@
     0.0
    ],
    "punteggio": [
-    -0.008,
-    -0.025,
+    -0.006,
+    -0.017,
     0.0
    ],
    "meglio": 0,
@@ -261,9 +261,9 @@
     0.0
    ],
    "punteggio": [
-    0.005,
-    -0.033,
-    0.043
+    0.006,
+    -0.043,
+    0.054
    ],
    "meglio": 0,
    "senza_due": 0.0
@@ -271,10 +271,10 @@
  ],
  "scelta_onesta": {
   "punteggio": [
-   0.003,
-   -0.05,
-   0.057
+   0.053,
+   -0.023,
+   0.138
   ],
-  "errore": -0.025
+  "errore": -0.093
  }
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Quanto sbagliano i sondaggi italiani: stima di partenza calcolata come la nostra (media.partenza, con_memoria e nelle_aree) a 16-360 giorni da ogni elezione nazionale dal 2001, contro il risultato.
+"""Quanto sbagliano i sondaggi italiani: stima di partenza calcolata come la nostra (media.letture, partenza, con_memoria e nelle_aree) a 16-360 giorni da ogni elezione nazionale dal 2001, contro il risultato.
 
 Solo sondaggi gia' pubblicati quel giorno. Negli ultimi 15 giorni la legge vieta di pubblicarne: 16 e' la distanza minima possibile.
 Errore sulle radici delle quote: varianza = (a^2 + b^2 * giorni/100) * LARGHEZZA^2, code di Student. a, b e il legame tra partiti dello stesso blocco ('insieme')
@@ -25,14 +25,16 @@ def valore(y,regola):
         k=alt.split('+')
         if k[0] in y:return sum(y.get(x,0) for x in k)
 def una(x):
-    data,g,P=x;L=liste()[data];v=dt.date.fromisoformat(data).toordinal();T=v-g;P=[p for p in P if T-FINESTRA<=p['al'] and p['pub']<=T];ris={r['id']:r['risultato'] for e in json.loads((D/'elezioni.json').read_text(encoding='utf-8')) if e['data']==data for r in e['liste']};out=[]
+    data,g,P=x;L=liste()[data];v=dt.date.fromisoformat(data).toordinal();T=v-g;P=[p for p in P if T-FINESTRA<=p['al'] and p['pub']<=T];ris={r['id']:r['risultato'] for e in json.loads((D/'elezioni.json').read_text(encoding='utf-8')) if e['data']==data for r in e['liste']};out=[];LE=[]
     if len(P)<MINIMI or T-max(p['al'] for p in P)>30:return out
     for l,(b,regola) in L['liste'].items():
         O=[(p,q) for p in P for q in [valore(p['y'],regola)] if q]
         rec=[(p,q) for p,q in O if p['al']>=T-45]
         if len(O)<MINIMI or len(rec)<3 or l not in ris:continue                 # lista non ancora sondata: a quella distanza non esisteva
-        k=M.curva(O);m=M.partenza(k,O,T);ult=[q for p,q in sorted(O,key=lambda z:z[0]['al'])[-5:]]
-        out.append(dict(data=data,tipo=L['tipo'],giorni=g,lista=l,blocco=b,media=0.,senza_memoria=round(m,2),curva=round(max(.1,float(k.media(T)[0][0])),2),grezza=round(float(np.mean(ult)),2),risultato=ris[l],sondaggi=len(O)))
+        k=M.curva(O);LE.append(M.letture(k,O,T));ult=[q for p,q in sorted(O,key=lambda z:z[0]['al'])[-5:]]
+        out.append(dict(data=data,tipo=L['tipo'],giorni=g,lista=l,blocco=b,media=0.,senza_memoria=0.,curva=round(max(.1,float(k.media(T)[0][0])),2),grezza=round(float(np.mean(ult)),2),risultato=ris[l],sondaggi=len(O)))
+    if out:
+        for r,m in zip(out,M.partenza(LE,[M.area(r['lista'],r['blocco']) for r in out])):r['senza_memoria']=round(float(m),2)
     return out
 def memoria(R,lista,tipo,prima_di='9999'):
     """{elezione: errore medio dei sondaggi sulla lista negli ultimi 60 giorni, sulle radici}, solo elezioni dello stesso tipo e gia' avvenute"""

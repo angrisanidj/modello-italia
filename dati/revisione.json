@@ -1,0 +1,80 @@
+{
+ "movimento": {
+  "distacco": {
+   "90-180": {
+    "con": 5.24,
+    "senza": 5.28,
+    "meglio_senza": 6
+   },
+   "16-60": {
+    "con": 4.17,
+    "senza": 3.94,
+    "meglio_senza": 8
+   },
+   "tutte": {
+    "con": 5.18,
+    "senza": 5.18,
+    "meglio_senza": 6
+   }
+  },
+  "liste": {
+   "90-180": {
+    "con": 2.31,
+    "senza": 2.32,
+    "meglio_senza": 2
+   },
+   "16-60": {
+    "con": 1.84,
+    "senza": 1.85,
+    "meglio_senza": 5
+   },
+   "tutte": {
+    "con": 2.3,
+    "senza": 2.31,
+    "meglio_senza": 1
+   }
+  }
+ },
+ "alleati": {
+  "90-180": {
+   "elezioni": 4,
+   "senza": 3.22,
+   "con": 3.87,
+   "meglio_con": 1
+  },
+  "16-60": {
+   "elezioni": 4,
+   "senza": 2.45,
+   "con": 2.76,
+   "meglio_con": 0
+  },
+  "tutte": {
+   "elezioni": 4,
+   "senza": 3.03,
+   "con": 3.63,
+   "meglio_con": 0
+  },
+  "resa": 0.7,
+  "liste": 8
+ },
+ "due_passi": {
+  "dentro90": {
+   "oggi": {
+    "liste": 90,
+    "csx": 84,
+    "cdx": 95,
+    "distacco": 88
+   },
+   "due_passi": {
+    "liste": 88,
+    "csx": 81,
+    "cdx": 92,
+    "distacco": 85
+   }
+  },
+  "punteggio": -0.091,
+  "meglio": 4,
+  "molti_alleati": 0.89,
+  "pochi_alleati": 1.18
+ }
+}

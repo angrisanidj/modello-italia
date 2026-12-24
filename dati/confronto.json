@@ -30,23 +30,23 @@
   {
    "id": "curva",
    "nome": "La nostra media dei sondaggi, da sola",
-   "errore": 2.53,
+   "errore": 2.54,
    "diff_errore": [
     0.03,
     -0.0,
-    0.07
+    0.06
    ],
    "punteggio": [
-    -0.024,
-    -0.053,
-    0.007
+    -0.025,
+    -0.064,
+    0.014
    ],
    "meglio": 4
   },
   {
    "id": "ultimi",
    "nome": "La media semplice degli ultimi cinque sondaggi",
-   "errore": 2.5,
+   "errore": 2.51,
    "diff_errore": [
     0.0,
     0.0,
@@ -62,50 +62,50 @@
   {
    "id": "nuova",
    "nome": "Una via di mezzo: metà la nostra media, metà l’ultimo sondaggio di ogni istituto, più un quarto del movimento degli ultimi 90 giorni",
-   "errore": 2.48,
+   "errore": 2.49,
    "diff_errore": [
     -0.02,
     -0.06,
     0.02
    ],
    "punteggio": [
-    0.014,
-    -0.028,
-    0.056
+    0.017,
+    -0.032,
+    0.065
    ],
    "meglio": 6
   },
   {
    "id": "memoria",
    "nome": "La via di mezzo, correggendo ogni partito con gli errori passati",
-   "errore": 2.29,
-   "diff_errore": [
-    -0.21,
-    -0.38,
-    -0.05
-   ],
-   "punteggio": [
-    0.113,
-    -0.009,
-    0.242
-   ],
-   "meglio": 8
-  },
-  {
-   "id": "aree",
-   "nome": "La stessa correzione, senza spostare il totale delle coalizioni (la regola scelta)",
-   "errore": 2.29,
+   "errore": 2.3,
    "diff_errore": [
     -0.21,
     -0.38,
     -0.06
    ],
    "punteggio": [
-    0.137,
-    0.011,
-    0.274
+    0.124,
+    -0.015,
+    0.269
    ],
-   "meglio": 7
+   "meglio": 8
+  },
+  {
+   "id": "aree",
+   "nome": "La stessa regola, ma movimento e correzione spostano voti solo tra alleati, non tra coalizioni (la regola scelta)",
+   "errore": 2.3,
+   "diff_errore": [
+    -0.2,
+    -0.37,
+    -0.05
+   ],
+   "punteggio": [
+    0.132,
+    0.01,
+    0.263
+   ],
+   "meglio": 8
   },
   {
    "id": "cinque",
@@ -113,29 +113,29 @@
    "errore": 2.35,
    "diff_errore": [
     -0.15,
-    -0.26,
-    -0.04
+    -0.27,
+    -0.05
    ],
    "punteggio": [
-    0.098,
-    0.004,
-    0.194
+    0.105,
+    -0.001,
+    0.214
    ],
    "meglio": 7
   },
   {
    "id": "onda",
    "nome": "La via di mezzo, premiando chi è cresciuto dalle elezioni precedenti",
-   "errore": 2.43,
+   "errore": 2.44,
    "diff_errore": [
     -0.07,
     -0.18,
     0.04
    ],
    "punteggio": [
-    -0.029,
-    -0.159,
-    0.101
+    -0.019,
+    -0.168,
+    0.132
    ],
    "meglio": 5
   },
@@ -149,41 +149,41 @@
     0.04
    ],
    "punteggio": [
-    -0.034,
-    -0.157,
-    0.09
+    -0.024,
+    -0.164,
+    0.118
    ],
    "meglio": 5
   },
   {
    "id": "opposizione",
    "nome": "La via di mezzo, premiando chi è all’opposizione",
-   "errore": 2.53,
+   "errore": 2.54,
    "diff_errore": [
-    0.04,
+    0.03,
     -0.03,
     0.1
    ],
    "punteggio": [
-    -0.067,
-    -0.156,
-    0.018
+    -0.078,
+    -0.189,
+    0.027
    ],
    "meglio": 5
   },
   {
    "id": "salita",
    "nome": "La via di mezzo, ma seguendo solo i movimenti in salita",
-   "errore": 2.47,
+   "errore": 2.48,
    "diff_errore": [
     -0.03,
-    -0.08,
+    -0.09,
     0.03
    ],
    "punteggio": [
-    -0.007,
-    -0.067,
-    0.053
+    0.004,
+    -0.068,
+    0.076
    ],
    "meglio": 7
   }

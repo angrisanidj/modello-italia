@@ -34,12 +34,11 @@ const Motore=(()=>{
     VC=VC.map(Math.floor);VR=VR.map(v=>v.map(Math.floor));const L=VC.length,NC=VC.map((v,i)=>v+AT[i]),NS=AT.map((v,i)=>v+VR.reduce((a,r)=>a+r[i],0)),tC=somma(NC)+TC,tS=somma(NS)+TS,PC=NC.map(v=>100*v/tC),PS=NS.map(v=>100*v/tS),tr=VR.map(somma),PR=PC.map((_,i)=>Math.max(...VR.map((r,k)=>100*r[i]/Math.max(1,tr[k]))));
     const c=ammesse(PC,coal,g,R),s=ammesse(PS,coal,g,R,PR),a=piuAlto(c.C.map((x,k)=>c.ok[k]?x:-1)),b=piuAlto(s.C.map((x,k)=>s.ok[k]?x:-1)),premio=!!R.premio&&a==b&&c.C[a]>=R.soglia_premio&&s.C[b]>=R.soglia_premio;
     // Camera
-    const tot=M.seggi.camera.italia,cif=Array(g).fill(0);VC.forEach((v,i)=>{if(c.ok[coal[i]])cif[coal[i]]+=v});const S=premio?tot-R.premio_camera:tot;let sc=resti(cif,S)[0];const oltre=premio&&sc[a]+atC[a]+R.premio_camera>R.tetto_camera,suoi=R.tetto_camera-R.premio_camera-atC[a];
-    if(oltre){sc=resti(cif.map((x,k)=>k==a?0:x),S-suoi)[0];sc[a]=suoi}
-    let camera;const kc=sciolte(c.C,PC,coal,g,R);
-    if(kc.some(Boolean)){                                                         // una coalizione sotto il 10%: le sue liste sopra il 3% corrono da sole
-      const x=[...cif,...VC.map((v,i)=>kc[i]?v:0)];let n;if(oltre){x[a]=0;n=resti(x,S-suoi)[0];n[a]=suoi}else n=resti(x,S)[0];sc=n.slice(0,g);camera=dentro(sc,VC.map((v,i)=>c.li[i]?v:0),coal,g).map((v,i)=>v+n[g+i])}
-    else camera=dentro(sc,VC.map((v,i)=>c.li[i]?v:0),coal,g);
+    const tot=M.seggi.camera.italia,cif=Array(g).fill(0);VC.forEach((v,i)=>{if(c.ok[coal[i]])cif[coal[i]]+=v});const S=premio?tot-R.premio_camera:tot,kc=sciolte(c.C,PC,coal,g,R),soleC=kc.some(Boolean);
+    if(soleC)cif.push(...VC.map((v,i)=>kc[i]?v:0));                               // una coalizione sotto il 10%: le sue liste sopra il 3% corrono da sole, e contano anche per il tetto
+    let sc=resti(cif,S)[0];const suoi=R.tetto_camera-R.premio_camera-atC[a];
+    if(premio&&sc[a]>suoi){sc=resti(cif.map((x,k)=>k==a?0:x),S-suoi)[0];sc[a]=suoi}
+    const camera=dentro(sc.slice(0,g),VC.map((v,i)=>c.li[i]?v:0),coal,g).map((v,i)=>soleC?v+sc[g+i]:v);
     // Senato, regione per regione
     const ks=sciolte(s.C,PS,coal,g,R,PR),sole=ks.some(Boolean),CR=VR.map(r=>{const x=Array(g).fill(0);r.forEach((v,i)=>{if(s.ok[coal[i]])x[coal[i]]+=v});return sole?[...x,...r.map((v,i)=>ks[i]?v:0)]:x}),ss=[],re=[],pi=[];
     CR.forEach((x,k)=>{const[n,r,p]=resti(x,premio?M.regioni.seggi[k][0]-(R.premio_regioni?R.premio_regioni[k]:M.regioni.seggi[k][1]):M.regioni.seggi[k][0]);ss.push(n);re.push(r);pi.push(p)});

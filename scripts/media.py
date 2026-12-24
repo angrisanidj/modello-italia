@@ -59,11 +59,14 @@ def recenti(O,t):
         if p['al']>=t-FINESTRA:u[p['ist']]=(p['al'],v)
     if len(u)<2:return ultimi5(O)
     w=np.array([.5**((t-a)/DIMEZZA) for a,_ in u.values()]);return float((w*np.array([v for _,v in u.values()])).sum()/w.sum())
-def partenza(k,O,t,riassunto=recenti):
-    """Da dove parte la previsione del voto: meta' la curva k, meta' i sondaggi piu' recenti (riassunto), piu' un quarto del movimento
-    degli ultimi 90 giorni. Nelle undici elezioni passate ha previsto un po' meglio della sola curva, a tutte le distanze dal voto (confronto.py)."""
+def letture(k,O,t,riassunto=recenti):
+    """Un partito alla data t, (senza, con) il movimento: meta' la curva k, meta' i sondaggi piu' recenti (riassunto); con: piu' un quarto del movimento degli ultimi 90 giorni"""
     c=k.media(np.arange(t-GIORNI_SPINTA,t+1))[0];eta=t-min(p['t'] for p,_ in O);w=min(GIORNI_SPINTA,eta)
-    return max(.1,(1-RECENTI)*float(c[-1])+RECENTI*riassunto(O,t)+(SPINTA*float(c[-1]-c[-1-int(w)]) if w>=30 else 0.))
+    f=(1-RECENTI)*float(c[-1])+RECENTI*riassunto(O,t);return max(.1,f),max(.1,f+(SPINTA*float(c[-1]-c[-1-int(w)]) if w>=30 else 0.))
+def partenza(L,aree):
+    """Da dove parte la previsione del voto, per tutti i partiti insieme. L: [letture]. Dal 24 dicembre 2026 il movimento sposta i partiti dentro le due aree ma non il loro totale, come la memoria:
+    sulle elezioni passate il distacco si prevede altrettanto bene, e cosi' la stima e' piu' stabile (revisione.py)"""
+    f,m=zip(*L);return nelle_aree(m,f,aree)
 GIORNI_MEMORIA,FRENO=60,2                                                       # il freno era 4 fino al 24 dicembre 2026: con 2 le liste sbagliano un po' meno (gara.py)
 def con_memoria(m,errori,freno=FRENO):
     """Corregge la stima m con gli errori che i sondaggi hanno fatto sulla stessa lista nelle elezioni precedenti dello stesso tipo (politiche o

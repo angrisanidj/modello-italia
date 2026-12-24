@@ -36,7 +36,7 @@ def main():
     ist={}
     for r in righe('effetti_istituto.csv'):
         if int(r['sondaggi'])>=5:ist.setdefault(r['istituto'],{})[r['partito']]=[float(r['effetto']),float(r['errore']),int(r['sondaggi'])]
-    reg=righe('registro.csv');K=['oggi','ordine','giorni','simulazioni','ultimo_sondaggio','sondaggi','medie','partenza','risultati','minori']
+    reg=righe('registro.csv');K=['oggi','ordine','giorni','simulazioni','ultimo_sondaggio','sondaggi','medie','partenza','risultati','minori','alleati']
     O=dict({k:V[k] for k in K},fonte=F['aggiornata_al'],calendario=C,scenari=S,legge=L['leggi'],serie=dict(date=tieni,partiti=serie),elenco=E,prova=prova,istituti=ist,ricostruzione=[{k:x[k] for k in('anno','premio','quote','coalizioni','senza_premio')} for x in R],simula=simula,finale=finale,motore=motore,nuovi=nuovi,ricostruiti=max((r['data'] for r in reg if r['ricostruita']=='1'),default=None),registro=[[r['data'],r['quando'],float(r['magg_cdx']),float(r['magg_csx']),float(r['nessuna'])] for r in reg if r['voto']==(C['voto'] if r['quando']=='voto' else C['ipotesi'][r['quando']]['data'])])
     # le cento simulazioni: nel file principale quelle da cui parte la pagina, e per tutte quante finiscono in ogni esito (Campo Largo, nessuno, centrodestra)
     ip=O['impronta']=hashlib.sha256(json.dumps(V['risultati'],sort_keys=True).encode()).hexdigest()[:10];parte=f"{S['base']}|{L['attiva']}|{next(iter(V['giorni']))}";ris={};per={}

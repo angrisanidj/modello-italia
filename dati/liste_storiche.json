@@ -27,9 +27,9 @@
   "m5s": ["m5s", "m5s"], "pd": ["csx", "pd"], "pe": ["csx", "pe"], "lega": ["cdx", "lega"], "fi": ["cdx", "fi"], "fdi": ["cdx", "fdi"], "noi-con-l-italia": ["cdx", "noi-con-l-italia"],
   "liberi-e-uguali": ["sx", "liberi-e-uguali|sinistra-italiana+articolo-uno"], "potere-al-popolo": ["pap", "potere-al-popolo"], "casapound": ["cp", "casapound"]}},
  "2019-05-26": {"tipo": "europee", "liste": {
-  "lega": ["cdx", "lega"], "fi": ["cdx", "fi"], "fdi": ["cdx", "fdi"], "pd": ["csx", "pd"], "m5s": ["m5s", "m5s"], "pe": ["csx", "pe"], "europa-verde": ["csx", "europa-verde"], "la-sinistra": ["sx", "la-sinistra|sinistra-italiana"]}},
+  "lega": ["cdx", "lega"], "fi": ["cdx", "fi"], "fdi": ["cdx", "fdi"], "pd": ["csx", "pd+articolo-uno"], "m5s": ["m5s", "m5s"], "pe": ["csx", "pe"], "europa-verde": ["csx", "europa-verde"], "la-sinistra": ["sx", "la-sinistra|sinistra-italiana"]}},
  "2022-09-25": {"tipo": "politiche", "liste": {
-  "fdi": ["cdx", "fdi"], "lega": ["cdx", "lega"], "fi": ["cdx", "fi"], "nm": ["cdx", "nm"], "pd": ["csx", "pd"], "avs": ["csx", "avs|europa-verde+sinistra-italiana"], "pe": ["csx", "pe"], "m5s": ["m5s", "m5s"],
+  "fdi": ["cdx", "fdi"], "lega": ["cdx", "lega"], "fi": ["cdx", "fi"], "nm": ["cdx", "nm"], "pd": ["csx", "pd+articolo-uno"], "avs": ["csx", "avs|europa-verde+sinistra-italiana"], "pe": ["csx", "pe"], "m5s": ["m5s", "m5s"],
   "azione-italia-viva": ["centro", "azione-italia-viva|az+iv"], "italexit-per-l-italia": ["itx", "italexit-per-l-italia"], "unione-popolare": ["up", "unione-popolare"]}},
  "2024-06-09": {"tipo": "europee", "liste": {
   "fdi": ["cdx", "fdi"], "lega": ["cdx", "lega"], "fi": ["cdx", "fi+nm"], "pd": ["csx", "pd"], "avs": ["csx", "avs"], "m5s": ["m5s", "m5s"], "stati-uniti-d-europa": ["sue", "stati-uniti-d-europa|iv+pe"], "az": ["az", "az"], "pace-terra-dignita": ["ptd", "pace-terra-dignita"], "liberta": ["lib", "liberta"]}}

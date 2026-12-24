@@ -16,9 +16,14 @@ import numpy as np
 import confronto as K,media as M,taratura as T
 N=4000;PROC=min(4,os.cpu_count() or 2)
 def dati():return json.loads(K.CACHE.read_text(encoding='utf-8'))
-def stime(R,u,q,s,freno):
-    """le stime con u come lettura dei sondaggi recenti, q il loro peso, s il peso del movimento a 90 giorni"""
+def stime(R,u,q,s,freno,ferma=False):
+    """le stime con u come lettura dei sondaggi recenti, q il loro peso, s il peso del movimento a 90 giorni. ferma: il movimento non sposta il totale delle aree (media.partenza)"""
     X=[dict(data=r['data'],tipo=r['tipo'],giorni=r['giorni'],lista=r['lista'],blocco=r['blocco'],risultato=r['risultato'],senza_memoria=max(.1,(1-q)*r['stime']['gp']+q*r['stime'][u]+s*r['spinta']['90'])) for r in R];me={};per=C.defaultdict(list)
+    if ferma:
+        w=C.defaultdict(list)
+        for r,x in zip(R,X):w[x['data'],x['giorni']].append((max(.1,(1-q)*r['stime']['gp']+q*r['stime'][u]),x))
+        for v in w.values():
+            for (_,x),y in zip(v,M.partenza([(f,x['senza_memoria']) for f,x in v],[M.area(x['lista'],x['blocco']) for _,x in v])):x['senza_memoria']=float(y)
     for x in X:
         c=(x['lista'],x['tipo'],x['data'])
         if c not in me:me[c]=list(T.memoria(X,*c).values())
@@ -29,6 +34,7 @@ def stime(R,u,q,s,freno):
 poli=lambda v,k:tuple(sum(x[k] for x in v if M.area(x['lista'],x['blocco'])==c) for c in('cdx','csx'))
 # ---------- 1. la stima di partenza ----------
 STIME=list(itertools.product(('ult5','ist30','rec','esp14'),(.25,.5,.75,1.),(0,.125,.25,.375),(1,2,4,8,99)))
+OGGI=('rec',M.RECENTI,M.SPINTA,M.FRENO,True)                                    # la regola in uso: quella uscita dalla gara, con il movimento che non sposta i totali (revisione.py)
 def errori(cf):
     R=dati();out={}
     for c in cf:
@@ -41,7 +47,7 @@ def errori(cf):
 FORME=list(itertools.product((0.,-.25,-.5,-.75),(1.,1.1,1.15,1.2,1.25,1.3)))
 def punti(t,x):h=1.06*t.std()*N**-.2;return float(np.log(np.exp(-.5*((t-x)/h)**2).mean()/h/2.5066+1e-4))
 def forme(cf):
-    X,per=stime(dati(),'rec',M.RECENTI,M.SPINTA,M.FRENO);E=sorted({x['data'] for x in X});PAR={d:T.stima([x for x in X if x['data']!=d]) for d in E};out={}
+    X,per=stime(dati(),*OGGI);E=sorted({x['data'] for x in X});PAR={d:T.stima([x for x in X if x['data']!=d]) for d in E};out={}
     for c in cf:
         opp,larg=c;rng=np.random.default_rng(5);o=C.defaultdict(lambda:C.defaultdict(list))
         for (d,g),v in sorted(per.items()):
@@ -55,8 +61,8 @@ def onesta(Y,b):
     n=Y.shape[1];s=np.array([Y[int(np.delete(Y,j,1).mean(1).argmin()),j]-Y[b,j] for j in range(n)]);q=np.quantile(s[np.random.default_rng(3).integers(0,n,(8000,n))].mean(1),[.05,.95]);return [round(float(x),3) for x in(s.mean(),*q)]
 def main():
     with F.ProcessPoolExecutor(PROC) as ex:
-        P={k:v for x in ex.map(errori,[STIME[i::PROC*4] for i in range(PROC*4)]) for k,v in x.items()};Q={k:v for x in ex.map(forme,[FORME[i::PROC*2] for i in range(PROC*2)]) for k,v in x.items()}
-    L,Di=(np.array([P[c][i] for c in STIME]) for i in(0,1));prima,ora=STIME.index(('ult5',.5,.25,4)),STIME.index(('rec',M.RECENTI,M.SPINTA,M.FRENO));f=lambda c:{k:[round(float(np.mean(Q[c][k][q]))) for q in('80','90')] for k in Q[c]};tot=np.array([[-sum(Q[c][k]['punti'][e] for k in Q[c]) for e in range(11)] for c in FORME])
-    o=dict(stime=len(STIME),forme=len(FORME),errore=[round(float(L[i].mean()),2) for i in(prima,ora)],distacco=[round(float(Di[i].mean()),2) for i in(prima,ora)],senza_due=round(float(np.sort(L[ora]-L[prima])[2:].mean()),2),onesta=dict(liste=onesta(L,prima),distacco=onesta(Di,prima),forme=(lambda m,a,b:[-m,-b,-a])(*onesta(tot,FORME.index((0.,1.))))),forchette={str(c):f(c) for c in((0.,1.),(0.,1.15),(-.5,1.2),(T.OPPOSTI,T.LARGHEZZA))})
+        P={k:v for x in ex.map(errori,[(STIME+[OGGI])[i::PROC*4] for i in range(PROC*4)]) for k,v in x.items()};Q={k:v for x in ex.map(forme,[FORME[i::PROC*2] for i in range(PROC*2)]) for k,v in x.items()}
+    L,Di=(np.array([P[c][i] for c in STIME]) for i in(0,1));prima=STIME.index(('ult5',.5,.25,4));ora=[np.array(x) for x in P[OGGI]];f=lambda c:{k:[round(float(np.mean(Q[c][k][q]))) for q in('80','90')] for k in Q[c]};tot=np.array([[-sum(Q[c][k]['punti'][e] for k in Q[c]) for e in range(11)] for c in FORME])
+    o=dict(stime=len(STIME),forme=len(FORME),errore=[round(float(x.mean()),2) for x in(L[prima],ora[0])],distacco=[round(float(x.mean()),2) for x in(Di[prima],ora[1])],senza_due=round(float(np.sort(ora[0]-L[prima])[2:].mean()),2),onesta=dict(liste=onesta(L,prima),distacco=onesta(Di,prima),forme=(lambda m,a,b:[-m,-b,-a])(*onesta(tot,FORME.index((0.,1.))))),forchette={str(c):f(c) for c in((0.,1.),(0.,1.15),(-.5,1.2),(T.OPPOSTI,T.LARGHEZZA))})
     (M.D/'gara.json').write_text(json.dumps(o,ensure_ascii=False,indent=1)+'\n',encoding='utf-8',newline='\n');print(json.dumps(o,ensure_ascii=False,indent=1))
 if __name__=='__main__':sys.stdout.reconfigure(encoding='utf-8');main()
