@@ -40,3 +40,6 @@ html{scroll-padding-top:calc(var(--mh) + 76px)}.modi{margin:4px 0 14px;align-ite
 @media(max-height:499.98px){.scelta{position:static}}
 .guai{flex:1 1 100%;margin:0;color:var(--att)}
 .rot{position:absolute;z-index:3;left:50%;top:14px;transform:translateX(-50%);margin:0;padding:7px 12px;width:max-content;max-width:calc(100% - 120px);background:var(--su);border:1px solid var(--line2);border-radius:8px;font-size:15px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;pointer-events:none}.rot.vis{opacity:1;visibility:visible}
+/* sul computer la mappa sale: titolo nascosto, ricerca nell'angolo vuoto della mappa, i numeri riassuntivi sotto */
+@media(min-width:561px){#mappa>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#mappa>.card{margin-top:18px;padding-top:16px}#mappa .testa{align-items:center}#mappa .testa h3{margin:0}#mappa .modi{margin:0 0 12px}
+  .tela>.cerca{position:absolute;z-index:3;left:12px;top:12px;width:min(300px,42%);margin:0}.tela>.cerca label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tela>.cerca input{background:color-mix(in srgb,var(--bg) 86%,transparent)}}

@@ -126,18 +126,20 @@ function linee(box,date,serie,nomi,{max,min=0,dec=1,punti,scelti,cambia,evidenzi
   tabella(d,['Data',...ids.map(c=>nomi[c])],date.map((q,i)=>[gm(q),...ids.map(c=>serie[c][i]==null?'–':num(serie[c][i],dec))]).reverse());
   ridisegna(box,...(cambia?[l]:evidenzia?[pr]:[]),g,d)}
 
-// forchette: righe {nome,min90,min50,mediana,max50,max90,nota}
-function forchette(box,righe,{min=0,max,riga,passo=10,segno,L=112}={}){
-  const W=larga(box),R=16,P=34,H=righe.length*P+26;max??=Math.ceil(Math.max(...righe.map(r=>r.max90))/10)*10;
+// forchette: righe {nome,min90,min50,mediana,max50,max90,nota}; una riga {titolo,c} fa da intestazione a quelle che seguono. valori: il numero centrale scritto in una colonna a destra ('interi' = senza decimali)
+function forchette(box,righe,{min=0,max,riga,passo=10,segno,L=112,valori}={}){
+  let H=0;const alte=righe.map((r,i)=>{const p=r.titolo?i?32:24:r.sotto?26:34,y=H;H+=p;return[y,p]});H+=26;
+  const W=larga(box),R=valori?50:16;max??=Math.ceil(Math.max(...righe.map(r=>r.max90))/10)*10;
   const x=v=>L+(v-min)/(max-min)*(W-L-R),s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Forchette di previsione. I valori sono nella tabella.'}),g=el('div',null,'g');
   for(let v=min;v<=max;v+=passo)s.append(sv('line',{x1:x(v),x2:x(v),y1:0,y2:H-22,stroke:'var(--line)'}),sv('text',{x:x(v),y:H-6,'text-anchor':'middle'},(segno&&v>0?'+':'')+v));
   if(riga!=null)s.append(sv('line',{x1:x(riga),x2:x(riga),y1:0,y2:H-22,stroke:'var(--mut)','stroke-width':1.5,'stroke-dasharray':'6 4'}));
   const dis=sv('g',{}),sopra=sv('g',{});s.append(dis,sopra);
   righe.forEach((r,i)=>{
-    const y=i*P+P/2;s.insertBefore(sv('text',{x:0,y:y+4,class:'n'},r.nome),dis);dis.append(sv('line',{x1:x(r.min90),x2:x(r.max90),y1:y,y2:y,stroke:r.c||'var(--bar)','stroke-width':3,'stroke-linecap':'round',opacity:r.spento?.45:.9}));
+    const [y0,P]=alte[i],y=y0+P/2;if(r.titolo){const t=sv('text',{x:0,y:y0+P-8,class:'n ti'},r.titolo);t.style.setProperty('--c',r.c);s.insertBefore(t,dis);return}s.insertBefore(sv('text',{x:0,y:y+4,class:'n'},r.nome),dis);dis.append(sv('line',{x1:x(r.min90),x2:x(r.max90),y1:y,y2:y,stroke:r.c||'var(--bar)','stroke-width':valori?6:3,'stroke-linecap':'round',opacity:r.spento?.45:.9}));
     if(r.min50!=null)dis.append(sv('line',{x1:x(r.min50),x2:x(r.max50),y1:y,y2:y,stroke:'var(--bar)','stroke-width':10,'stroke-linecap':'round'}));
     dis.append(sv('circle',{cx:x(r.mediana),cy:y,r:5,fill:r.spento?'var(--card)':'var(--fg)',stroke:r.spento?'var(--mut)':'var(--bg)','stroke-width':2}));
-    const z=sv('rect',{x:0,y:i*P,width:W,height:P,fill:'transparent'});
+    if(valori)s.insertBefore(sv('text',{x:W,y:y+4,class:'n va','text-anchor':'end'},num(r.mediana,valori=='interi'?0:1)),dis);
+    const z=sv('rect',{x:0,y:y0,width:W,height:P,fill:'transparent'});
     tocca(z,e=>fumetto(g,e,r.fumetto||[r.nome,`centrale ${num(r.mediana)}`,`90%: da ${num(r.min90)} a ${num(r.max90)}`,...(r.min50!=null?[`50%: da ${num(r.min50)} a ${num(r.max50)}`]:[]),...(r.nota?[r.nota]:[])],null),()=>via(g));sopra.append(z)});
   g.append(s);box.replaceChildren(g);svela(box,dis)}
 

@@ -94,6 +94,8 @@ def riassunto(nomi,L,o,campione=100):
       coalizioni={c:dict(voti=banda(o['qc'][:,i]),camera=banda(o['sc'][:,i],0),senato=banda(o['ss'][:,i],0)) for i,c in enumerate(nomi)}|{'altri':dict(camera=banda(o['sc'][:,-1],0),senato=banda(o['ss'][:,-1],0))},
       liste={l:dict(voti=banda(o['PC'][:,j]),camera=banda(o['lc'][:,j],0),senato=banda(o['ls'][:,j],0),entra=p(o['lc'][:,j]>0)) for j,l in enumerate(L)})
     r['premio']['nessuno']=p(o['premio']<0)
+    # i seggi delle due coalizioni secondo l'esito: con il premio stanno in due gruppi lontani, e la media di tutte cadrebbe dove non si finisce quasi mai
+    r['esiti']={k:{c:dict(camera=banda(o['sc'][g,i],0),senato=banda(o['ss'][g,i],0)) for c,i in(('csx',b),('cdx',a))} for k,g in(('csx',mag[:,b]),('cdx',mag[:,a]),('nessuno',~mag.any(1))) if g.sum()>=n/100}
     # cento simulazioni da mostrare: ogni esito ne ha quante gliene spettano (resti piu' alti), prese a distanza regolare dal piu' favorevole al csx al piu' favorevole al cdx
     e=np.where(mag[:,a],0,np.where(mag[:,b],1,2));q=np.bincount(e,minlength=3)*campione/n;c=np.floor(q).astype(int)
     for i in np.argsort(-(q-c),kind='stable')[:campione-c.sum()]:c[i]+=1
@@ -147,6 +149,12 @@ def registra(righe):
     with f.open('w',newline='',encoding='utf-8') as x:w=csv.DictWriter(x,list(righe[0]),lineterminator='\n');w.writeheader();w.writerows(v[k] for k in sorted(v))
 def riga(oggi,quando,voto,b,ricostruita=0):
     return dict(data=str(oggi),quando=quando,voto=voto,legge=G.L['attiva'],magg_cdx=b['maggioranza']['cdx'],magg_csx=b['maggioranza']['csx'],nessuna=b['nessuna'],premio_cdx=b['premio']['cdx'],premio_csx=b['premio']['csx'],voti_cdx=b['coalizioni']['cdx']['voti'][0],voti_csx=b['coalizioni']['csx']['voti'][0],ricostruita=ricostruita)
+def confronta():
+    """cache/griglia.json: gli spostamenti di «metti alla prova» rifatti qui, per controllare motore.js con prova_motore.mjs. Serve solo dopo un cambiamento del metodo o della legge, non ogni giorno"""
+    V=J('previsione.json');oggi=dt.date.fromisoformat(V['oggi']);_,L,m,*_=dati(oggi);t=J('taratura.json');R=J('regioni.json');part={l:round(float(x),2) for l,x in zip(L,m)}
+    if part!=V['partenza']:sys.exit('i sondaggi o il metodo sono cambiati dopo l\'ultima previsione: prima si lancia simula.py')
+    with F.ProcessPoolExecutor(min(8,os.cpu_count() or 2)) as ex:g=griglia(J('scenari.json')['scenari'],[('voto',V['giorni']['voto'])] if 'voto' in V['giorni'] else list(V['giorni'].items()),m,L,list(G.L['leggi']),t,R,V['risultati'],ex)
+    f=D.parent/'cache'/'griglia.json';f.parent.mkdir(exist_ok=True);f.write_text(json.dumps(dict(oggi=V['oggi'],partenza=part,passi=PASSI,griglia=g)),encoding='utf-8');print(len(g),'ipotesi in cache/griglia.json')
 def quale(cal,k):return cal['voto'] if k=='voto' else cal['ipotesi'][k]['data']
 def principale(oggi,n):
     cal=CAL.leggi();fase=CAL.fase(cal,dt.datetime.combine(oggi,dt.time(12)))
@@ -157,7 +165,6 @@ def principale(oggi,n):
     with F.ProcessPoolExecutor(min(8,os.cpu_count() or 2)) as ex:
         for x in ex.map(lavoro,lav):out['risultati'].update(x)
         minori={k:v for x in ex.map(con_minori,lav) for k,v in x.items()}
-        out['prova']=dict(passi=PASSI,griglia=griglia(S['scenari'],list(giorni.items()),m,L,leggi,t,R,out['risultati'],ex))
     out['minori']=dict(piu=MINORI,risultati=minori)
     for s in S['scenari']:
         for k in giorni:r=out['risultati'][f'{s}|{G.L["attiva"]}|{k}'];print(f"{s:9} {k:9} maggioranza {r['maggioranza']} nessuna {r['nessuna']}",{c:(v.get('voti'),v['camera'],v['senato']) for c,v in r['coalizioni'].items() if c in('cdx','csx')})
@@ -190,5 +197,5 @@ def prova():
     x=dict(casi=out,brier=m('brier'),brier_secco=m('brier_secco'),brier_ignoranza=round(2/3,3));print({k:v for k,v in x.items() if k!='casi'});(D/'prova_legge.json').write_text(json.dumps(x,ensure_ascii=False),encoding='utf-8')
 if __name__=='__main__':
     for x in(sys.stdout,sys.stderr):x.reconfigure(encoding='utf-8')
-    a=argparse.ArgumentParser();a.add_argument('--oggi');a.add_argument('--prova',action='store_true');a.add_argument('--n',type=int,default=N);a.add_argument('--andamento',metavar='DAL',help='ricostruisce dati/registro.csv da questa data');a=a.parse_args()
-    prova() if a.prova else andamento(dt.date.fromisoformat(a.andamento),a.n) if a.andamento else principale(dt.date.fromisoformat(a.oggi) if a.oggi else dt.date.today(),a.n)
+    a=argparse.ArgumentParser();a.add_argument('--oggi');a.add_argument('--prova',action='store_true');a.add_argument('--griglia',action='store_true',help='i numeri con cui prova_motore.mjs controlla motore.js');a.add_argument('--n',type=int,default=N);a.add_argument('--andamento',metavar='DAL',help='ricostruisce dati/registro.csv da questa data');a=a.parse_args()
+    prova() if a.prova else confronta() if a.griglia else andamento(dt.date.fromisoformat(a.andamento),a.n) if a.andamento else principale(dt.date.fromisoformat(a.oggi) if a.oggi else dt.date.today(),a.n)

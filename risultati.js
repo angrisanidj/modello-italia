@@ -59,15 +59,24 @@ const adatta=()=>{V.volo=0;S.regione=null;V.k=Math.min(W/G.W,H/G.H)*.97;V.x=(W-G
 function dipingi(x,k,ox,oy,scala,Q_=Q){
   const Q=Q_;  x.setTransform(k*scala,0,0,k*scala,ox*scala,oy*scala);x.lineJoin='round';Q.F.forEach((p,c)=>{x.fillStyle=c;x.fill(p,'evenodd');x.strokeStyle=c;x.lineWidth=.7/k;x.stroke(p)});
   const z=k/(V.min||k);if(S.liv!='comuni'||z>2.5){x.strokeStyle='#0a1812';x.lineWidth=(S.liv=='comuni'?.6:1.1)/k;x.stroke(Q.bordi)}if(S.liv=='comuni'||S.liv=='province'){x.strokeStyle=S.liv=='comuni'?'#0a1812':'#eaf5ef';x.lineWidth=1.3/k;x.stroke(Q.reg)}}
-let attesa=0;const disegna=()=>{if(attesa)return;attesa=requestAnimationFrame(()=>{attesa=0;const c=$('tela'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);
+// ridisegnare 7.900 comuni a ogni movimento e' lento sul telefono: mentre la mappa si sposta si muove una foto dell'ultimo disegno, e quello vero si rifa' appena ci si ferma.
+// Dove il disegno e' veloce (FOTO.ms basso), e nel confronto tra due mappe, si ridisegna sempre
+const FOTO={c:document.createElement('canvas'),k:0,x:0,y:0,ms:0,buona:false,t:0};
+function mossa(){
+  if(!FOTO.buona||Q2||FOTO.ms<24){disegna();return}
+  if(!attesa)attesa=requestAnimationFrame(()=>{attesa=0;const x=$('tela').getContext('2d'),q=V.k/FOTO.k;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W*dpr,H*dpr);x.drawImage(FOTO.c,(V.x-FOTO.x*q)*dpr,(V.y-FOTO.y*q)*dpr,FOTO.c.width*q,FOTO.c.height*q)});
+  clearTimeout(FOTO.t);FOTO.t=setTimeout(disegna,110)}
+let attesa=0;const disegna=()=>{clearTimeout(FOTO.t);if(attesa)cancelAnimationFrame(attesa);attesa=requestAnimationFrame(()=>{attesa=0;const t0=performance.now(),c=$('tela'),x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);
   const scelto=(Q,s)=>{if(s==null||!Q.M.has(s))return;const p=new Path2D();G.own.forEach(([a,b],k)=>{const d=Q.chiave[a]==s,e=b>=0&&Q.chiave[b]==s;if(d!=e){const q=G.A[k];p.moveTo(q[0],q[1]);for(let j=2;j<q.length;j+=2)p.lineTo(q[j],q[j+1])}});x.strokeStyle='#fff';x.lineWidth=2.4/V.k;x.stroke(p)};
   const spegni=()=>{if(S.regione==null||!fitte())return;x.fillStyle='#0a1812b8';x.fill(ombra(S.regione))};
   if(!Q2){dipingi(x,V.k,V.x,V.y,dpr);spegni();scelto(Q,S.sel)}
   else{const m=S.taglio*W;[[Q,0,m,S.sel],[Q2,m,W-m,S.com!=null&&S.sel!=null?Q2.chiave[S.com]:null]].forEach(([q,a,l,s])=>{x.save();x.setTransform(dpr,0,0,dpr,0,0);x.beginPath();x.rect(a,0,l,H);x.clip();dipingi(x,V.k,V.x,V.y,dpr,q);spegni();scelto(q,s);x.restore()})}
+  // la copia legge i punti disegnati: cosi' il tempo misurato e' quello vero, anche quando a disegnare e' la scheda grafica
+  if(!Q2){const f=FOTO.c;if(f.width!=c.width||f.height!=c.height){f.width=c.width;f.height=c.height}const y=f.getContext('2d');y.clearRect(0,0,f.width,f.height);y.drawImage(c,0,0);Object.assign(FOTO,{k:V.k,x:V.x,y:V.y,buona:true});requestAnimationFrame(()=>FOTO.ms=performance.now()-t0)}
   const n=$('rnome'),u=S.liv=='comuni'?'un comune':'una provincia';n.hidden=!fitte()||S.regione==null&&(!matchMedia('(pointer:coarse)').matches||V.k>V.min*1.01);if(!n.hidden)n.textContent=S.regione==null?'Tocca una regione per ingrandirla':`${nomeRegione(S.regione)}: tocca ${u}`;
   $('ztutta').hidden=V.k<=V.min*1.01;c.style.touchAction=V.k>V.min*1.01?'none':'pan-y'})};
 function misura(){const c=$('tela');W=$('box').clientWidth;H=Math.round(Math.min(W*1.28,Math.max(460,Math.min(820,innerHeight*.86))));dpr=Math.min(2,devicePixelRatio||1);c.width=W*dpr;c.height=H*dpr;c.style.height=H+'px';adatta();disegna()}
-const zoom=(f,x=W/2,y=H/2)=>{V.volo=0;const k=Math.max(V.min,Math.min(V.min*40,V.k*f));V.x=x-(x-V.x)*k/V.k;V.y=y-(y-V.y)*k/V.k;V.k=k;if(k==V.min)adatta();disegna()};
+const zoom=(f,x=W/2,y=H/2)=>{V.volo=0;const k=Math.max(V.min,Math.min(V.min*40,V.k*f));V.x=x-(x-V.x)*k/V.k;V.y=y-(y-V.y)*k/V.k;V.k=k;if(k==V.min)adatta();mossa()};
 // sul telefono i comuni sono troppo piccoli da toccare: il primo tocco ingrandisce la regione, il secondo sceglie il comune (o la provincia)
 const fitte=()=>S.liv=='comuni'||S.liv=='province',tutta=()=>{const k=Math.min(W/G.W,H/G.H)*.97;return{k,x:(W-G.W*k)/2,y:(H-G.H*k)/2}};
 function vista(r){const b=[1e9,1e9,-1,-1];G.comuni.forEach((c,i)=>{if(c[2]!=r)return;for(let j=0;j<2;j++){b[j]=Math.min(b[j],G.box[i*4+j]);b[j+2]=Math.max(b[j+2],G.box[i*4+j+2])}});const k=Math.min(V.min*14,.92*Math.min(W/(b[2]-b[0]),H/(b[3]-b[1])));return{k,x:W/2-(b[0]+b[2])/2*k,y:H/2-(b[1]+b[3])/2*k}}
@@ -75,7 +84,7 @@ function vista(r){const b=[1e9,1e9,-1,-1];G.comuni.forEach((c,i)=>{if(c[2]!=r)re
 const daAprire=r=>V.k<.8*vista(r).k||(S.regione!=null&&S.regione!=r&&V.k<=V.aperta*1.3);
 function vola(a,fine){
   const da={k:V.k,x:V.x,y:V.y},io=V.volo=Math.random(),t0=performance.now(),ms=calmo.matches?0:380,cx=W/2,cy=H/2,centro=v=>[(cx-v.x)/v.k,(cy-v.y)/v.k],[ax,ay]=centro(da),[bx,by]=centro(a);
-  const passo=()=>{if(V.volo!=io)return;const t=ms?Math.min(1,(performance.now()-t0)/ms):1,q=t*t*(3-2*t),k=da.k*(a.k/da.k)**q,z=a.k==da.k?q:(1/da.k-1/k)/(1/da.k-1/a.k);V.k=k;V.x=cx-(ax+(bx-ax)*z)*k;V.y=cy-(ay+(by-ay)*z)*k;if(t<1){disegna();requestAnimationFrame(passo)}else{Object.assign(V,a,{volo:0});fine?.();disegna()}};passo()}
+  const passo=()=>{if(V.volo!=io)return;const t=ms?Math.min(1,(performance.now()-t0)/ms):1,q=t*t*(3-2*t),k=da.k*(a.k/da.k)**q,z=a.k==da.k?q:(1/da.k-1/k)/(1/da.k-1/a.k);V.k=k;V.x=cx-(ax+(bx-ax)*z)*k;V.y=cy-(ay+(by-ay)*z)*k;if(t<1){mossa();requestAnimationFrame(passo)}else{Object.assign(V,a,{volo:0});fine?.();disegna()}};passo()}
 function apriRegione(r){const a=vista(r);S.regione=r;V.aperta=a.k;S.sel=null;schedaRegione(r);vola(a)}
 // le altre regioni restano visibili ma spente
 const OMBRE=new Map();function ombra(r){if(!OMBRE.has(r)){const p=new Path2D();G.comuni.forEach(c=>{if(c[2]!=r)c[3].forEach(q=>anello(p,q))});OMBRE.set(r,p)}return OMBRE.get(r)}
@@ -85,7 +94,7 @@ function interazione(){
   const c=$('tela'),box=$('box'),D=new Map();let mosso=0,dist=0;const xy=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},sotto=e=>{const[x,y]=xy(e);return trova((x-V.x)/V.k,(y-V.y)/V.k)};
   c.addEventListener('pointerdown',e=>{V.volo=0;D.set(e.pointerId,xy(e));mosso=0;if(D.size==2){const[a,b]=[...D.values()];dist=Math.hypot(a[0]-b[0],a[1]-b[1])}});
   c.addEventListener('pointermove',e=>{const p=xy(e);if(D.has(e.pointerId)){const o=D.get(e.pointerId);D.set(e.pointerId,p);mosso+=Math.abs(p[0]-o[0])+Math.abs(p[1]-o[1]);
-      if(D.size==2){const[a,b]=[...D.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(dist)zoom(d/dist,(a[0]+b[0])/2,(a[1]+b[1])/2);dist=d}else if(mosso>4&&V.k>V.min*1.01){if(!c.hasPointerCapture(e.pointerId))c.setPointerCapture(e.pointerId);box.classList.add('presa');V.x+=p[0]-o[0];V.y+=p[1]-o[1];disegna()}via(box);return}
+      if(D.size==2){const[a,b]=[...D.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(dist)zoom(d/dist,(a[0]+b[0])/2,(a[1]+b[1])/2);dist=d}else if(mosso>4&&V.k>V.min*1.01){if(!c.hasPointerCapture(e.pointerId))c.setPointerCapture(e.pointerId);box.classList.add('presa');V.x+=p[0]-o[0];V.y+=p[1]-o[1];mossa()}via(box);return}
     if(e.pointerType=='touch')return;const i=sotto(e),due=Q2&&xy(e)[0]>S.taglio*W,g=i<0?null:due?Q2.M.get(Q2.chiave[i]):Q.M.get(Q.chiave[i]);if(!g){if(i>=0)fumetto(box,e,[G.comuni[i][0],'Dati mancanti'],null);else via(box);return}fumetto(box,e,[g.nome+(Q2?`, ${due?S.cf:S.a}`:''),...(due?conE(()=>righe(g,4)):righe(g,4)),`Affluenza: ${num(perc(g.v,g.e))}%`],null)});
   const su=e=>{if(D.has(e.pointerId)&&e.type=='pointerup'&&mosso<8&&D.size==1){const i=sotto(e);if(i>=0&&e.pointerType=='touch'&&fitte()&&daAprire(G.comuni[i][2]))apriRegione(G.comuni[i][2]);else if(i>=0){S.com=i;S.sel=Q.chiave[i];scheda(i);disegna()}}D.delete(e.pointerId);dist=0;box.classList.remove('presa')};['pointerup','pointercancel'].forEach(t=>c.addEventListener(t,su));c.addEventListener('pointerleave',()=>via(box));
   // la rotella da sola fa scorrere la pagina; con Ctrl (o ⌘) ingrandisce la mappa. Il gesto a due dita del portatile arriva gia' con ctrlKey
@@ -156,8 +165,8 @@ const anno=()=>I.find(x=>x.cam==S.cam&&x.data.slice(0,4)==S.a);
 // sul telefono la mappa viene prima dei numeri riassuntivi, e le scelte che servono di rado stanno in un riquadro chiuso
 function disponi(){
   const st=innerWidth<=560,o=$('opz');o.hidden=!st;
-  if(st){$('mappa').after($('kpi'));$('box').append($('gioca'));o.append($('ccer'),$('lcf'),$('azm'))}
-  else{$('mappa').before($('kpi'));$('azm').prepend($('gioca'));$('mappa').querySelector('.testa').append($('azm'));$('llis').after($('lcf'));$('mappa').querySelector('.modi').after($('ccer'))}}
+  if(st){$('box').append($('gioca'));o.append($('ccer'),$('lcf'),$('azm'))}
+  else{$('azm').prepend($('gioca'));$('mappa').querySelector('.testa').append($('azm'));$('llis').after($('lcf'));$('box').append($('ccer'))}}   // sul computer la ricerca sta sopra la mappa, nell'angolo vuoto
 function mappa(){
   if(S.cam=='senato'&&S.liv=='circoscrizioni')S.liv='regioni';const co=Object.keys(E.coal).length&&(!E2||Object.keys(E2.coal).length);if(S.mod=='coal'&&!co)S.mod='vince';if(S.lis>=E.liste.length)S.lis=0;
   comando($('liv'),[['comuni','Comuni'],['province','Province'],['regioni','Regioni'],...(S.cam=='camera'?[['circoscrizioni','Circoscrizioni']]:[])],S.liv,k=>{S.liv=k;S.sel=null;mappa()});

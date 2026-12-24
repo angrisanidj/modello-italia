@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Raccoglie in dati/pubblico.json quello che serve alla pagina principale: previsione, medie, sondaggi, prova sulle elezioni passate, ricostruzione."""
-import csv,datetime as dt,json,sys
+"""Raccoglie in dati/pubblico.json quello che serve alla pagina principale: previsione, medie, sondaggi, prova sulle elezioni passate, ricostruzione.
+Le cento simulazioni da mostrare pesano piu' di tutto il resto: li' dentro ci sono solo quelle della previsione di partenza, le altre in dati/ipotesi, un file per ogni
+ipotesi sulle alleanze, che la pagina scarica quando serve. `impronta` dice se i file sono dello stesso calcolo."""
+import csv,datetime as dt,hashlib,json,sys
 from pathlib import Path
 from simula import BLOCCO,SENATO,RUMORE_COLLEGIO
 from taratura import legami
@@ -36,6 +38,14 @@ def main():
         if int(r['sondaggi'])>=5:ist.setdefault(r['istituto'],{})[r['partito']]=[float(r['effetto']),float(r['errore']),int(r['sondaggi'])]
     reg=righe('registro.csv');K=['oggi','ordine','giorni','simulazioni','ultimo_sondaggio','sondaggi','medie','partenza','risultati','minori']
     O=dict({k:V[k] for k in K},fonte=F['aggiornata_al'],calendario=C,scenari=S,legge=L['leggi'],serie=dict(date=tieni,partiti=serie),elenco=E,prova=prova,istituti=ist,ricostruzione=[{k:x[k] for k in('anno','premio','quote','coalizioni','senza_premio')} for x in R],simula=simula,finale=finale,motore=motore,nuovi=nuovi,ricostruiti=max((r['data'] for r in reg if r['ricostruita']=='1'),default=None),registro=[[r['data'],r['quando'],float(r['magg_cdx']),float(r['magg_csx']),float(r['nessuna'])] for r in reg if r['voto']==(C['voto'] if r['quando']=='voto' else C['ipotesi'][r['quando']]['data'])])
+    # le cento simulazioni: nel file principale quelle da cui parte la pagina, e per tutte quante finiscono in ogni esito (Campo Largo, nessuno, centrodestra)
+    ip=O['impronta']=hashlib.sha256(json.dumps(V['risultati'],sort_keys=True).encode()).hexdigest()[:10];parte=f"{S['base']}|{L['attiva']}|{next(iter(V['giorni']))}";ris={};per={}
+    for k,r in V['risultati'].items():
+        r=dict(r);c=r.pop('campione');s,le,q=k.split('|');r['cento']=[sum(x[4]==e for x in c) for e in 'bna'];per.setdefault(s,{})[f'{le}|{q}']=c;ris[k]=r|(dict(campione=c) if k==parte else {})
+    O['risultati']=ris;cart=D/'ipotesi';cart.mkdir(exist_ok=True)
+    for f in cart.glob('*.json'):
+        if f.stem not in per:f.unlink()
+    for s,c in per.items():(cart/f'{s}.json').write_text(json.dumps(dict(impronta=ip,campioni=c),separators=(',',':')),encoding='utf-8',newline='\n')
     f=D/'pubblico.json';f.write_text(json.dumps(O,ensure_ascii=False,separators=(',',':')),encoding='utf-8',newline='\n');print(f.stat().st_size//1024,'KB',len(E),'sondaggi',len(tieni),'date',vicine,len(ist),'istituti')
 if __name__=='__main__':
     for x in(sys.stdout,sys.stderr):x.reconfigure(encoding='utf-8')

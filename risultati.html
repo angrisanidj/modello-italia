@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><meta name="versione" content="e07ade12"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="it"><head><meta charset="utf-8"><meta name="versione" content="f5adf871"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Come ha votato l’Italia: le elezioni politiche dal 1948</title>
 <meta name="description" content="Tutte le elezioni politiche dal 1948 al 2022, Camera e Senato: risultati ufficiali e mappe per comune, provincia, regione e circoscrizione.">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#0a1812">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Modello Italia"><meta property="og:locale" content="it_IT"><meta property="og:title" content="Come ha votato l’Italia: le elezioni politiche dal 1948"><meta property="og:description" content="Tutte le elezioni politiche dal 1948 al 2022, Camera e Senato: risultati ufficiali e mappe per comune, provincia, regione e circoscrizione.">
 <link rel="canonical" href="https://angrisanidj.github.io/modello-italia/risultati.html"><meta property="og:url" content="https://angrisanidj.github.io/modello-italia/risultati.html"><meta property="og:image" content="https://angrisanidj.github.io/modello-italia/immagini/anteprima-risultati.png?v=a310e7f8"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Come ha votato l’Italia: cinque mappe della lista più votata in ogni comune, nel 1948, 1976, 1994, 2018 e 2022"><meta property="og:image:type" content="image/png"><meta name="twitter:image:alt" content="Come ha votato l’Italia: cinque mappe della lista più votata in ogni comune, nel 1948, 1976, 1994, 2018 e 2022"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath d='M0 0h1v3H0z' fill='%23009246'/%3E%3Cpath d='M1 0h1v3H1z' fill='%23fff'/%3E%3Cpath d='M2 0h1v3H2z' fill='%23ce2b37'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500..700&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
-<link rel="stylesheet" href="comune.css?v=d0974163"><link rel="stylesheet" href="risultati.css?v=8a525c51"></head><body>
+<link rel="preload" href="caratteri/source-sans-3.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="caratteri/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="comune.css?v=408d0cfc"><link rel="stylesheet" href="risultati.css?v=c16d4df4"></head><body>
 <nav class="menu" id="menu" aria-label="Pagine del sito"><div class="mi"><a class="mm" href="./">Modello Italia</a><div class="mp"><a href="./">Previsione</a><a href="programmi.html">Programmi</a><a href="test.html">Test</a><a href="risultati.html" aria-current="page">Mappe</a></div><button type="button" id="mse" aria-expanded="false" aria-controls="mpan">Sezioni</button></div><div class="pann" id="mpan" hidden></div></nav>
 <main>
 <header><h1>Come ha votato l’Italia</h1>
@@ -16,13 +15,13 @@
 <p class="m" id="stato" role="status">Caricamento dei dati…</p><noscript><p>JavaScript è disattivato nel tuo browser. Per vedere i risultati è necessario attivarlo.</p></noscript></header>
 <div id="tutto" hidden>
 <div id="scelta" class="scelta"><div class="anni gr" id="anni" role="group" aria-label="Elezione"></div><div class="gr turni" id="cam" role="group" aria-label="Camera o Senato"></div><p class="guai" id="guai" role="status" hidden></p></div>
-<div id="kpi" class="card fat"></div>
 <section id="mappa"><h2>La mappa</h2><div class="card">
 <div class="testa"><div><h3 id="tmap"></h3></div><div class="azm" id="azm"><button type="button" id="gioca" aria-pressed="false">▶ Dal 1948 al 2022</button><button type="button" id="imap">Salva immagine</button></div></div>
 <div class="f modi"><div><span class="m" id="lvl">Livello</span><div class="gr" id="liv" role="group" aria-labelledby="lvl"></div></div><div><span class="m" id="mol">Che cosa mostra</span><div class="gr" id="mod" role="group" aria-labelledby="mol"></div></div><label id="llis" hidden>Lista<select id="lis"></select></label><label id="lcf">Confronta con<select id="cfs"></select></label></div>
-<div class="cerca" id="ccer"><label for="cerca" class="m">Cerca un comune</label><input id="cerca" type="search" autocomplete="off" placeholder="Per esempio Matera"><div id="rcom" class="rcom"></div></div>
+<div class="cerca" id="ccer"><label for="cerca" class="m">Cerca un comune</label><input id="cerca" type="search" autocomplete="off" placeholder="Cerca un comune"><div id="rcom" class="rcom"></div></div>
 <details id="opz" hidden><summary>Altre opzioni: cerca un comune, confronta, salva</summary></details><p class="rnome" id="rnome" role="status" hidden></p><div class="tela" id="box"><div class="zoom"><button type="button" id="ztutta" hidden>Tutta l’Italia</button><button type="button" id="zpiu" aria-label="Ingrandisci">+</button><button type="button" id="zmeno" aria-label="Riduci">−</button></div><p class="rot" id="rot" aria-hidden="true"></p><canvas id="tela" role="img" aria-label="Mappa del voto"></canvas><canvas id="velo" aria-hidden="true"></canvas><b class="annone" id="annoA" aria-hidden="true"></b><b class="annone destra" id="annoB" aria-hidden="true" hidden></b><div id="taglio" class="taglio" role="slider" tabindex="0" aria-label="Sposta il confine tra le due mappe" aria-valuemin="0" aria-valuemax="100" hidden><i>◂ ▸</i></div></div>
 <div id="leg"></div><p class="m" id="smap"></p><p class="m" id="nota"></p><div id="det" class="scheda" aria-live="polite"></div></div></section>
+<div id="kpi" class="card fat"></div>
 <section id="comune"><h2>Il tuo comune dal 1948</h2><p class="m">Come ha votato in tutte le elezioni della Camera. In grigio le liste sotto il 3%. Tocca un anno per i dettagli.</p><div class="card">
 <div class="cerca"><label for="cerca2" class="m">Scegli un comune</label><input id="cerca2" type="search" autocomplete="off" placeholder="Per esempio Matera"><div id="rcom2" class="rcom"></div></div>
 <div id="ccom" hidden><div class="testa"><div><h3 id="tcom"></h3><p class="m" id="scom" role="status"></p></div><button type="button" id="icom">Salva immagine</button></div><div id="bcom"></div><div id="fuori" class="g" aria-hidden="true"></div><div class="es fine"><button type="button" id="lcom">Condividi questo comune</button><span class="m" id="ecom" role="status"></span></div></div></div></section>
@@ -42,4 +41,4 @@
 <a class="rimando" href="test.html"><span class="rv scelte" aria-hidden="true"><i class="si">Tu</i><i>78%</i></span><span class="rt"><em>Il test</em><strong>Con chi sei più d’accordo?</strong><span>Rispondi alle stesse domande e confronta le tue risposte con le posizioni dei partiti.</span></span><span class="rf" aria-hidden="true">→</span></a></div></nav>
 <footer><strong id="condt" style="color:var(--fg)">Condividi la pagina</strong><div class="cond" id="cond" role="group" aria-labelledby="condt"></div><p id="conde" role="status"></p>
 <p class="m">Daniele Angrisani · Elaborazione su dati del Ministero dell’Interno e dell’Istat.</p></footer>
-</main><script src="comune.js?v=237eb57d"></script><script src="risultati.js?v=194165b3"></script></body></html>
+</main><script src="comune.js?v=9bbb9924"></script><script src="risultati.js?v=127645ec"></script></body></html>

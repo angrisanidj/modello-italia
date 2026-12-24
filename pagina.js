@@ -15,6 +15,24 @@ const breveData=d=>gm(d,{day:'numeric',month:'long'}),nomeData=q=>q=='oggi'?'Se 
 const seg=(d,k=1)=>Math.abs(d)<.5/10**k?num(0,k):(d>0?'+':'−')+num(Math.abs(d),k);
 const ora=()=>J.risultati[`${S.sc}|${S.le}|${S.qu}`];
 
+// ---------- cambiare ipotesi ----------
+// dati/pubblico.json ha i risultati di tutte le ipotesi (`cento`: quante simulazioni su 100 vanno a Campo Largo, nessuno, centrodestra) ma le cento simulazioni solo di quella
+// di partenza: le altre stanno in dati/ipotesi, un file per ogni alleanza, e si scaricano quando servono. S cambia solo dopo, cosi' la pagina non mostra mai mezza ipotesi
+async function serve(o){
+  const q=J.giorni[o.qu]!=null?o.qu:Object.keys(J.giorni)[0];if([o.qu,q].every(k=>J.risultati[`${o.sc}|${o.le}|${k}`].campione))return;
+  const leggi=(u,c)=>fetch(u,{cache:c}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}),x=await leggi(`dati/ipotesi/${o.sc}.json?v=${J.impronta}`,'default');
+  if(x.impronta!=J.impronta){const n=await leggi('dati/pubblico.json','reload');if(n.impronta!=x.impronta)throw new Error('ipotesi di un altro calcolo');J=n;TIPICI.clear();PROVA.fatti.clear()}   // la previsione e' stata aggiornata mentre la pagina era aperta
+  Object.entries(x.campioni).forEach(([k,c])=>J.risultati[`${o.sc}|${k}`].campione??=c)}
+const GUAI=el('p',null,'guai');GUAI.setAttribute('role','status');let giroIp=0,rifai=()=>previsione();
+// o: che cosa cambia (sc, le, qu); dove: l'elemento toccato, che resta fermo sullo schermo mentre il resto si ridisegna
+async function scegli(o,dove){
+  const n={sc:S.sc,le:S.le,qu:S.qu,...o},io=++giroIp,prima=J,H=document.documentElement.classList,piano=setTimeout(()=>H.add('carica'),150);GUAI.remove();
+  try{await serve(n)}catch(e){console.error(e);if(io==giroIp){ipotesi();document.querySelectorAll('.alle select').forEach(s=>s.value=S.sc);GUAI.textContent='I dati di questa ipotesi non si sono caricati: controlla la connessione e riprova.';dove.after(GUAI)}return}
+  finally{clearTimeout(piano);if(io==giroIp)H.remove('carica')}
+  if(io!=giroIp)return;const y=dove.getBoundingClientRect().top;Object.assign(S,n);if(o.qu)S.pg=null;J==prima?previsione():rifai();scrollBy({top:dove.getBoundingClientRect().top-y,behavior:'instant'})}
+// un riquadro con un'ipotesi e le sue simulazioni su 100
+const carta=(tag,t,d,f)=>{const b=el(tag,null,'err');b.append(el('b',t),el('span',d),el('i',null,'errb'),el('small'));if(f){b.type='button';b.onclick=f}return b},riempi=(b,n)=>mostraEsiti(b.children[2],b.children[3],n);
+
 // ---------- cento simulazioni ----------
 // ogni riga del campione: seggi di cdx e csx alla Camera e al Senato, e chi ha la maggioranza in tutte e due (o nessuno)
 function esito(c){return c[4]=='n'?'nessuno':c[4]=='a'?'cdx':c[4]=='b'?'csx':'nessuno'}
@@ -54,6 +72,7 @@ function campo(R){
   PRIMA=ora;parlamento();scrutinio.fine?.();if(nascita)scrutinio();
   const a=g.cdx.length,b=g.csx.length,n=g.nessuno.length,primo=a>b?'centrodestra':'Campo Largo',altro=a>b?'Campo Largo':'centrodestra';
   $('csc').textContent=`${J.scenari.scenari[S.sc].nome} · ${LEGGI[S.le][1]} · ${S.qu=='oggi'?'se si votasse oggi':'voto il '+lungo(dataDi(S.qu))}`;
+  $('csp').textContent=`${J.scenari.scenari[S.sc].nome}: ${J.scenari.scenari[S.sc].testo}`;                          // sul telefono la spiegazione delle alleanze sta qui, per far salire i numeri
   const V=votiPrevisti(R);$('cvo').innerHTML='<span>I voti previsti sono invece</span> '+(V.testa?`<span>circa <b>${V.testa}</b> a testa${V.piu?`, con il ${V.piu} avanti di meno di un decimo di punto`:''}.</span>`:`<span>Campo Largo <b>${V.csx}</b></span> <span>Centrodestra <b>${V.cdx}</b></span>`)+(R.pari?' <span>In pratica sono alla pari: differenze di pochi decimi non contano.</span>':['csx','cdx'].every(k=>Math.abs(R.coalizioni[k].voti[0]-(R.maggioranza[k]||0))<3)?' <span>I due numeri si somigliano per caso: misurano cose diverse.</span>':'');
   $('cat').textContent=n>=60?'Il risultato più probabile è un Parlamento senza maggioranza':Math.abs(a-b)<=6?'Testa a testa tra Campo Largo e centrodestra':Math.max(a,b)>=75?`Il ${primo} è nettamente avanti`:`Il ${primo} è avanti, ma il ${altro} può ancora vincere`;
   if(n<60&&Math.min(a,b)<=2&&Math.abs(a-b)>6)$('cat').textContent=`Solo il ${primo} può avere la maggioranza, ma non è certo`}
@@ -93,7 +112,7 @@ function comandiAula(){document.querySelectorAll('.cam2').forEach(g=>{const a=g.
 // quanto conta la data: la stessa ipotesi con un'altra data del voto. Senza questa riga, quando i numeri arrotondati coincidono, sembra che il comando non funzioni
 function effettoData(R){
   const k=S.qu=='voto'?(J.giorni.scadenza!=null?'scadenza':'oggi'):'voto',A=J.risultati[`${S.sc}|${S.le}|${k}`],n=$('cdata');$('cdat').hidden=!A||!J.giorni[k]&&k!='oggi';if($('cdat').hidden)return;
-  const t=r=>{const g=conta(r);return['csx','cdx','nessuno'].map(c=>g[c].length)},a=t(R),b=t(A),f=(r,q)=>`tra ${num(r.coalizioni.cdx.voti[1])} e ${num(r.coalizioni.cdx.voti[2])}% ${q=='oggi'?'se si votasse oggi':pre('il',lungo(dataDi(q)))}`,uguali=Math.max(...a.map((x,i)=>Math.abs(x-b[i])))<2;
+  const t=r=>[r.cento[0],r.cento[2],r.cento[1]],a=t(R),b=t(A),f=(r,q)=>`tra ${num(r.coalizioni.cdx.voti[1])} e ${num(r.coalizioni.cdx.voti[2])}% ${q=='oggi'?'se si votasse oggi':pre('il',lungo(dataDi(q)))}`,uguali=Math.max(...a.map((x,i)=>Math.abs(x-b[i])))<2;
   const elenco=`${b[0]} per il Campo Largo, ${b[1]} per il centrodestra, ${b[2]} senza maggioranza`;
   const lontano=(J.giorni[k]||0)>(J.giorni[S.qu]||0),v=(lontano?R:A).senza_premio_perche,l=(lontano?A:R).senza_premio_perche;                    // v: la data piu' vicina delle due, l: la piu' lontana
   const perche=uguali&&conPremio()&&v&&l&&v.sotto42<l.sotto42&&v.divise>l.divise?` Anche i casi senza maggioranza restano simili, perché due effetti si compensano: con il voto più vicino è più raro che nessuna coalizione arrivi al 42% (${num(v.sotto42,0)} simulazioni su 100 invece di ${num(l.sotto42,0)}), ma è più facile che le due Camere premino coalizioni diverse (${num(v.divise,0)} invece di ${num(l.divise,0)}).`:'';
@@ -101,26 +120,46 @@ function effettoData(R){
   n.textContent=`${k=='oggi'?'Se si votasse oggi':`Con il voto ${pre('il',lungo(dataDi(k)))}`} i numeri sarebbero ${uguali?'quasi gli stessi: ':''}${elenco}. Più il voto è lontano, più i sondaggi possono sbagliare, ${uguali?'ma in tutte e due le direzioni: cambia la forchetta dei voti più del risultato':'e il vantaggio di oggi conta meno'}. Il centrodestra, per esempio, nove volte su dieci sta ${f(lontano?R:A,lontano?S.qu:k)} e ${f(lontano?A:R,lontano?k:S.qu)}.${perche}`}
 
 function previsione(){
-  const R=ora();campo(R);effettoData(R);fatti();tappe();mettiAllaProva();andamento();prova();ipotesi();coalizioni();corte();
+  const R=ora();campo(R);effettoData(R);fatti();tappe();mettiAllaProva();andamento();prova();ipotesi();coalizioni();alleanze();corte();
   const f=(v,d)=>{const s=el('span',num(v[0],d)+' ');s.append(el('small',`(${num(v[1],d)}–${num(v[2],d)})`));return s};
   perCoalizione($('par'),['Lista','Voti %','Camera','Senato','Entra'],Object.entries(R.liste).sort((a,b)=>b[1].voti[0]-a[1].voti[0]).map(([k,v])=>[k,[f(v.voti,1),f(v.camera,0),f(v.senato,0),pct(v.entra)]]),c=>[f(R.coalizioni[c].voti,1)]);ultimoMese()}
 function coalizioni(){
   const R=ora(),K=Object.keys(R.coalizioni);
-  const forc=(id,campo,max,riga,passo)=>forchette($(id),K.filter(k=>R.coalizioni[k][campo]&&k!='altri').map(k=>{const v=R.coalizioni[k][campo];return{nome:B[k]?.[0]=='Movimento 5 Stelle'?'M5S':B[k]?.[0]=='Futuro Nazionale'?'Futuro Naz.':blocco(k),c:colore(k),min90:v[1],max90:v[2],mediana:v[0],fumetto:[blocco(k),`in media ${num(v[0],campo=='voti'?1:0)}`,`nove volte su dieci: da ${num(v[1],campo=='voti'?1:0)} a ${num(v[2],campo=='voti'?1:0)}`]}}),{min:0,max,riga,passo});
-  forc('cv','voti',60,conPremio()?42:null,20);forc('cc','camera',250,201,50);forc('cs','senato',125,101,25);
-  const w=R.senza_premio_perche;$('perche').textContent=(conPremio()&&w?`Quando il premio non scatta i motivi più frequenti sono due: nessuna coalizione arriva al 42% (${num(w.sotto42,0)} simulazioni su 100) oppure le due Camere hanno un primo classificato diverso (${num(w.divise,0)} su 100). La linea tratteggiata indica la soglia del premio nel primo grafico, la maggioranza negli altri due.`:'La linea tratteggiata indica la maggioranza.');
-  $('s1p').textContent=!conPremio()?'Senza premio i seggi seguono i voti, e nessuno si allontana molto dalla media.':S.le=='180-2026'?'Con il premio i seggi si dividono in due gruppi lontani: chi vince arriva a circa 220 deputati, chi perde scende molto sotto la media.':'Con un premio dimezzato i seggi restano divisi in due gruppi, ma più vicini: chi vince ha un margine più piccolo.'}
+  const forc=(id,campo,max,riga,passo)=>forchette($(id),K.filter(k=>R.coalizioni[k][campo]&&k!='altri').map(k=>{const v=R.coalizioni[k][campo];return{nome:B[k]?.[0]=='Movimento 5 Stelle'?'M5S':B[k]?.[0]=='Futuro Nazionale'?'Futuro Naz.':blocco(k),c:colore(k),min90:v[1],max90:v[2],mediana:v[0],fumetto:[blocco(k),`in media ${num(v[0],campo=='voti'?1:0)}`,`nove volte su dieci: da ${num(v[1],campo=='voti'?1:0)} a ${num(v[2],campo=='voti'?1:0)}`]}}),{min:0,max,riga,passo,valori:true,L:104});
+  forc('cv','voti',60,conPremio()?42:null,20);
+  // con il premio i seggi stanno in gruppi lontani: una barra per quando la coalizione vince e una per quando perde (e una per quando non vince nessuno, se succede spesso)
+  const pr={csx:R.maggioranza.csx||0,cdx:R.maggioranza.cdx||0,nessuno:R.nessuna||0},due=conPremio(),VOCI=k=>[[k,'se vince',5],[k=='csx'?'cdx':'csx','se perde',5],['nessuno','nessuno vince',20]].filter(([e,,m])=>R.esiti[e]&&pr[e]>=m),
+    righeSeggi=campo=>K.filter(k=>k!='altri').flatMap(k=>{const c=colore(k),riga=(nome,v,f,x)=>({nome,c,min90:v[1],max90:v[2],mediana:v[0],fumetto:[blocco(k)+(f?', '+f:''),`in media ${num(v[0],0)} seggi`,`nove volte su dieci: da ${num(v[1],0)} a ${num(v[2],0)}`],...x});
+      return due&&(k=='csx'||k=='cdx')?[{titolo:blocco(k),c},...VOCI(k).map(([e,n])=>riga(n,R.esiti[e][k][campo],`${n} (${num(pr[e],0)} simulazioni su 100)`,{sotto:1}))]:[riga(B[k]?.[1]?({m5s:'M5S',fn:'Futuro Naz.'})[k]||blocco(k):blocco(k),R.coalizioni[k][campo])]});
+  [['cc','camera',250,201,50],['cs','senato',125,101,25]].forEach(([id,campo,max,riga,passo])=>forchette($(id),righeSeggi(campo),{min:0,max,riga,passo,valori:'interi',L:due?96:112}));
+  const x=R.esiti.nessuno,tra=v=>`tra ${num(v[1],0)} e ${num(v[2],0)}`,resto=due&&pr.nessuno>=5&&pr.nessuno<20&&x?`In ${su(R.cento[1])} su 100 non vince nessuno: qui il Campo Largo ottiene di solito ${tra(x.csx.camera)} deputati e il centrodestra ${tra(x.cdx.camera)}. `:'';
+  const w=R.senza_premio_perche;$('perche').textContent=resto+(conPremio()&&w?`Quando il premio non scatta i motivi più frequenti sono due: nessuna coalizione arriva al 42% (${num(w.sotto42,0)} simulazioni su 100) oppure le due Camere hanno un primo classificato diverso (${num(w.divise,0)} su 100). La linea tratteggiata è la soglia del premio nel primo grafico, la maggioranza negli altri due.`:'La linea tratteggiata indica la maggioranza.');
+  $('s1p').textContent=!conPremio()?'Senza premio i seggi seguono i voti, e nessuno si allontana molto dalla media.':S.le=='180-2026'?'Con il premio i seggi si dividono in due gruppi lontani: per questo ogni coalizione ha una barra per quando vince, cioè ha la maggioranza in tutte e due le Camere, e una per quando perde.':'Anche con un premio dimezzato i seggi cambiano molto tra chi vince, cioè ha la maggioranza in tutte e due le Camere, e chi perde: ogni coalizione ha una barra per ciascun caso.'}
+
+// ---------- quanto pesano le alleanze ----------
+function alleanze(){
+  const b=$('alle'),N=Object.keys(J.scenari.scenari),q=k=>J.risultati[`${k}|${S.le}|${S.qu}`].cento,L=N.map(k=>q(k)[0]);
+  if(!b.children.length)b.append(...N.map(k=>carta('button',J.scenari.scenari[k].nome,J.scenari.scenari[k].testo,()=>scegli({sc:k},b))));
+  N.forEach((k,i)=>{riempi(b.children[i],q(k));b.children[i].setAttribute('aria-pressed',k==S.sc)});
+  $('allt').textContent=`Secondo chi si allea con chi, il Campo Largo ha la maggioranza in un numero di simulazioni che va da ${Math.min(...L)} a ${Math.max(...L)} su 100. Legge e data del voto sono quelle scelte in alto. Tocca un’ipotesi per vederla in tutta la pagina.`;fuga()}
+// la previsione suppone che gli elettori non reagiscano alle alleanze. Se una parte di quelli del M5S (o anche del PD) restasse a casa, le altre liste salirebbero in proporzione:
+// e' lo stesso conto di «metti alla prova», fatto da motore.js solo quando la scheda e' aperta
+const FUGA=[['Uno su dieci del M5S',{m5s:.1}],['Uno su cinque del M5S',{m5s:.2}],['Uno su dieci di M5S e PD',{m5s:.1,pd:.1}]];
+const casa=f=>{const via=Object.entries(f).reduce((s,[l,q])=>s+J.partenza[l]*q/100,0);return Object.fromEntries(Object.entries(f).map(([l,q])=>[l,Math.round(10*(J.partenza[l]*(1-q)/(1-via)-J.partenza[l]))/10]))};
+function fuga(){
+  const b=$('fuga');if(!b||$('sk1-alle').hidden)return;const co=Object.values(J.scenari.scenari[S.sc].coalizioni),insieme=co.some(c=>c.includes('m5s')&&c.includes('pd'));$('fugab').hidden=!insieme;if(!insieme)return;
+  if(!b.children.length)b.append(...FUGA.map(([t])=>carta('div',t,'')));
+  FUGA.forEach(([,f],i)=>{const c=b.children[i],d=casa(f),{v}=calcola(d,true);c.classList.toggle('attende',!v);c.children[1].textContent=Object.entries(d).map(([l,x])=>`${P[l][1]} al ${num(J.partenza[l]+x)}%`).join(', ');if(v)riempi(c,interi([v[1],v[2],v[0]]));else c.children[3].textContent='Sto facendo le simulazioni…'})}
 
 // ---------- che cosa puo' decidere la Corte costituzionale ----------
 // le quattro questioni del Tribunale di Torino (21 dicembre 2026). Solo la prima cambia la legge usata nella pagina; la seconda si mostra con l'ipotesi del M5S da solo,
 // la terza con un punto in piu' alle liste minori (con_minori in simula.py), la quarta non cambia i seggi. Quando la Corte decide: dati/legge.json, LEGGI e questo riquadro
 function corte(){
-  const q=(sc,le)=>Object.values(conta(J.risultati[`${sc}|${le}|${S.qu}`])).map(x=>x.length),fermo=f=>{const y=$('copr').getBoundingClientRect().top;f();previsione();scrollBy({top:$('copr').getBoundingClientRect().top-y,behavior:'instant'})},
-    voce=(tag,t,d,n)=>{const b=el(tag,null,'err'),i=el('i',null,'errb'),s=el('small');b.append(el('b',t),el('span',d),i,s);mostraEsiti(i,s,n);return b};
+  const q=(sc,le)=>J.risultati[`${sc}|${le}|${S.qu}`].cento;
   const PR=[['180-2026','Resta com’è','70 deputati e 35 senatori'],['premio-dimezzato','Viene ridotto','Un nostro esempio: la metà, 35 e 18'],['senza-premio','Viene cancellato','I seggi si dividono solo in proporzione ai voti']];
-  if(!$('copr').children.length){$('copr').append(...PR.map(([k,t,d])=>{const b=voce('button',t,d,[0,0,0]);b.type='button';b.onclick=()=>fermo(()=>S.le=k);return b}));
-    const b=voce('button','M5S fuori dal Campo Largo','Tocca per vederlo in tutta la pagina',[0,0,0]);b.type='button';b.onclick=()=>fermo(()=>S.sc=S.sc=='m5s-solo'?'base':'m5s-solo');$('copm').append(b);$('cofi').append(voce('div','Più liste minori','',[0,0,0]))}
-  const riempi=(b,n)=>mostraEsiti(b.children[2],b.children[3],n),ades=q(S.sc,S.le),v=J.minori.risultati[`${S.sc}|${S.le}|${S.qu}`],m=$('copm').firstChild;
+  if(!$('copr').children.length){$('copr').append(...PR.map(([k,t,d])=>carta('button',t,d,()=>scegli({le:k},$('copr')))));
+    $('copm').append(carta('button','M5S fuori dal Campo Largo','Tocca per vederlo in tutta la pagina',()=>scegli({sc:S.sc=='m5s-solo'?'base':'m5s-solo'},$('copm'))));$('cofi').append(carta('div','Più liste minori',''))}
+  const ades=q(S.sc,S.le),v=J.minori.risultati[`${S.sc}|${S.le}|${S.qu}`],m=$('copm').firstChild;
   PR.forEach(([k],i)=>{const b=$('copr').children[i];b.setAttribute('aria-pressed',k==S.le);riempi(b,q(S.sc,k))});riempi(m,q('m5s-solo',S.le));m.setAttribute('aria-pressed',S.sc=='m5s-solo');
   const f=$('cofi').firstChild;riempi(f,interi([v[1],v[2],v[0]]));f.children[1].textContent=`Invece di ${ades[0]}, ${ades[1]} e ${ades[2]}`;
   const Se=Object.fromEntries(['csx','cdx'].map(k=>[k,ora().coalizioni[k].senato[0]])),oggi=100-q(S.sc,'180-2026')[1],qui=100-ades[1];
@@ -129,7 +168,7 @@ function corte(){
 // partiti spostarsi da un gruppo all'altro. L'ordine dei gruppi e' lo stesso delle pastiglie sotto l'emiciclo. voci: [[partito, celle]]; totale(c): le prime celle della coalizione
 function perCoalizione(box,testa,voci,totale){
   const co=J.scenari.scenari[S.sc].coalizioni,due=['csx','cdx'],G=[...due.map(c=>[c,B[c][0],voci.filter(([k])=>co[c].includes(k))]),['fuori','Fuori dalle due coalizioni',voci.filter(([k])=>!due.some(c=>co[c].includes(k)))]].filter(g=>g[2].length);
-  let l=box.querySelector('.alle');const att=faseVoto(J.calendario)=='attiva';if(!l&&att){l=el('label',null,'alle');const s=el('select');l.append(el('span','Coalizioni secondo l’ipotesi'),s);scelta(s,Object.entries(J.scenari.scenari).map(([k,v])=>[k,v.nome]),S.sc);s.onchange=()=>{const y=box.getBoundingClientRect().top;S.sc=s.value;previsione();scrollBy({top:box.getBoundingClientRect().top-y,behavior:'instant'})};box.append(l)}
+  let l=box.querySelector('.alle');const att=faseVoto(J.calendario)=='attiva';if(!l&&att){l=el('label',null,'alle');const s=el('select');l.append(el('span','Coalizioni secondo l’ipotesi'),s);scelta(s,Object.entries(J.scenari.scenari).map(([k,v])=>[k,v.nome]),S.sc);s.onchange=()=>scegli({sc:s.value},box);box.append(l)}
   if(l)l.querySelector('select').value=S.sc;box.querySelector('.w')?.remove();
   const t=el('table',null,'tco'),h=el('tr'),a=el('thead');testa.forEach(x=>{const q=el('th',x);q.scope='col';h.append(q)});a.append(h);t.append(a);
   G.forEach(([c,n,v])=>{const b=el('tbody'),r=el('tr',null,'gco'),q=el('th'),s=el('span');q.scope='rowgroup';b.style.setProperty('--c',c=='fuori'?'#98a59e':colore(c));s.append(el('i'),n);q.append(s);r.append(q);const T=c=='fuori'?[]:totale(c);if(!T.length)q.colSpan=testa.length;
@@ -138,7 +177,7 @@ function perCoalizione(box,testa,voci,totale){
   const w=el('div',null,'w');w.append(t);box.append(w)}
 // i comandi stanno sotto il titolo e, quando escono dallo schermo, in un riquadro del menu: li disegna la stessa funzione
 function comandi(box,largo){
-  const cambia=(k,v)=>{S[k]=v;if(k=='qu')S.pg=null;previsione()},QU=[...Object.keys(J.giorni),'oggi'].map(k=>[k,k=='oggi'&&!largo?'Oggi':nomeData(k)]);
+  const cambia=(k,v)=>scegli({[k]:v},box),QU=[...Object.keys(J.giorni),'oggi'].map(k=>[k,k=='oggi'&&!largo?'Oggi':nomeData(k)]);
   const tendina=(n,voci,k)=>{const l=el('label',n),s=el('select');scelta(s,voci,S[k]);s.onchange=()=>cambia(k,s.value);l.append(s);return l},tasti=(n,voci,k)=>{const d=el('div'),g=el('div',null,'gr');g.setAttribute('role','group');g.setAttribute('aria-label',n);gruppo(g,voci,S[k],v=>cambia(k,v));d.append(el('span',n),g);return d};
   const f=document.activeElement,i=box.contains(f)?[...box.querySelectorAll('select,button')].indexOf(f):-1,fare=largo?tasti:tendina;
   box.replaceChildren(tendina('Alleanze',Object.entries(J.scenari.scenari).map(([k,v])=>[k,v.nome]),'sc'),tendina('Legge elettorale',Object.entries(LEGGI).map(([k,v])=>[k,v[0]]),'le'),fare('Quando si vota',QU,'qu'),el('p',J.scenari.scenari[S.sc].testo,'m'));if(i>=0)box.querySelectorAll('select,button')[i]?.focus({preventScroll:true})}
@@ -178,7 +217,7 @@ function prova(){
   $('prova').replaceChildren(box);const ok=R.filter(r=>r.ok).length,E=V.distanze.find(z=>z.giorni==S.pg);
   $('provat').textContent=`A ${S.pg} giorni dal voto la forchetta ha contenuto il risultato ${ok} volte su ${R.length}${ok<R.length?' (in giallo i casi in cui non l’ha fatto)':''}. Il risultato è la somma delle sole liste già presenti nei sondaggi a quella data: per questo può essere più basso di quello ufficiale della coalizione. In media le coalizioni si sono allontanate dalla nostra stima di ${num(E.errore_coalizioni)} punti.`;
   const t=$('dist');t.replaceChildren();tabella(t,['Giorni al voto','Coalizioni','Liste','Liste: ultimi cinque sondaggi','Elezioni'],V.distanze.map(z=>[String(z.giorni),num(z.errore_coalizioni),num(z.errore_medio),num(z.errore_grezza),String(z.elezioni)]));
-  $('distn').textContent=`In punti percentuali. La terza colonna è l’errore della nostra stima, la quarta quello di una semplice media degli ultimi cinque sondaggi. Abbiamo provato anche a prevedere chi avrebbe avuto il premio, con le regole di oggi, nelle politiche dal 2006 al 2022: le probabilità del modello hanno fatto meglio della scelta secca del favorito (indice di errore ${num(V.brier,2)} contro ${num(V.secco,2)}; tirando a caso, ${num(V.caso,2)}), ma sono solo cinque elezioni e nel 2006 il modello avrebbe sbagliato.`}
+  $('distn').textContent=`In punti percentuali. La terza colonna è l’errore della nostra stima, la quarta quello di una semplice media degli ultimi cinque sondaggi. Abbiamo provato anche a prevedere chi avrebbe avuto il premio, con le regole di oggi, nelle politiche dal 2006 al 2022. In media le probabilità del modello sbagliano un po’ meno del puntare tutto sul favorito (indice di errore ${num(V.brier,2)} contro ${num(V.secco,2)}; tirando a caso, ${num(V.caso,2)}), ma il vantaggio viene solo dal 2006, quando si sono sbagliati tutti e due, e dal 2008. Nelle altre tre elezioni il favorito bastava. Cinque casi non dimostrano che il modello sappia indovinare chi vince.`}
 function ricostruzione(){
   const b=$('ric'),N={cdx:'Centrodestra',csx:'Centrosinistra',m5s:'M5S',monti:'Monti',azIv:'Azione-IV',az:'Azione-IV',aziv:'Azione-IV',leu:'LeU',udc:'UDC',sa:'Sin. Arcobaleno'};b.replaceChildren();
   tabella(b,['Elezione','Premio','Seggi alla Camera','Seggi al Senato'],J.ricostruzione.map(r=>{const K=Object.entries(r.coalizioni).filter(([,v])=>v[0]+v[1]>0).sort((a,b)=>b[1][0]-a[1][0]),f=i=>{const s=el('span',null,'el');K.filter(([,v])=>v[i]).slice(0,4).forEach(([k,v])=>s.append(con(colore(k),`${N[k]||blocco(k)} ${v[i]}`)));return s};
@@ -240,7 +279,7 @@ function dvProva(d=Object.fromEntries(mosse())){
   const L=J.ordine,m0=L.map(l=>J.partenza[l]),m=Motore.sposta(m0,L,d),co=J.scenari.scenari[S.sc].coalizioni,t=k=>co[k].reduce((s,l)=>s+m[L.indexOf(l)]-m0[L.indexOf(l)],0);return dvDi(J.risultati[chiaveProva()])+t('csx')-t('cdx')}
 const accorda=(v,dv)=>{if((v[1]-v[0])*dv>=0||Math.abs(v[1]-v[0])>=vicini)return v;const x=Math.floor((v[0]+v[1])/2);return[x,x,100-2*x]};
 // su 100: Campo Largo, nessuno, centrodestra
-const quote=(v,fermo)=>fermo?Object.values(conta(J.risultati[chiaveProva()])).map(x=>x.length):interi([v[1],v[2],v[0]]);
+const quote=(v,fermo)=>fermo?J.risultati[chiaveProva()].cento:interi([v[1],v[2],v[0]]);
 // il conto per gli spostamenti d: se manca lo chiede. Quello del lettore ha la precedenza, quelli degli errori passati aspettano il loro turno
 function calcola(d=Object.fromEntries(mosse()),dopo=false){
   const k=chiaveProva(),id=k+JSON.stringify(d),R=J.risultati[k],vero=[R.maggioranza.cdx,R.maggioranza.csx,R.nessuna];
@@ -281,15 +320,17 @@ function leggiLink(){
   S.sc=x[1];S.le=x[2];if(J.giorni[x[3]]!=null)S.qu=x[3];S.mv={};x[4].split(',').forEach(q=>{const[p,d]=q.split(':'),v=Math.round(10*d)/10;if(J.partenza[p]!=null&&v&&Math.abs(v)<=MASSIMO&&mosse().length<J.ordine.length-2)S.mv[p]=v});return true}
 function mostraProva(){
   const L=J.ordine,m0=L.map(l=>J.partenza[l]),mv=mosse(),m=Motore.sposta(m0,L,Object.fromEntries(mv)),{v,id,tip}=calcola(),vero=quote(null,true);
+  // all'inizio il Parlamento sarebbe lo stesso dell'emiciclo in alto: compare dopo la prima mossa e poi resta
+  if(mv.length)S.mosso=true;$('mpk').classList.toggle('fermo',!S.mosso);
   L.forEach((l,i)=>{const e=$('mp-'+l),d=S.mv[l]||0,o=e.nextSibling;e.value=d;e.setAttribute('aria-valuetext',`${P[l][0]}: ${num(m[i])}%${d?`, ${seg(d)} punti`:''}`);o.replaceChildren(num(m[i])+'%',...(d?[el('small',seg(d))]:[]));e.parentNode.classList.toggle('mosso',!!d)});
   $('mpz').disabled=!mv.length;errori();const come=['2018','2022'].find(a=>mv.length&&uguale(erroreDi(a),S.mv));$('mpdt').textContent=lungo(dataDi(vq()));$('mpe').textContent='';
-  if(tip||!$('mpc1').firstChild)aulaProva(tip||tipiciDi(),v,!mv.length);$('mpa').classList.toggle('attende',!tip);
+  fuga();if(S.mosso&&(tip||!$('mpc1').firstChild))aulaProva(tip||tipiciDi(),v,!mv.length);$('mpa').classList.toggle('attende',!tip);
   $('mpr').classList.toggle('attende',!v);if(!v){if(PROVA.mostrato==null)return;$('mpf').textContent='Sto rifacendo le simulazioni…';return}
   const q=quote(v,!mv.length),K=[['csx','Campo Largo'],['nessuno','Nessuno'],['cdx','Centrodestra']];PROVA.mostrato=id;
   if(!$('mpv').children.length){$('mpv').append(...K.map(([k,n])=>{const d=el('div');d.style.setProperty('--c',B[k][1]);d.append(el('span',n),el('b',String(vero[0])),el('small'));return d}));$('mpb').append(...K.map(([k])=>{const i=el('i');i.style.setProperty('--c',B[k][1]);return i}))}
   K.forEach((_,i)=>{const d=$('mpv').children[i],b=d.children[1];contaFino(b,+b.textContent||0,q[i],350);d.children[2].textContent=q[i]!=vero[i]?`(${vero[i]})`:'';$('mpb').children[i].style.flexGrow=Math.max(.001,q[i])});
   const e=mv.map(([l])=>`${P[l][1]} al ${num(m[L.indexOf(l)])}%`);
-  $('mpf').textContent=mv.length?`${come?`Se i sondaggi sbagliassero come nel ${come}`:`Con ${e.length>1?e.slice(0,-1).join(', ')+' e '+e.at(-1):e[0]}`}, il Campo Largo avrebbe la maggioranza in ${su(q[0])} su 100, il centrodestra in ${q[2]}, nessuno in ${q[1]}.`:'Per ora questi sono i numeri della previsione. Muovi un cursore per cambiarli.'}
+  $('mpf').textContent=mv.length?`${come?`Se i sondaggi sbagliassero come nel ${come}`:`Con ${e.length>1?e.slice(0,-1).join(', ')+' e '+e.at(-1):e[0]}`}, il Campo Largo avrebbe la maggioranza in ${su(q[0])} su 100, il centrodestra in ${q[2]}, nessuno in ${q[1]}.`:'Per ora questi sono i numeri della previsione. '+(S.mosso?'Muovi un cursore per cambiarli.':'Muovi un cursore, o scegli un errore del passato: qui comparirà il Parlamento che ne verrebbe.')}
 
 // ---------- date e fatti ----------
 function fatti(){const g=J.giorni[vq()],b=el('b',g==1?'manca un giorno':`mancano ${g} giorni`);$('mancano').replaceChildren(`Al voto del ${breveData(dataDi(vq()))} `.replace(/del (1|8|11) /,'dell’$1 '),b);$('calp').hidden=!!J.calendario.ufficiale}
@@ -326,14 +367,14 @@ const TESTI={
 async function via_(){
   const r=await fetch('dati/pubblico.json',{cache:'no-cache'});if(!r.ok)throw new Error('dati '+r.status);J=await r.json();await caricaLoghi;crediti($('loghi'),x=>x.oggi);
   const C=J.calendario,F=faseVoto(C);S.qu=Object.keys(J.giorni)[0]||'oggi';
-  const a=$('agg');a.replaceChildren();[['Ultimo aggiornamento',lungo(J.oggi)],['Ultimo sondaggio',lungo(J.ultimo_sondaggio)]].forEach(([k,v])=>{const s=el('span',k+': ');s.append(el('b',v));a.append(s)});if(F=='attiva'){const s=el('span','Sondaggi usati: '),g=el('span');s.append(el('b',mil(J.sondaggi)));g.id='mancano';a.append(s,g)}
+  const a=$('agg');a.replaceChildren();[['Ultimo aggiornamento',lungo(J.oggi)],['Ultimo sondaggio',lungo(J.ultimo_sondaggio),'slargo']].forEach(([k,v,c])=>{const s=el('span',k+': ',c);s.append(el('b',v));a.append(s)});if(F=='attiva'){const s=el('span','Sondaggi usati: ','slargo'),g=el('span');s.append(el('b',mil(J.sondaggi)));g.id='mancano';a.append(s,g)}
   const vecchi=Math.floor((Date.now()-new Date(J.oggi+'T12:00'))/864e5);if(F=='attiva'&&vecchi>3)a.append(el('span',`Attenzione: i dati non si aggiornano da ${vecchi} giorni.`,'att'));
   if(F!='attiva'){                                                                // niente previsione: si tolgono le parti che la mostrano, e nei giorni del divieto anche i sondaggi
     const [t,x]=TESTI[F];$('tit').textContent=t;$('intro').textContent=x;document.title=t;const via=['scelte','mip','mipan','kpi','aula','fin','mpc','and','s1','s4','s8','ptzc','nonso'];if(F=='silenzio')via.push('s3','s5','s6','s7','appr','agg');via.forEach(i=>$(i)?.remove())}
   else{$('dv').textContent=lungo(C.voto);if(C.ufficiale){$('dvt').textContent='Si vota il ';$('dvn').textContent='.'}else $('dvn').textContent='.'}
-  $('tutto').hidden=false;const scenario=F=='attiva'&&leggiLink();if(F=='attiva'){comandiAula();ipotesiNelMenu()}
-  schede('sk1',[['sk1-coal','Per coalizione',coalizioni],['sk1-part','Per partito']]);schede('sk3',[['sk3-media','La media',media],['sk3-mese','L’ultimo mese'],['sk3-uno','Uno per uno',ultimo],['ptzc','Dalla media alla stima']]);schede('sk5',[['sk5-voti','Previsti e veri',prova],['sk5-errore','L’errore medio'],['sk5-ascesa','Partiti in ascesa'],['sk5-regole','Regole provate']]);
-  const tutto=()=>{if(F=='attiva'){previsione();partenza();if(J.finale){$('fin').hidden=false;risultatoFinale($('finb'),J)}}else if(F!='silenzio')prova();if(F!='silenzio'){media();ultimo();confronto();ricostruzione();if($('dso').open)elenco();if($('dis').open)istituti()}};tutto();
+  const scenario=F=='attiva'&&leggiLink();if(F=='attiva')await serve(S);$('tutto').hidden=false;if(F=='attiva'){comandiAula();ipotesiNelMenu()}
+  schede('sk1',[['sk1-coal','Per coalizione',coalizioni],['sk1-part','Per partito'],['sk1-alle','Altre alleanze',fuga]]);schede('sk3',[['sk3-media','La media',media],['sk3-mese','L’ultimo mese'],['sk3-uno','Uno per uno',ultimo],['ptzc','Dalla media alla stima']]);schede('sk5',[['sk5-voti','Previsti e veri',prova],['sk5-errore','L’errore medio'],['sk5-ascesa','Partiti in ascesa'],['sk5-regole','Regole provate']]);
+  const tutto=()=>{if(F=='attiva'){previsione();partenza();if(J.finale){$('fin').hidden=false;risultatoFinale($('finb'),J)}}else if(F!='silenzio')prova();if(F!='silenzio'){media();ultimo();confronto();ricostruzione();if($('dso').open)elenco();if($('dis').open)istituti()}};rifai=tutto;tutto();
   if(F!='silenzio'){$('dso').addEventListener('toggle',()=>$('dso').open&&elenco());$('dis').addEventListener('toggle',()=>$('dis').open&&istituti());
     salva('im2','media-sondaggi',()=>['La media dei sondaggi',`Intenzioni di voto alle politiche, aggiornate al ${lungo(J.oggi)}.`,[['',$('med').querySelector('svg')]]]);
     salva('im3','ultimo-sondaggio',()=>[`Il sondaggio ${J.elenco[S.ul][1]} del ${lungo(J.elenco[S.ul][0])}`,$('uln').textContent,[['',$('ulg').querySelector('svg')]]])}
