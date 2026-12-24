@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="it" data-base="../"><head><meta charset="utf-8"><meta name="versione" content="f77e26c3"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<html lang="it" data-base="../"><head><meta charset="utf-8"><meta name="versione" content="640e116a"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#0a1812"><title>Pannello</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath d='M0 0h1v3H0z' fill='%23009246'/%3E%3Cpath d='M1 0h1v3H1z' fill='%23fff'/%3E%3Cpath d='M2 0h1v3H2z' fill='%23ce2b37'/%3E%3C/svg%3E">
 <link rel="preload" href="../caratteri/source-sans-3.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../caratteri/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../comune.css?v=408d0cfc"><style>
+<link rel="stylesheet" href="../comune.css?v=31295229"><style>
 #porta{max-width:420px;margin:12vh auto 0}#porta label{display:block;margin-bottom:4px}#porta input{width:100%;margin-bottom:12px}
 .cima{margin-bottom:22px}.cima h1{margin:6px 0 8px}.cima .m{margin:0}.int{color:var(--int)}.att{color:var(--att)}.ok{color:var(--ok)}
 /* in alto: quattro riquadri che riassumono e portano alla loro scheda */
@@ -59,7 +59,7 @@ dl.sp{margin:0}dl.sp dt{font-weight:600;margin:0 0 2px}dl.sp dd{margin:0 0 12px;
 <section class="card"><h3>I metodi provati</h3><p class="m">Errore medio per lista: più è basso, meglio è. Le differenze sono piccole e le elezioni sono poche: anche il metodo scelto guadagna poco.</p><div id="rg"></div><details><summary>Gli altri metodi provati il 23 dicembre 2026</summary><div id="rg2"></div></details><details id="dpe"><summary>Pesare i sondaggi per affidabilità e distanza</summary><p class="m" style="margin-top:8px" id="pen"></p><div id="rg3"></div></details></section>
 <h2>L’archivio delle previsioni</h2><p class="m" id="an"></p><section class="card"><div class="f" style="margin-top:0"><label>Confronta oggi con<select id="ad"></select></label></div><div id="ac"></div><details><summary>Tutte le date</summary><div id="at"></div></details></section></div>
 <footer><button id="esci" type="button">Dimentica la chiave in questo browser</button></footer>
-</div></main><script src="../comune.js?v=9bbb9924"></script><script>
+</div></main><script src="../comune.js?v=8f513b87"></script><script>
 // accesso: come nel pannello del modello Francia. La chiave non lascia mai il browser; si conserva un oggetto che apre il file ma da cui non si puo' rileggere
 const U=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 const importa=p=>crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);

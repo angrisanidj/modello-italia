@@ -38,7 +38,7 @@ html.conip{scroll-padding-top:calc(var(--mh) + 58px)}
 #mpk.fermo :is(.mpq>:not(#mpf),.fine){display:none!important}
 .mpb{display:flex;gap:2px;height:12px;margin-top:8px;border-radius:99px;overflow:hidden}.mpb i{flex:1 1 0;background:var(--c);transition:flex-grow .4s}#mpf{min-height:3em;font-size:17px}#mpt{margin-top:4px}#mpa{transition:opacity .2s}#mpa.attende{opacity:.5}.mpq .aule{gap:18px 24px}.mpq .aule h3{font-size:17px}.fine{align-items:center;margin-top:16px}
 #cdat{margin-top:8px}#cdat p{margin:8px 0 0;max-width:80ch}
-#sk1-alle .errs.tutte{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));margin-top:12px}#fugab{padding-top:4px}#alle .err>span{font-size:14px;line-height:1.35}
+#sk4-alle .errs.tutte{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));margin-top:12px}#fugab{padding-top:4px}#alle .err>span{font-size:14px;line-height:1.35}
 .stel{display:none}@media(max-width:700px){.slargo{display:none}.stel{display:block;margin:0 0 4px}#scelte p{display:none}}
 @media(max-width:860px){.mpd{grid-template-columns:minmax(0,1fr)}.mpq{order:2}.ipotesi{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:6px 8px}.ipotesi label{font-size:13px;white-space:nowrap}.ipotesi select{padding:6px 4px 6px 8px;font-size:14px}.ipotesi p{grid-column:1/-1;font-size:14px}}
 /* la pastiglia delle ipotesi sta sopra l'ultimo numero di «Metti alla prova»: si lascia il posto */

@@ -237,8 +237,8 @@ function pulsanteCopia(b,testo,fare){
 // ---------- sezioni che si aprono ----------
 // sul telefono le sezioni segnate con «piega» partono chiuse: si vede il titolo e un tocco le apre
 document.querySelectorAll('section.piega').forEach(s=>{const h=s.querySelector('h2');if(!h)return;const b=el('button',h.textContent,'pieg');b.type='button';h.dataset.menu=h.textContent;const m=v=>{s.classList.toggle('chiusa',!v);b.setAttribute('aria-expanded',v)};b.onclick=()=>{if(matchMedia('(max-width:700px)').matches)m(s.classList.contains('chiusa'))};s.apri=()=>m(true);h.replaceChildren(b);m(false)});
-// un collegamento a una sezione chiusa la apre
-document.addEventListener('click',e=>{const h=e.target.closest?.('a[href^="#"]')?.getAttribute('href');if(h?.length>1)document.getElementById(h.slice(1))?.closest('.chiusa')?.apri?.()});
+// un collegamento a una sezione chiusa la apre; data-scheda dice anche quale scheda mostrare
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]'),h=a?.getAttribute('href');if(a?.dataset.scheda)$(a.dataset.scheda+'-t')?.click();if(h?.length>1)document.getElementById(h.slice(1))?.closest('.chiusa')?.apri?.()});
 // ---------- schede ----------
 // piu' contenuti nello stesso riquadro, uno alla volta. voci: [[id del pannello, titolo, funzione che lo ridisegna]]: un grafico disegnato mentre e' nascosto non conosce la sua larghezza
 function schede(id,voci){

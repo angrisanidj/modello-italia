@@ -139,15 +139,15 @@ function coalizioni(){
 // ---------- quanto pesano le alleanze ----------
 function alleanze(){
   const b=$('alle'),N=Object.keys(J.scenari.scenari),q=k=>J.risultati[`${k}|${S.le}|${S.qu}`].cento,L=N.map(k=>q(k)[0]);
-  if(!b.children.length)b.append(...N.map(k=>carta('button',J.scenari.scenari[k].nome,J.scenari.scenari[k].testo,()=>scegli({sc:k},b))));
+  if(!b.children.length)b.append(...N.map(k=>carta('button',J.scenari.scenari[k].nome,J.scenari.scenari[k].testo.replace(' Il resto non cambia.',''),()=>scegli({sc:k},b))));
   N.forEach((k,i)=>{riempi(b.children[i],q(k));b.children[i].setAttribute('aria-pressed',k==S.sc)});
-  $('allt').textContent=`Secondo chi si allea con chi, il Campo Largo ha la maggioranza in un numero di simulazioni che va da ${Math.min(...L)} a ${Math.max(...L)} su 100. Legge e data del voto sono quelle scelte in alto. Tocca un’ipotesi per vederla in tutta la pagina.`;fuga()}
+  $('allt').textContent=`Secondo chi si allea con chi, la maggioranza va al Campo Largo da ${Math.min(...L)} a ${Math.max(...L)} volte su 100. In ogni ipotesi cambia solo quello che è scritto; legge e data del voto sono quelle scelte in alto.`;fuga()}
 // la previsione suppone che gli elettori non reagiscano alle alleanze. Se una parte di quelli del M5S (o anche del PD) restasse a casa, le altre liste salirebbero in proporzione:
 // e' lo stesso conto di «metti alla prova», fatto da motore.js solo quando la scheda e' aperta
 const FUGA=[['Uno su dieci del M5S',{m5s:.1}],['Uno su cinque del M5S',{m5s:.2}],['Uno su dieci di M5S e PD',{m5s:.1,pd:.1}]];
 const casa=f=>{const via=Object.entries(f).reduce((s,[l,q])=>s+J.partenza[l]*q/100,0);return Object.fromEntries(Object.entries(f).map(([l,q])=>[l,Math.round(10*(J.partenza[l]*(1-q)/(1-via)-J.partenza[l]))/10]))};
 function fuga(){
-  const b=$('fuga');if(!b||$('sk1-alle').hidden)return;const co=Object.values(J.scenari.scenari[S.sc].coalizioni),insieme=co.some(c=>c.includes('m5s')&&c.includes('pd'));$('fugab').hidden=!insieme;if(!insieme)return;
+  const b=$('fuga');if(!b||$('sk4-alle').hidden)return;const co=Object.values(J.scenari.scenari[S.sc].coalizioni),insieme=co.some(c=>c.includes('m5s')&&c.includes('pd'));$('fugab').hidden=!insieme;if(!insieme)return;
   if(!b.children.length)b.append(...FUGA.map(([t])=>carta('div',t,'')));
   FUGA.forEach(([,f],i)=>{const c=b.children[i],d=casa(f),{v}=calcola(d,true);c.classList.toggle('attende',!v);c.children[1].textContent=Object.entries(d).map(([l,x])=>`${P[l][1]} al ${num(J.partenza[l]+x)}%`).join(', ');if(v)riempi(c,interi([v[1],v[2],v[0]]));else c.children[3].textContent='Sto facendo le simulazioni…'})}
 
@@ -373,7 +373,7 @@ async function via_(){
     const [t,x]=TESTI[F];$('tit').textContent=t;$('intro').textContent=x;document.title=t;const via=['scelte','mip','mipan','kpi','aula','fin','mpc','and','s1','s4','s8','ptzc','nonso'];if(F=='silenzio')via.push('s3','s5','s6','s7','appr','agg');via.forEach(i=>$(i)?.remove())}
   else{$('dv').textContent=lungo(C.voto);if(C.ufficiale){$('dvt').textContent='Si vota il ';$('dvn').textContent='.'}else $('dvn').textContent='.'}
   const scenario=F=='attiva'&&leggiLink();if(F=='attiva')await serve(S);$('tutto').hidden=false;if(F=='attiva'){comandiAula();ipotesiNelMenu()}
-  schede('sk1',[['sk1-coal','Per coalizione',coalizioni],['sk1-part','Per partito'],['sk1-alle','Altre alleanze',fuga]]);schede('sk3',[['sk3-media','La media',media],['sk3-mese','L’ultimo mese'],['sk3-uno','Uno per uno',ultimo],['ptzc','Dalla media alla stima']]);schede('sk5',[['sk5-voti','Previsti e veri',prova],['sk5-errore','L’errore medio'],['sk5-ascesa','Partiti in ascesa'],['sk5-regole','Regole provate']]);
+  schede('sk1',[['sk1-coal','Per coalizione',coalizioni],['sk1-part','Per partito']]);schede('sk4',[['sk4-alle','Le alleanze',fuga],['sk4-corte','La Corte costituzionale']]);schede('sk3',[['sk3-media','La media',media],['sk3-mese','L’ultimo mese'],['sk3-uno','Uno per uno',ultimo],['ptzc','Dalla media alla stima']]);schede('sk5',[['sk5-voti','Previsti e veri',prova],['sk5-errore','L’errore medio'],['sk5-ascesa','Partiti in ascesa'],['sk5-regole','Regole provate']]);
   const tutto=()=>{if(F=='attiva'){previsione();partenza();if(J.finale){$('fin').hidden=false;risultatoFinale($('finb'),J)}}else if(F!='silenzio')prova();if(F!='silenzio'){media();ultimo();confronto();ricostruzione();if($('dso').open)elenco();if($('dis').open)istituti()}};rifai=tutto;tutto();
   if(F!='silenzio'){$('dso').addEventListener('toggle',()=>$('dso').open&&elenco());$('dis').addEventListener('toggle',()=>$('dis').open&&istituti());
     salva('im2','media-sondaggi',()=>['La media dei sondaggi',`Intenzioni di voto alle politiche, aggiornate al ${lungo(J.oggi)}.`,[['',$('med').querySelector('svg')]]]);
