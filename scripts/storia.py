@@ -21,14 +21,22 @@ L=[(r"^DC$",'dc','Democrazia Cristiana','#9fc3ee'),(r"^PCI$",'pci','Partito Comu
  (r"^LA ROSA NEL",'rnp','La Rosa nel Pugno','#f0849f'),(r"^U\.D\.EUR",'udeur','Popolari-UDEUR','#e6b5a4'),(r"^INSIEME CON",'insu','Insieme con l’Unione','#7fcf6a'),(r"^IL POPOLO DELLA LIBERTA' - LEGA",'cdxat','Centrodestra','#4b7fd8'),(r"^IL POPOLO DELLA LIB",'pdl','Il Popolo della Libertà','#4f8fe0'),(r"^PARTITO DEMOCRATICO|^PD-UV",'pd','Partito Democratico','#e4663c'),(r"^LA SINISTRA L'A",'sa','La Sinistra l’Arcobaleno','#b3123a'),(r"^LA DESTRA",'destra','La Destra','#7d6750'),(r"^MOVIMENTO PER L'AUT",'mpa','Movimento per l’Autonomia','#6fb7c9'),
  (r"^MOVIMENTO 5",'m5s','Movimento 5 Stelle','#f3c824'),(r"^SCELTA CIVICA|^CON MONTI",'sc','Scelta Civica','#a9bcd8'),(r"^SINISTRA ECOL",'sel','Sinistra Ecologia Libertà','#b3334f'),(r"^RIVOLUZIONE CIV",'rc','Rivoluzione Civile','#e8893a'),(r"^FRATELLI D'IT",'fdi','Fratelli d’Italia','#3f62c9'),(r"^FARE PER",'fare','Fare per Fermare il Declino','#c86a4a'),
  (r"^LIBERI E UG",'leu','Liberi e Uguali','#b3334f'),(r"^\+EUROPA",'pe','+Europa','#e9d25a'),(r"^NOI CON L'IT|^NOI MODERATI",'nm','Noi con l’Italia / Noi Moderati','#b9cbe6'),(r"^POTERE AL POPOLO",'pap','Potere al Popolo','#a3204a'),(r"^CASAPOUND",'cp','CasaPound','#7d6750'),(r"^AZIONE - ITALIA",'aziv','Azione - Italia Viva','#cc62b8'),(r"^ALLEANZA VERDI",'avs','Alleanza Verdi e Sinistra','#6fbf5f'),(r"^ITALEXIT",'itx','Italexit','#6fa8b8'),
- (r"^UNIONE POPOLARE CON",'up','Unione Popolare','#a3204a'),(r"^ITALIA SOVRANA",'isp','Italia Sovrana e Popolare','#b05a4a'),(r"^SUD CHIAMA",'scn','Sud chiama Nord','#e39b4a'),(r"^CAMPOBASE",'csxat','Centrosinistra con Azione-Italia Viva','#e4663c'),(r"^IMPEGNO CIV",'ic','Impegno Civico','#c98a9a'),(r"^IL MEGAFONO",'meg','Il Megafono','#d8794f'),
+ (r"^UNIONE POPOLARE CON",'up','Unione Popolare','#a3204a'),(r"^ITALIA SOVRANA",'isp','Italia Sovrana e Popolare','#b05a4a'),(r"^SUD CHIAMA",'scn','Sud chiama Nord','#e39b4a'),(r"^CAMPOBASE",'csxat','Centrosinistra con Azione - Italia Viva','#e4663c'),(r"^IMPEGNO CIV",'ic','Impegno Civico','#c98a9a'),(r"^IL MEGAFONO",'meg','Il Megafono','#d8794f'),
  (r"^UV|^UNIONE VALD|^L\.VALLE|^VALLEE D|^POUR VAL|^DEM\.POP|^FEDERALISMO",'uv','Autonomisti valdostani','#b594e0'),(r"^AUT\.?\s?LIB|^AUTONOMIE LIB",'ald','Autonomie Liberté Démocratie','#d58fd0'),(r"^IND",'ind','Indipendenti','#9aa5bd'),(r"^PART\.NAZ\.PENS|^PARTITO PENS",'pens','Partito Pensionati','#b7a3c9')]
 L=[(re.compile(a),b,c,d) for a,b,c,d in L]
-FI={'DC-PRI':'DC-PRI','DC-PSDI':'DC-PSDI','DC-UV-RV-PSDI':'DC-Union Valdôtaine-PSDI','DC-RV-UV-UVP-PRI':'DC-Union Valdôtaine-PRI','P.CONTADINI D\'ITALIA':'Partito dei Contadini','UN.SOCIAL.INDIP.':'Unione Socialista Indipendente','UNITA\'POPOLARE':'Unità Popolare','ALL.DEMOC.NAZIONALE':'Alleanza Democratica Nazionale'}
+FI={'DC-PRI':'DC-PRI','DC-PSDI':'DC-PSDI','DC-UV-RV-PSDI':'DC-Union Valdôtaine-PSDI','DC-RV-UV-UVP-PRI':'DC-Union Valdôtaine-PRI','P.CONTADINI D\'ITALIA':'Partito dei Contadini','UN.SOCIAL.INDIP.':'Unione Socialista Indipendente','UNITA\'POPOLARE':'Unità Popolare','ALL.DEMOC.NAZIONALE':'Alleanza Democratica Nazionale',
+    # nomi che la regola qui sotto scriverebbe male: accenti persi nel file, sigle, parole straniere
+    "FUTURO E LIBERTA'":'Futuro e Libertà',"ALL.MUNICIPALITA'":'All. Municipalità','UNITA DELLA SINISTRA':'Unità della Sinistra','UNION FUR SUD TIROL':'Union für Südtirol','UNION VALDOTAINE PROGRESSISTE':'Union Valdôtaine Progressiste','POUR L?AUTONOMIE ? PER L?AUTONOMIA':'Pour l’Autonomie - Per l’Autonomia','POUR TOUS PER TUTTI PE TCHEUT':'Pour Tous Per Tutti Pe Tcheut','CPA':'Caccia Pesca Ambiente (CPA)','LA LEGA CAS-PENS.':'La Lega Casalinghe-Pensionati','FI-CCD':'Forza Italia-CCD','USCS':'USCS','MIR - MODERATI IN RIVOLUZIONE':'MIR - Moderati in Rivoluzione','MPA - PARTITO DEI SICILIANI':'MPA - Partito dei Siciliani','GRANDE SUD - MPA':'Grande Sud - MPA','ITALIA AGLI ITALIANI':'Italia agli Italiani'}
 def leggibile(n):
     n=n.strip().rstrip('!')
     if n in FI:return FI[n]
-    x=n.replace('?','–').title().replace("'S ","'s ");x=re.sub(r"\b(Di|Del|Della|Delle|Dei|E|Per|Con|A|Il|La|In|D'|L')\b",lambda m:m[0].lower() if m.start() else m[0],x);return re.sub(r"\b(Pci|Psi|Dc|Pri|Pli|Psdi|Msi|Pdup|Pr|Uv|Uvp|Rv|Pd|Svp|Udc|Cas)\b",lambda m:m[0].upper(),x).replace("'",'’')
+    x=re.sub(r'\.(?=[^\W\d_])','. ',n.replace('?','–').title().replace("'S ","'s "));x=re.sub(r"\b(Di|Del|Della|Delle|Dei|E|Per|Con|A|Il|La|In|D'|L')\b",lambda m:m[0].lower() if m.start() else m[0],x);return re.sub(r"\b(Pci|Psi|Dc|Pri|Pli|Psdi|Msi|Pdup|Pr|Uv|Uvp|Rv|Pd|Svp|Udc|Cas)\b",lambda m:m[0].upper(),x).replace("'",'’')
+# circoscrizioni: maiuscole sbagliate dalla regola delle liste, accenti e lettere persi nei file del Ministero
+LUOGHI=[('-la Spezia','-La Spezia'),('Reggio Nell’','Reggio nell’'),('S_Dtirol','Südtirol'),('Forli’','Forlì'),('Ravenna-Forli','Ravenna-Forlì'),('Caltanisetta','Caltanissetta'),('/Sudtirol','/Südtirol'),('Trentino Alto Adige','Trentino-Alto Adige'),('Friuli Venezia Giulia','Friuli-Venezia Giulia'),('Emilia Romagna','Emilia-Romagna')]
+def luogo(n):
+    x=leggibile(n)
+    for a,b in LUOGHI:x=x.replace(a,b)
+    return x
 def famiglia(n):
     m=re.sub(r'\s+',' ',n.upper().strip())
     for r,k,nome,col in L:
@@ -58,7 +66,7 @@ def una(x):
             for l,q in o['l'].items():z[ix.get(l,al)]+=q
         f=[];[f.extend((l,round(q))) for l,q in sorted(z.items(),key=lambda y:-y[1]) if round(q)>0];righe.append((i,pi[prov[i]],ci_(circ.most_common(1)[0][0]),e,v,len(pos[i]),f))
     fuori=sum(sum(O[k]['l'].values()) for k in male);E=dict(cam=cam,data=data,liste=[dict(n=FA[k][0],c=FA[k][1],**({'k':CO[k]} if CO.get(k) else {})) for k in tieni],coal={k:dict(n=v[0],c=v[1]) for k,v in COAL.items() if k in CO.values()},
-      tot=[round(T[k]) for k in tieni]+[round(tot-sum(T[k] for k in tieni))],el=sum(o['e'] for o in O.values()),vo=sum(o['v'] for o in O.values()),pr=pr,ci=[leggibile(c) for c in ci],i=[r[0] for r in righe],p=[r[1] for r in righe],**({'z':[r[2] for r in righe]} if cam=='camera' else {}),e=[r[3] for r in righe],v=[r[4] for r in righe],n=[r[5] for r in righe],l=[r[6] for r in righe],gen=gen,manca=sorted(manca),fuori=dict(voti=round(fuori),comuni=len(male)))
+      tot=[round(T[k]) for k in tieni]+[round(tot-sum(T[k] for k in tieni))],el=sum(o['e'] for o in O.values()),vo=sum(o['v'] for o in O.values()),pr=pr,ci=[luogo(c) for c in ci],i=[r[0] for r in righe],p=[r[1] for r in righe],**({'z':[r[2] for r in righe]} if cam=='camera' else {}),e=[r[3] for r in righe],v=[r[4] for r in righe],n=[r[5] for r in righe],l=[r[6] for r in righe],gen=gen,manca=sorted(manca),fuori=dict(voti=round(fuori),comuni=len(male)))
     return x,E,[k[2] for k in male]
 def main():
     U.mkdir(parents=True,exist_ok=True);lav=[(c,d) for c in('camera','senato') for d in S.DATE];sel=sys.argv[1:]

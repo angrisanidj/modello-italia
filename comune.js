@@ -47,6 +47,8 @@ document.addEventListener('pointerdown',()=>document.querySelectorAll('.tip').fo
 const ridisegna=(box,...n)=>{const a=[...box.querySelectorAll('details')].map(d=>d.open);box.replaceChildren(...n);box.querySelectorAll('details').forEach((d,i)=>{if(a[i])d.open=true})};
 // la differenza tra due numeri come si leggono in pagina, gia' arrotondati: da 7,2 a 7,2 e' zero anche se sotto ci sono centesimi diversi
 const scarto=(a,b,k=1)=>(Math.round(a*10**k)-Math.round(b*10**k))/10**k;
+// il nome del partito con la preposizione e l'articolo, se lo vuole: «con la Lega», «del Partito Democratico», «di Forza Italia»; con '' solo l'articolo
+const conArticolo=(p,k)=>({con:['con il ','con la ','con '],di:['del ','della ','di '],'':['il ','la ','']})[p][k=='pd'||k=='m5s'?0:k=='lega'?1:2]+P[k][0];
 const quanti=(n,uno,molti)=>`${n} ${n=='1'?uno:molti}`;                              // anche '1' scritto come testo
 const su100=x=>x<1?'<1':x>99?'>99':String(Math.round(x));
 // ---------- movimento ----------

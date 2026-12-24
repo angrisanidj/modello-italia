@@ -25,9 +25,9 @@ SCHEMA=dict(type='object',required=['spiegazione','proposte','novita'],propertie
     proposte=dict(type='array',items=dict(type='object',required=['partito','domanda','posizione','citazione','nota','fonte','url','data'],properties=dict(
         partito=testo_("sigla del partito, come nell'elenco"),domanda=testo_('codice della domanda, per esempio F1'),
         posizione=dict(type='string',enum=['si','no','cond'],description="cond = favorevole, ma solo in parte o a una condizione dichiarata"),
-        condizione=testo_("solo con cond: la condizione in poche parole, per esempio 'solo a guerra finita'"),
+        condizione=testo_("solo con cond: la condizione in poche parole, per esempio 'solo a guerra finita'. In pagina completa la frase «Favorevole, ma …»"),
         citazione=testo_(f'la frase esatta copiata dalla pagina, al massimo {PAROLE} parole'),
-        nota=testo_('una frase descrittiva per i lettori: chi lo dice e dove, senza giudizi'),
+        nota=testo_('una frase completa per i lettori, con il verbo: chi lo dice e dove, senza giudizi. Si legge subito dopo la condizione, quindi non la ripete'),
         fonte=testo_('nome della testata o del documento, per esempio Corriere della Sera'),
         url=testo_('indirizzo https della pagina che contiene la citazione'),data=testo_('data della dichiarazione, AAAA-MM-GG')))),
     novita=dict(type='array',items=dict(type='object',required=['tipo','fatto','url','data'],properties=dict(
@@ -66,7 +66,7 @@ def domande(J):return {d['q']:d for t in J['temi'] for d in t['domande']}
 def trova(J,p,q):return next((r for r in J['posizioni'] if r['partito']==p and r['domanda']==q),None)
 def detto(r):
     if not r:return 'senza posizione'
-    return {'si':'sì','no':'no','cond':'sì, '+(r.get('condizione') or 'in parte')}[r['posizione']]
+    return {'si':'sì','no':'no','cond':'sì, ma '+(r.get('condizione') or 'solo in parte')}[r['posizione']]
 
 def prepara(cartella):
     J=leggi(POS);T=domande(J);S=leggi(SCARTATE,[]);c=Path(cartella);c.mkdir(parents=True,exist_ok=True);oggi=dt.date.today();cal=leggi(D/'calendario.json');sc=leggi(D/'scenari.json');L=leggi(D/'legge.json')
