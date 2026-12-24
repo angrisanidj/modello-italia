@@ -127,7 +127,7 @@ function previsione(){
   const f=(v,d)=>{const s=el('span',num(v[0],d)+' ');s.append(el('small',`(${num(v[1],d)}–${num(v[2],d)})`));return s};
   perCoalizione($('par'),['Lista','Voti %','Camera','Senato','Entra'],Object.entries(R.liste).sort((a,b)=>b[1].voti[0]-a[1].voti[0]).map(([k,v])=>[k,[f(v.voti,1),f(v.camera,0),f(v.senato,0),pct(v.entra)]]),c=>[f(R.coalizioni[c].voti,1)]);ultimoMese()}
 function coalizioni(){
-  const R=ora(),K=Object.keys(R.coalizioni);
+  const R=ora(),K=['csx','cdx',...Object.keys(R.coalizioni).filter(k=>k!='csx'&&k!='cdx').sort((a,b)=>(R.coalizioni[b].voti?.[0]||0)-(R.coalizioni[a].voti?.[0]||0))].filter(k=>R.coalizioni[k]);   // stesso ordine del resto della pagina: Campo Largo, centrodestra, gli altri dal piu' votato
   const forc=(id,campo,max,riga,passo)=>forchette($(id),K.filter(k=>R.coalizioni[k][campo]&&k!='altri').map(k=>{const v=R.coalizioni[k][campo];return{nome:B[k]?.[0]=='Movimento 5 Stelle'?'M5S':B[k]?.[0]=='Futuro Nazionale'?'Futuro Naz.':blocco(k),c:colore(k),min90:v[1],max90:v[2],mediana:v[0],fumetto:[blocco(k),`in media ${num(v[0],campo=='voti'?1:0)}`,`nove volte su dieci: da ${num(v[1],campo=='voti'?1:0)} a ${num(v[2],campo=='voti'?1:0)}`]}}),{min:0,max,riga,passo,valori:true,L:104});
   forc('cv','voti',60,conPremio()?42:null,20);
   // con il premio i seggi stanno in gruppi lontani: una barra per quando la coalizione vince e una per quando perde (e una per quando non vince nessuno, se succede spesso)
@@ -316,7 +316,7 @@ function mettiAllaProva(){
 // se si ripetessero gli sbagli del 2018 o del 2022, su tutte le liste insieme e alla stessa distanza dal voto (pubblica.py)
 const erroreDi=a=>Object.fromEntries(Object.entries(J.simula.errori[vq()][a].sposta).filter(([,d])=>d).map(([l,d])=>[l,Math.max(-MASSIMO,Math.min(MASSIMO,d))])),uguale=(a,b)=>J.ordine.every(l=>(a[l]||0)==(b[l]||0));
 // una barra con le simulazioni su 100 dei tre esiti, e gli stessi numeri scritti sotto
-const mostraEsiti=(barra,testo,q)=>{barra.replaceChildren(...['csx','nessuno','cdx'].flatMap((k,i)=>{if(!q[i])return[];const s=el('i');s.style.background=B[k][1];s.style.flex=q[i];return[s]}));testo.replaceChildren(...['Campo Largo','nessuno','centrodestra'].flatMap((n,i)=>{const s=el('span');s.append(el('b',q[i]),' '+n);return[s,' ']}))};
+const mostraEsiti=(barra,testo,q)=>{barra.replaceChildren(...['csx','nessuno','cdx'].flatMap((k,i)=>{if(!q[i])return[];const s=el('i');s.style.background=B[k][1];s.style.flex=q[i];return[s]}));testo.replaceChildren(...['Campo Largo','nessuno','centrodestra'].flatMap((n,i)=>{const s=el('span');s.style.setProperty('--c',B[['csx','nessuno','cdx'][i]][1]);s.append(el('b',q[i]),' '+n);return[s,' ']}))};
 function errori(){
   $('mpes').querySelectorAll('.err').forEach(b=>{const a=b.dataset.a,x=J.simula.errori[vq()][a],d=erroreDi(a),su=Object.entries(x.allora).sort((p,q)=>Math.abs(q[1])-Math.abs(p[1])).slice(0,2),[,t,barra,n]=b.children;b.setAttribute('aria-pressed',uguale(d,S.mv));
     t.textContent=su.map(([l,e])=>`${P[l][1]} ${num(Math.abs(e))} punti ${e>0?'sopra':'sotto'}`).join(', ')+' i sondaggi';if(!PROVA.visto)return;const{v}=calcola(d,true);b.classList.toggle('attende',!v);if(!v){n.textContent='Sto facendo le simulazioni…';return}

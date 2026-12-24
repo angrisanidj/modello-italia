@@ -36,10 +36,16 @@ html{scroll-padding-top:calc(var(--mh) + 76px)}.modi{margin:4px 0 14px;align-ite
 @media(max-width:560px){.st>.stx{padding:12px}.stl{grid-template-columns:minmax(0,1fr)}}
 .rnome{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--acc)}
 /* con l'indice a sinistra i diciannove anni stanno ancora su una riga */
-@media(min-width:1180px) and (max-width:1420px){.conindice .anni{gap:3px}.conindice .anni button{padding:6px 4px;font-size:14px;min-width:0}}
+@media(min-width:1000px) and (max-width:1420px){.conindice .anni{gap:3px}.conindice .anni button{padding:6px 4px;font-size:14px;min-width:0}}
+@media(min-width:1000px) and (max-width:1260px){.conindice .anni button{padding:6px 2px}}
 @media(max-height:499.98px){.scelta{position:static}}
 .guai{flex:1 1 100%;margin:0;color:var(--att)}
 .rot{position:absolute;z-index:3;left:50%;top:14px;transform:translateX(-50%);margin:0;padding:7px 12px;width:max-content;max-width:calc(100% - 120px);background:var(--su);border:1px solid var(--line2);border-radius:8px;font-size:15px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;pointer-events:none}.rot.vis{opacity:1;visibility:visible}
 /* sul computer la mappa sale: titolo nascosto, ricerca nell'angolo vuoto della mappa, i numeri riassuntivi sotto */
 @media(min-width:561px){#mappa>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#mappa>.card{margin-top:18px;padding-top:16px}#mappa .testa{align-items:center}#mappa .testa h3{margin:0}#mappa .modi{margin:0 0 12px}
-  .tela>.cerca{position:absolute;z-index:3;left:12px;top:12px;width:min(300px,42%);margin:0}.tela>.cerca label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tela>.cerca input{background:color-mix(in srgb,var(--bg) 86%,transparent)}}
+  .tela>.cerca{position:absolute;z-index:3;left:12px;top:12px;width:min(300px,28%);margin:0}.tela>.cerca label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tela>.cerca input{background:color-mix(in srgb,var(--bg) 86%,transparent)}}
+/* con lo spazio, a destra della mappa: ricerca, risultato del Comune toccato, colori. Prima il risultato compariva sotto la mappa, fuori dallo schermo */
+@media(min-width:1000px){.mdue{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:0 24px;align-items:start}.mlat{display:flex;flex-direction:column;min-width:0}.mlat>.cerca{order:-2;max-width:none;margin:0 0 14px}.mlat>.cerca label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #det{order:-1;margin:0 0 18px!important;padding:0 0 18px!important;border:0!important;border-bottom:1px solid var(--line)!important}#det:empty::before{content:"Tocca un punto della mappa per vedere il risultato.";color:var(--mut)}
+  .mlat .leg.orizz{flex-direction:column;gap:5px;margin-top:0}.mlat .leg.orizz+.leg.orizz{margin-top:16px}.mlat .leg.orizz b{flex:none}
+  .mlat .br{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;grid-auto-flow:dense}.mlat .br .t{grid-column:1/-1;height:9px;margin-bottom:6px}.mlat .doppia{grid-template-columns:minmax(0,1fr)}.mlat .vst{white-space:normal;text-align:left}}
