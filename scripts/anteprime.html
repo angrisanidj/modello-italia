@@ -16,7 +16,7 @@ const p=new URLSearchParams(location.search).get('p'),T={
  previsione:['Elezioni politiche 2027','Chi avrà la\nmaggioranza?','Sondaggi, seggi e probabilità'],
  programmi:['Elezioni politiche 2027','Chi propone cosa','Partito per partito, con frasi e fonti'],
  test:['Elezioni politiche 2027','Con chi sei\npiù d’accordo?',''],
- risultati:['Dal 1948 al 2022, comune per comune','Come ha\nvotato l’Italia','']}[p];
+ risultati:['Dal 1948 al 2022, Comune per Comune','Come ha\nvotato l’Italia','']}[p];
 document.body.className=p;$('sopra').textContent=T[0];document.querySelector('h1').textContent=T[1];$('sotto').textContent=T[2];
 const fatto=()=>document.fonts.ready.then(()=>{document.title='pronta'});
 (async()=>{
@@ -30,7 +30,7 @@ const fatto=()=>document.fonts.ready.then(()=>{document.title='pronta'});
     // cinque temi con molte risposte, di argomenti diversi: se cambia una di queste posizioni si rilancia anteprime.py
     ['X1','E1','F4','D1','I2'].forEach(q=>{g.append(el('p',D.find(d=>d.q==q).nome.replace(/ \(.*/,'')));O.forEach(k=>{const r=J.posizioni.find(r=>r.partito==k&&r.domanda==q)?.posizione||'nd';g.append(el('i',{si:'✓',no:'✕',cond:'~',nd:'–'}[r],'seg '+(r=='cond'?'mezzo':r)))})});document.body.append(g)}
   if(p=='test'){const q=el('div');q.id='qz';['Salario minimo per legge','Ritorno al nucleare','Legge sul fine vita'].forEach(t=>{const d=el('div');d.append(el('span',t+'?'),el('b','Sì'),el('b','No'));q.append(d)});document.body.append(q)}
-  if(p=='risultati'){   // le mappe le disegna la pagina vera, comune per comune
+  if(p=='risultati'){   // le mappe le disegna la pagina vera, Comune per Comune
     const f=el('iframe');f.src='../risultati.html#camera-1948';document.body.append(f);await new Promise(r=>f.onload=r);const w=f.contentWindow,box=el('div');box.id='mappe';while(!w.eval('typeof Q!="undefined"&&!!Q'))await new Promise(r=>setTimeout(r,100));
     for(const a of ['1948','1976','1994','2018','2022']){await w.eval(`S.a='${a}';carica()`);const c=el('canvas');c.width=675;c.height=870;w.X=c.getContext('2d');w.eval(`(()=>{const k=Math.min(675/G.W,870/G.H)*.99,m=V.min;V.min=k;dipingi(X,k,(675-G.W*k)/2,(870-G.H*k)/2,1);V.min=m})()`);const d=el('div');d.append(c,a);box.append(d)}
     f.remove();document.body.append(box)}

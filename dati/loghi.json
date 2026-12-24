@@ -1184,18 +1184,6 @@
     "libero": false
    },
    {
-    "file": "min-lega-nord-1987.webp",
-    "v": "b675a595",
-    "dal": 1987,
-    "al": 1987,
-    "oggi": false,
-    "autore": "archivio del Ministero dell’Interno",
-    "licenza": "marchio del partito",
-    "licenza_url": "",
-    "pagina": "https://elezionistorico.interno.gov.it/",
-    "libero": false
-   },
-   {
     "file": "min-lega-nord-1992.webp",
     "v": "6597baf4",
     "dal": 1992,
@@ -1224,6 +1212,20 @@
     "v": "b492df3e",
     "dal": 1996,
     "al": 1996,
+    "oggi": false,
+    "autore": "archivio del Ministero dell’Interno",
+    "licenza": "marchio del partito",
+    "licenza_url": "",
+    "pagina": "https://elezionistorico.interno.gov.it/",
+    "libero": false
+   }
+  ],
+  "Lega Lombarda": [
+   {
+    "file": "min-lega-nord-1987.webp",
+    "v": "b675a595",
+    "dal": 1987,
+    "al": 1987,
     "oggi": false,
     "autore": "archivio del Ministero dell’Interno",
     "licenza": "marchio del partito",

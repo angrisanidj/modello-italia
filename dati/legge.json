@@ -9,13 +9,13 @@
    "soglia_coalizione": 10, "soglia_lista": 3, "soglia_regione_senato": 20, "ripescaggio": true
   },
   "premio-dimezzato": {
-   "nome": "La stessa legge con il premio dimezzato, un nostro esempio di che cosa succederebbe se la Corte costituzionale lo giudicasse troppo grande",
+   "nome": "La stessa legge con il premio dimezzato, un nostro esempio di che cosa succederebbe se la Corte Costituzionale lo giudicasse troppo grande",
    "premio": true, "soglia_premio": 42, "premio_camera": 35, "premio_senato": 18, "tetto_camera": 220, "tetto_senato": 113,
    "premio_regioni": [2, 3, 2, 1, 0, 2, 1, 0, 0, 2, 0, 0, 2, 1, 0, 0, 2, 0],
    "soglia_coalizione": 10, "soglia_lista": 3, "soglia_regione_senato": 20, "ripescaggio": true
   },
   "senza-premio": {
-   "nome": "La stessa legge senza il premio, se la Corte costituzionale lo cancellasse",
+   "nome": "La stessa legge senza il premio, se la Corte Costituzionale lo cancellasse",
    "premio": false, "soglia_premio": 42, "premio_camera": 70, "premio_senato": 35, "tetto_camera": 220, "tetto_senato": 113,
    "soglia_coalizione": 10, "soglia_lista": 3, "soglia_regione_senato": 20, "ripescaggio": true
   }

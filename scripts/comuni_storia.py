@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """La storia elettorale di ogni comune, per la scheda «Il tuo comune dal 1948» della pagina delle mappe: un file per provincia di oggi, cosi' il lettore scarica solo il suo.
 Legge dati/storia/camera-AAAA.json (storia.py) e scrive dati/storia/comuni/<numero della provincia>.json:
-  {liste: [[nome, colore], ...], comuni: {indice: [per ogni elezione: null se mancano i dati, oppure [elettori, votanti, comune con cui votava o -1, lista, millesimi, lista, millesimi, ...]]}}
+  {liste: [[nome, colore], ...], comuni: {indice: [per ogni elezione: null se mancano i dati, oppure [elettori, votanti, comune con cui votava o -1, lista, millesimi, lista, millesimi, ...]]}}. Solo i primi tre: nessun voto valido
 Le liste sotto il 3% sono lasciate fuori: la pagina le somma in «Altre liste». Si lancia a mano dopo storia.py."""
 import json
 from pathlib import Path
@@ -14,7 +14,7 @@ def main():
             r,con=riga.get(c),-1
             if r is None:con=padre.get(c,-1);r=riga.get(con)
             f=E['l'][r] if r is not None else [];t=sum(f[1::2])
-            if not t:righe[c].append(None);continue
+            if not t:righe[c].append([E['e'][r],E['v'][r],con,[]] if r is not None else None);continue
             v=sorted(((q,l) for l,q in zip(f[::2],f[1::2]) if l<len(E['liste']) and q/t>=.03),reverse=True);righe[c].append([E['e'][r],E['v'][r],con,[(E['liste'][l]['n'],E['liste'][l]['c'],round(1000*q/t)) for q,l in v]])
     U=D/'comuni';U.mkdir(exist_ok=True);tot=0
     for p in range(len(G['province'])):

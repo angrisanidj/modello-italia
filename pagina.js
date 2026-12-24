@@ -159,7 +159,7 @@ function fuga(){
   if(!b.children.length)b.append(...FUGA.map(([t])=>carta('div',t,'')));
   FUGA.forEach(([,f],i)=>{const c=b.children[i],d=casa(f),{v}=calcola(d,true);c.classList.toggle('attende',!v);c.children[1].textContent=Object.entries(d).map(([l,x])=>`${P[l][1]} ${conPerc('al',J.partenza[l]+x)}`).join(', ');if(v)riempi(c,interi([v[1],v[2],v[0]]));else c.children[3].textContent='Sto facendo le simulazioni…'})}
 
-// ---------- che cosa puo' decidere la Corte costituzionale ----------
+// ---------- che cosa puo' decidere la Corte Costituzionale ----------
 // le quattro questioni del Tribunale di Torino (21 dicembre 2026). Solo la prima cambia la legge usata nella pagina; la seconda si mostra con l'ipotesi del M5S da solo,
 // la terza con un punto in piu' alle liste minori (con_minori in simula.py), la quarta non cambia i seggi. Quando la Corte decide: dati/legge.json, LEGGI e questo riquadro
 function corte(){
@@ -381,7 +381,7 @@ async function via_(){
     const [t,x]=TESTI[F];$('tit').textContent=t;$('intro').textContent=x;document.title=t;const via=['scelte','mip','mipan','kpi','aula','fin','mpc','and','s1','s4','s8','ptzc','nonso'];if(F=='silenzio')via.push('s3','s5','s6','s7','appr','agg');via.forEach(i=>$(i)?.remove())}
   else{$('dv').textContent=lungo(C.voto);if(C.ufficiale){$('dvt').textContent='Si vota il ';$('dvn').textContent='.'}else $('dvn').textContent='.'}
   const scenario=F=='attiva'&&leggiLink();if(F=='attiva')await serve(S);$('tutto').hidden=false;if(F=='attiva'){comandiAula();ipotesiNelMenu()}
-  schede('sk1',[['sk1-coal','Per coalizione',coalizioni],['sk1-part','Per partito']]);schede('sk4',[['sk4-alle','Le alleanze',fuga],['sk4-corte','La Corte costituzionale']]);schede('sk3',[['sk3-media','La media',media],['sk3-mese','L’ultimo mese'],['sk3-uno','Uno per uno',ultimo],['ptzc','Dalla media alla stima']]);schede('sk5',[['sk5-voti','Previsti e veri',prova],['sk5-errore','L’errore medio'],['sk5-ascesa','Partiti in ascesa'],['sk5-regole','Regole provate']]);
+  schede('sk1',[['sk1-coal','Per coalizione',coalizioni],['sk1-part','Per partito']]);schede('sk4',[['sk4-alle','Le alleanze',fuga],['sk4-corte','La Corte Costituzionale']]);schede('sk3',[['sk3-media','La media',media],['sk3-mese','L’ultimo mese'],['sk3-uno','Uno per uno',ultimo],['ptzc','Dalla media alla stima']]);schede('sk5',[['sk5-voti','Previsti e veri',prova],['sk5-errore','L’errore medio'],['sk5-ascesa','Partiti in ascesa'],['sk5-regole','Regole provate']]);
   const tutto=()=>{if(F=='attiva'){previsione();partenza();if(J.finale){$('fin').hidden=false;risultatoFinale($('finb'),J)}}else if(F!='silenzio')prova();if(F!='silenzio'){media();ultimo();confronto();ricostruzione();if($('dso').open)elenco();if($('dis').open)istituti()}};rifai=tutto;tutto();
   if(F!='silenzio'){$('dso').addEventListener('toggle',()=>$('dso').open&&elenco());$('dis').addEventListener('toggle',()=>$('dis').open&&istituti());
     salva('im2','media-sondaggi',()=>['La media dei sondaggi',`Intenzioni di voto alle politiche, aggiornate ${pre('al',lungo(J.oggi))}.`,[['',$('med').querySelector('svg')]]]);

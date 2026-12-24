@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dai voti ai seggi con la legge 9 ottobre 2026, n. 180 (Gazzetta Ufficiale n. 235 del 9 ottobre 2026).
 
-E' l'unico file che conosce le regole: se la legge cambia (Corte costituzionale, Parlamento) si aggiunge una voce in dati/legge.json,
+E' l'unico file che conosce le regole: se la legge cambia (Corte Costituzionale, Parlamento) si aggiunge una voce in dati/legge.json,
 si cambia "attiva" e, solo se cambia il meccanismo e non i numeri, si interviene qui. Tutto il resto non sa niente della legge.
 
 Camera, art. 83 d.P.R. 361/1957:

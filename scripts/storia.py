@@ -42,6 +42,7 @@ def famiglia(n):
     for r,k,nome,col in L:
         if r.search(m):return k,nome,col
     return m,leggibile(n),'#8d99b3'
+ALLORA={('lega',1987):'Lega Lombarda'}                                             # nomi cambiati in seguito: la Lega Nord e' nata dopo il 1987
 COAL={'csx':('Centrosinistra','#e4663c'),'cdx':('Centrodestra','#4b7fd8'),'patto':('Patto per l’Italia','#c7d6ee'),'monti':('Con Monti per l’Italia','#a9bcd8')}
 VECCHIE={1994:dict(fi='cdx',lega='cdx',an='cdx',pds='csx',prc='csx',verdi='csx',psi='csx',rete='csx',ad='csx',ppi='patto',segni='patto'),1996:dict(pds='csx',prodi='csx',dini='csx',verdi='csx',fi='cdx',an='cdx',ccdcdu='cdx'),2001:dict(ds='csx',dl='csx',gir='csx',pdci='csx',svp='csx',fi='cdx',an='cdx',lega='cdx',ccdcdu='cdx',npsi='cdx')}
 def coalizione(a,cam,n,k):
@@ -53,7 +54,7 @@ def una(x):
     T=C.Counter();W=C.Counter();FA={};CO={}
     for o in O.values():
         z=C.Counter()
-        for n,v in o['l'].items():k,nome,col=famiglia(n);z[k]+=v;FA.setdefault(k,(nome,col));CO[k]=CO.get(k) or coalizione(a,cam,n,k)
+        for n,v in o['l'].items():k,nome,col=famiglia(n);nome=ALLORA.get((k,a),nome);z[k]+=v;FA.setdefault(k,(nome,col));CO[k]=CO.get(k) or coalizione(a,cam,n,k)
         o['l']=z;T.update(z)
         if z:W[max(z,key=z.get)]+=1
     tot=sum(T.values());tieni=[k for k,v in T.most_common() if v/tot>=.004 or W[k]>1];ix={k:i for i,k in enumerate(tieni)};al=len(tieni)

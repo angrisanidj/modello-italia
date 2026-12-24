@@ -43,7 +43,7 @@ A. Posizioni dei partiti
 3. Dai precedenza alle ultime settimane. Se il tempo non basta, meglio pochi partiti controllati bene.
 
 B. Novita' degli ultimi dieci giorni (dal {recenti}) che possono cambiare la pagina. Segnala solo fatti avvenuti, non ipotesi o indiscrezioni:
-- legge: decisioni della Corte costituzionale sulla legge elettorale o modifiche approvate. Oggi la pagina usa: {legge}.
+- legge: decisioni della Corte Costituzionale sulla legge elettorale o modifiche approvate. Oggi la pagina usa: {legge}.
 - data: scioglimento delle Camere o decreto con la data del voto. Oggi la pagina usa: {voto} ({ufficiale}).
 - alleanze: ingressi, uscite o accordi ufficiali. Oggi la pagina usa: {alleanze}
 - programma: un partito o una coalizione pubblica il programma per le elezioni. Gia' in pagina: {documenti}.

@@ -1,7 +1,7 @@
 // «Con chi sei più d'accordo?»: le stesse domande di «Chi propone cosa» (dati/posizioni.json). Si confrontano solo le domande con un sì o un no da
 // entrambe le parti; peso 1, +1 se il tema e' tra quelli scelti, +1 se la domanda ha la stella. Le posizioni «in parte o a condizioni» si mostrano ma
-// non contano. Sotto MINIMO domande in comune il partito non entra in classifica. Nulla viene salvato ne' esce dalla pagina.
-const MINIMO=5,R={},W={},T={},ORDINE=['fdi','pd','m5s','fi','lega','avs','fn','az','iv','pe','nm'];let J,N=0;
+// non contano. Sotto MINIMO domande in comune il partito non entra in classifica e con meno di PARTITI in classifica il risultato non si mostra. Nulla viene salvato ne' esce dalla pagina.
+const MINIMO=5,PARTITI=6,R={},W={},T={},ORDINE=['fdi','pd','m5s','fi','lega','avs','fn','az','iv','pe','nm'];let J,N=0;
 const temaDi=q=>J.temi.findIndex(t=>t.domande.some(d=>d.q==q)),pos=(p,q)=>J.posizioni.find(x=>x.partito==p&&x.domanda==q),peso=q=>1+(T[temaDi(q)]?1:0)+(W[q]?1:0),detto=r=>r=='si'?'sì':r=='no'?'no':r=='cond'?'sì, ma solo in parte o a certe condizioni':'nessuna posizione trovata';
 const testo=d=>d.testo.replace(/ \(«sì» =.*$/,'');                               // la precisazione tra parentesi serve a chi raccoglie le posizioni, non a chi risponde
 function domande(){
@@ -21,12 +21,12 @@ function apriSchede(i){QI=i??quale();const d=$('qsch');if(!d.open)d.showModal();
 function chiudiSchede(){$('qsch').close()}
 function rispondi(v){const x=Q[QI];if(!x)return;x.li.querySelectorAll('.qsn button')[{si:0,no:1,'':2}[v]].click();viste.add(x.d.q);QI++;mostra(1)}
 function mostra(verso){
-  const box=$('qmezzo'),x=Q[QI],n=Object.keys(R).length;$('qtac').replaceChildren(...Q.map((y,i)=>el('i',null,(R[y.d.q]?'si ':viste.has(y.d.q)?'sa ':'')+(i==QI?'ora':''))));$('qind').disabled=QI<=0;$('qris2').hidden=n<MINIMO||!x;$('qsn').textContent=x?`${QI+1} di ${Q.length}`:'Fine delle domande';
+  const box=$('qmezzo'),x=Q[QI],n=Object.keys(R).length,k=classifica().ok.length,pronto=k>=PARTITI;$('qtac').replaceChildren(...Q.map((y,i)=>el('i',null,(R[y.d.q]?'si ':viste.has(y.d.q)?'sa ':'')+(i==QI?'ora':''))));$('qind').disabled=QI<=0;$('qris2').hidden=!pronto||!x;$('qsn').textContent=x?`${QI+1} di ${Q.length}`:'Fine delle domande';
   const c=el('div',null,'qcarta');
   if(QI==0&&!viste.size&&!Object.keys(R).length&&!mostra.temi){const g=el('div',null,'gr');g.append(...J.temi.map((t,i)=>{const b=el('button',t.t);b.type='button';b.setAttribute('aria-pressed',!!T[i]);b.onclick=()=>{document.querySelectorAll('.qscelta .gr button')[i].click();b.setAttribute('aria-pressed',!!T[i])};return b}));const h=el('h2','Quali argomenti contano di più per te?');h.id='qstit';h.tabIndex=-1;const v=el('button','Avanti','grande');v.type='button';v.onclick=()=>{mostra.temi=true;mostra(1)};$('qsn').textContent='Prima di iniziare';$('qtac').replaceChildren();c.append(h,el('p','Le domande degli argomenti scelti pesano di più. È facoltativo.','m'),g,v)}
   else if(x){const h=el('h2',testo(x.d));h.id='qstit';h.tabIndex=-1;const b=el('div',null,'qdue');[['si','Sì'],['no','No']].forEach(([v,s])=>{const y=el('button',s,'q'+v);y.type='button';y.setAttribute('aria-pressed',R[x.d.q]==v);y.onclick=()=>rispondi(v);b.append(y)});
     const a=el('button','Salta','qsalta'),st=el('button');a.type=st.type='button';a.onclick=()=>rispondi('');const m=()=>{st.textContent=W[x.d.q]?'★ Conta di più':'☆ Conta di più';st.setAttribute('aria-pressed',!!W[x.d.q])};m();st.onclick=()=>{x.li.querySelector('.qstella').click();m()};const e=el('div',null,'qaltro');e.append(a,st);c.append(el('p',x.t,'qtem'),h,b,e)}
-  else{const h=el('h2',n>=MINIMO?'Hai finito':'Servono almeno cinque risposte');h.id='qstit';h.tabIndex=-1;const v=el('button',n>=MINIMO?'Vedi il risultato':'Torna alle domande saltate','grande');v.type='button';v.onclick=n>=MINIMO?alRisultato:()=>{QI=Math.max(0,Q.findIndex(y=>!R[y.d.q]));mostra(-1)};c.append(h,el('p',n>=MINIMO?`Hai risposto a ${n} domande su ${Q.length}. Puoi tornare indietro e cambiare idea.`:`Per ora ${n==1?'ne hai data una':n?'ne hai date '+n:'non ne hai data nessuna'}.`,'m'),v)}
+  else{const h=el('h2',pronto?'Hai finito':'Servono altre risposte');h.id='qstit';h.tabIndex=-1;const v=el('button',pronto?'Vedi il risultato':'Torna alle domande saltate','grande');v.type='button';v.onclick=pronto?alRisultato:()=>{QI=Math.max(0,Q.findIndex(y=>!R[y.d.q]));mostra(-1)};c.append(h,el('p',pronto?`Hai risposto a ${n} domande su ${Q.length}. Puoi tornare indietro e cambiare idea.`:manca(n,k),'m'),v)}
   box.replaceChildren(c);if(verso&&!calmo.matches)c.animate([{opacity:0,transform:`translateX(${40*verso}px)`},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});c.querySelector('h2').focus({preventScroll:true});box.scrollTop=0}
 function alRisultato(){chiudiSchede();$('qris').scrollIntoView({block:'start'});$('qris').focus({preventScroll:true})}
 function schede(){
@@ -37,16 +37,16 @@ function comandiSchede(){
   $('qelenco').onclick=()=>{const v=$('qdom').hidden;$('qdom').hidden=!v;$('qelenco').setAttribute('aria-expanded',v);$('qelenco').textContent=v?'Nascondi l’elenco':'Vedi tutte le domande insieme'};
   $('qsch').addEventListener('close',()=>{document.body.classList.remove('fermo');$('qinizia').textContent=viste.size||Object.keys(R).length?'Continua':'Inizia';$('qinizia').focus({preventScroll:true})});
   $('qsch').addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||!Q[QI]||!$('qmezzo').querySelector('.qdue'))return;const k=e.key.toLowerCase();if(k=='s')rispondi('si');else if(k=='n')rispondi('no');else if(k=='arrowleft'&&QI>0)$('qind').click();else return;e.preventDefault()})}
+const manca=(n,k)=>'Il risultato compare quando almeno sei partiti hanno cinque domande in comune con te, di solito dopo una decina di risposte.'+(n?` Per ora hai dato ${quanti(n,'risposta','risposte')} e ${k>1?`i partiti confrontabili sono ${k}`:k?'il partito confrontabile è uno solo':'nessun partito è ancora confrontabile'}.`:'');
 function classifica(){
   const D=Object.entries(R),L=ORDINE.map(p=>{let a=0,t=0,u=0,n=0;const det=D.map(([q,v])=>{const y=pos(p,q),r=y?.posizione||'nd';if(r=='si'||r=='no'){const w=peso(q);t+=w;n++;if(r==v){a+=w;u++}}return{q,v,r}});return{p,det,n,u,pc:t?Math.round(100*a/t):0}});
   return{ok:L.filter(x=>x.n>=MINIMO).sort((a,b)=>b.pc-a.pc||b.n-a.n),pochi:L.filter(x=>x.n<MINIMO)}}
 function risultato(){
   const n=Object.keys(R).length,box=$('qris'),fatte=document.querySelectorAll('.qd.fatta,.qd.saltata').length;
   document.querySelectorAll('.qtema').forEach(s=>{const a=s.querySelectorAll('.qd').length,f=s.querySelectorAll('.qd.fatta,.qd.saltata').length;s.querySelector('.qconta').textContent=`${f} di ${a}`;s.classList.toggle('finito',a==f)});
-  $('qfatte').textContent=fatte;$('qriemp').style.width=100*fatte/N+'%';const pronto=n>=MINIMO;$('qvai').disabled=!pronto;$('qvai').textContent=pronto?'Vedi il risultato ↓':`Ancora ${quanti(MINIMO-n,'risposta','risposte')}`;
-  if(!pronto){box.replaceChildren(el('p',`Il risultato compare dopo almeno cinque risposte${n?`: ne ${n==1?'hai data una':'hai date '+n}`:''}.`,'m'));return}
-  const {ok,pochi}=classifica(),aperti=new Set([...box.querySelectorAll('details[open]')].map(d=>d.dataset.p));
-  if(!ok.length){box.replaceChildren(el('p','Per ora nessun partito ha abbastanza domande in comune con te: prova a rispondere a qualche altra domanda.','m'));return}
+  $('qfatte').textContent=fatte;$('qriemp').style.width=100*fatte/N+'%';const {ok,pochi}=classifica(),pronto=ok.length>=PARTITI;$('qvai').disabled=!pronto;$('qvai').textContent=pronto?'Vedi il risultato ↓':'Servono altre risposte';
+  if(!pronto){box.replaceChildren(el('p',manca(n,ok.length),'m'));return}
+  const aperti=new Set([...box.querySelectorAll('details[open]')].map(d=>d.dataset.p));
   // vicini al primo: quelli che una sola risposta diversa potrebbe mettere davanti (il peso di una domanda, su quelle in comune). Nominarne uno solo direbbe troppo
   const pari=ok.filter(x=>ok[0].pc-x.pc<=100/Math.min(x.n,ok[0].n)),t=el('div',null,'testa'),h=el('div'),b=el('button','Salva immagine'),righe=()=>ok.map(x=>({nome:P[x.p][1],c:colore(x.p),v:x.pc,testo:x.pc+'%',nota:`${x.u} su ${x.n}`}));b.type='button';
   const nomi=pari.slice(0,3).map(x=>conArticolo('di',x.p)),frase=pari.length>3?'Più partiti hanno posizioni vicine alle tue':pari.length>1?`Le posizioni più vicine alle tue sono quelle ${nomi.slice(0,-1).join(', ')} e ${nomi.at(-1)}`:`Sei più d’accordo ${conArticolo('con',pari[0].p)}`,

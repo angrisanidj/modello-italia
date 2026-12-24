@@ -75,7 +75,7 @@ def voti(cam,d):
             for r in leggi(f):
                 r={k.upper():v for k,v in r.items()};k=((r.get('REGIONE') or "VALLE D'AOSTA").upper(),'',(r.get('COMUNE') or r.get('DENOMINAZIONE')).upper())
                 if k in O:O[k]['e']+=num(r.get('NUMELETTORI') or r.get('ELETTORITOTALI'));O[k]['v']+=num(r.get('VOTANTITOT') or r.get('VOTANTITOTALI'))
-    return O
+    return {k:o for k,o in O.items() if o['e'] or o['v'] or sum(o['l'].values())}   # righe tutte a zero: dati mancanti, non un Comune senza elettori
 # ---------- Comuni ----------
 def elenco(data):return json.loads((I/f'comuni-{data}.json').read_text(encoding='utf-8'))
 OGGI=elenco('2022-01-01');CAT22={r[4]:i for i,r in enumerate(OGGI)};REGIONI=sorted({r[3] for r in OGGI})
@@ -89,6 +89,7 @@ def _soppressi():
         if r[1].strip()=='CD':nomi.setdefault(norma(r[5]),norma(r[9]))
     return out,nati,nomi
 SOPP,NATI,NOMI=_soppressi()
+NATI.setdefault(norma('Santa Maria la Carità'),[]).append(('1978',norma('Gragnano')))   # l'elenco ISTAT non lo dice e i soli elettori indicherebbero Castellammare
 N22=C.defaultdict(list)
 for i,r in enumerate(OGGI):
     for x in{norma(r[1]),norma(r[5])}:N22[x].append(i)
@@ -129,6 +130,11 @@ def aggancia(O,data):
             if r[4]:alt[norma(r[1])].append(r)
     cat={r[4]:r for r in E};pos={};prov={};male=[];usati=C.Counter();nomi_reg=C.defaultdict(list)
     for x,r in per_r:nomi_reg[r].append(x)
+    def di_allora(i,nome,p):
+        """provincia di quel giorno per un Comune trovato con ALIAS: quella dell'elenco ISTAT, quella scritta nel file, oppure quella che allora aveva piu' Comuni della provincia di oggi"""
+        if OGGI[i][4] in cat:return cat[OGGI[i][4]][2]
+        if per_r.get((norma(nome),OGGI[i][3])):return per_r[norma(nome),OGGI[i][3]][0][2]
+        n=next((r[2] for r in E if p and norma(r[2].split('/')[0])==norma(p)),None);return n or C.Counter(cat[r[4]][2] for r in OGGI if r[2]==OGGI[i][2] and r[4] in cat).most_common(1)[0][0]
     prc=C.defaultdict(C.Counter)                                                # regioni piu' probabili di ogni circoscrizione
     for k in O:
         for r in tutti.get(norma(k[2]),[])[:1]:prc[k[0]][r[3]]+=1
@@ -142,7 +148,7 @@ def aggancia(O,data):
             z=[(difflib.SequenceMatcher(None,x,n).ratio(),n,g) for g in R for n in nomi_reg[g] if n[:1]==x[:1] or n[-4:]==x[-4:]];z=max(z,default=(0,))
             if z[0]>=.84 or (z[0] and len(x)>=9 and (z[1].startswith(x) or x.startswith(z[1])) and len(z[1])>=6):c=per_r[z[1],z[2]]
         i=alias(k[2],R)
-        if i is not None:pos.setdefault(i,[]).append(k);prov.setdefault(i,OGGI[i][2]);continue
+        if i is not None:pos.setdefault(i,[]).append(k);prov.setdefault(i,di_allora(i,k[2],k[1]));continue
         if not c:male.append(k);continue
         r=c[0];i=CAT22.get(r[4])
         if i is None or not r[4]:i=verso_oggi(norma(r[1]),data,r[3])

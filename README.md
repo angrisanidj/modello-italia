@@ -5,7 +5,7 @@ Sondaggi, seggi e probabilità per le prossime elezioni politiche italiane, i pr
 - `index.html`: la previsione, con le alleanze, la legge elettorale e la data da cambiare; l'andamento, gli ultimi sondaggi, le date da ricordare, «Metti alla prova la previsione»; la prova sulle elezioni passate; «Come sarebbe andata».
 - `programmi.html`: le posizioni di undici partiti su 21 temi, con la frase originale e la fonte.
 - `test.html`: «Con chi sei più d'accordo?», le stesse 21 domande con le risposte di chi legge. Non salva e non invia nulla.
-- `risultati.html`: politiche 1948-2022, Camera e Senato, per comune, provincia, regione e circoscrizione.
+- `risultati.html`: politiche 1948-2022, Camera e Senato, per Comune, provincia, regione e circoscrizione.
 
 Per vederlo sul proprio computer: `python -m http.server 8031` in questa cartella, poi `http://localhost:8031`.
 
@@ -15,4 +15,4 @@ Online: https://angrisanidj.github.io/modello-italia/. Si aggiorna da solo più 
 
 - Sondaggi: [doppiacifra](https://www.doppiacifra.it), Lorenzo Ruffino, **CC BY-NC 4.0**: citare la fonte, uso non commerciale. Vale anche per le medie e le previsioni ricavate da questi dati.
 - Risultati elettorali: [Eligendo Archivio](https://elezionistorico.interno.gov.it), Ministero dell'Interno.
-- Confini ed elenchi dei comuni: Istat, CC BY 4.0.
+- Confini ed elenchi dei Comuni: Istat, CC BY 4.0.

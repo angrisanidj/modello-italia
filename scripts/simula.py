@@ -132,7 +132,7 @@ def griglia(S,dt_,m,L,leggi,t,R,risultati,ex):
                 out[f'{s}|{le}|{k}']=o
     return out
 # ---------- se cadesse l'obbligo di raccogliere tante firme ----------
-# e' una delle questioni davanti alla Corte costituzionale: con piu' liste minori sulla scheda, quelle che non seguiamo una per una prenderebbero qualche voto in piu',
+# e' una delle questioni davanti alla Corte Costituzionale: con piu' liste minori sulla scheda, quelle che non seguiamo una per una prenderebbero qualche voto in piu',
 # tolto a tutti in proporzione, e il 42% del premio sarebbe piu' lontano. Quanti voti in piu' e' un'ipotesi: un punto. Stessi numeri a caso della previsione
 MINORI=1
 def con_minori(x):
