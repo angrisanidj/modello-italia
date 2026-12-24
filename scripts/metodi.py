@@ -2,14 +2,15 @@
 """Quattordici metodi nuovi contro la regola di oggi, sulle stesse elezioni di confronto.py. Elenco e criteri scritti il 23 dicembre 2026 prima di vedere i risultati.
 
 Per ogni elezione le correzioni usano solo elezioni precedenti; a, b e i fattori d'incertezza si stimano senza l'elezione provata.
-Serve cache/confronto.json (confronto.py --stime). Scrive dati/metodi.json, che la pagina racconta. Esito: nessuno adottato.
-Due correggono di piu' gli errori passati e sbagliano meno, ma il guadagno viene soprattutto da PD e M5S nel 2018 e nel 2019."""
+Serve cache/confronto.json (confronto.py --stime). Scrive dati/metodi.json, che la pagina racconta. Esito: nessuno adottato quel giorno.
+Due correggono di piu' gli errori passati e sbagliano meno, ma il guadagno viene soprattutto da PD e M5S nel 2018 e nel 2019. Il 24 dicembre la prova rifatta su 320 combinazioni (gara.py)
+ha portato ad adottare la prima. «oggi» qui e' la regola di allora: ultimi cinque sondaggi e freno 4, scritta dentro questo file."""
 import os
 for x in('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS'):os.environ[x]='1'
 import sys,json,math,time,datetime as dt,collections as C,concurrent.futures as F
 import numpy as np,media as M,taratura as T,confronto as K
 OGGI='oggi'
-METODI=[(OGGI,'La regola di oggi'),
+METODI=[(OGGI,'La regola usata fino al 24 dicembre 2026'),
     ('ist30','L’ultimo sondaggio di ogni istituto, tutti con lo stesso peso'),
     ('qualita','Lo stesso, dando più peso agli istituti che in passato hanno sbagliato meno'),
     ('casa','Lo stesso, togliendo a ogni istituto la sua pendenza passata verso un’area'),

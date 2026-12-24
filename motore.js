@@ -53,8 +53,8 @@ const Motore=(()=>{
   function cholesky(K){const n=K.length,L=K.map(()=>Array(n).fill(0));for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let s=K[i][j];for(let k=0;k<j;k++)s-=L[i][k]*L[j][k];L[i][j]=i==j?Math.sqrt(s):s/L[j][j]}return L}
   // m: stima di partenza per lista, nell'ordine L. n simulazioni, oppure n=0: una sola elezione senza errori, con esattamente quei voti
   function corri(M,{m,L,coalizioni,regole,giorni,n,seme=2027}){
-    const nomi=Object.keys(coalizioni),g=nomi.length,di={};nomi.forEach((c,k)=>coalizioni[c].forEach(l=>di[l]=k));const coal=L.map(l=>di[l]),ix={};L.forEach((l,i)=>ix[l]=i);const Q=L.length,X=M.regioni,[ea,eb,legame,gl]=M.errori,bl=L.map(l=>M.blocchi[l]||l),z=n?caso(seme):()=>0;
-    const K=bl.map((x,i)=>bl.map((y,j)=>i==j?1:x==y?Math.max(legame,-.9/Math.max(1,bl.filter(b=>b==x).length-1)):0)),C=cholesky(K),amp=Math.sqrt(ea*ea+eb*eb*giorni/100),altri=Math.max(.5,100-somma(m)),w=somma(X.voti),W=X.voti.map(v=>v/w),I=X.voti.map((_,k)=>[...X.indici.map(r=>r[k]),1]),sp=M.speciali,r22=sp.quote_2022,RC=M.rumori[1],RS=M.rumori[0];
+    const nomi=Object.keys(coalizioni),g=nomi.length,di={};nomi.forEach((c,k)=>coalizioni[c].forEach(l=>di[l]=k));const coal=L.map(l=>di[l]),ix={};L.forEach((l,i)=>ix[l]=i);const Q=L.length,X=M.regioni,[ea,eb,,gl]=M.errori,z=n?caso(seme):()=>0;
+    const C=cholesky(M.legami),amp=Math.sqrt(ea*ea+eb*eb*giorni/100),altri=Math.max(.5,100-somma(m)),w=somma(X.voti),W=X.voti.map(v=>v/w),I=X.voti.map((_,k)=>[...X.indici.map(r=>r[k]),1]),sp=M.speciali,r22=sp.quote_2022,RC=M.rumori[1],RS=M.rumori[0];
     const T=()=>{if(!n)return 1;let c=0;for(let i=0;i<gl;i++){const x=z();c+=x*x}return Math.sqrt(gl/c)},fuori=[];
     for(let t=0;t<(n||1);t++){
       const e=L.map(()=>z()),s1=T()*amp,S=m.map((v,i)=>{let x=0;for(let k=0;k<=i;k++)x+=C[i][k]*e[k];return Math.max(0,Math.sqrt(Math.max(v,.05))+x*s1)**2}),s2=T()*amp;S.push(Math.max(0,Math.sqrt(altri)+z()*s2)**2);

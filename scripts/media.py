@@ -48,18 +48,28 @@ class Curva:
 def curva(O):
     """O: [(sondaggio, valore)]"""
     return Curva([p['t'] for p,_ in O],[v for _,v in O],[p['ist'] for p,_ in O],[p['n'] for p,_ in O],[p['passo'] for p,_ in O])
-ULTIMI5,SPINTA,GIORNI_SPINTA=.5,.25,90                                          # scelti con i backtest di confronto.py
-def partenza(k,O,t):
-    """Da dove parte la previsione del voto: meta' la curva k, meta' la media semplice degli ultimi cinque sondaggi, piu' un quarto del movimento
+RECENTI,SPINTA,GIORNI_SPINTA=.5,.25,90                                          # scelti con i backtest di confronto.py e gara.py
+FINESTRA,DIMEZZA=45,10
+def ultimi5(O,t=None):return float(np.mean([v for _,v in sorted(O,key=lambda z:z[0]['al'])[-5:]]))
+def recenti(O,t):
+    """l'ultimo sondaggio di ogni istituto negli ultimi FINESTRA giorni, con un peso che si dimezza ogni DIMEZZA. Dal 24 dicembre 2026 al posto della media
+    degli ultimi cinque: sulle elezioni passate sbaglia uguale, ma non salta a seconda di quali istituti sono appena usciti (gara.py)"""
+    u={}
+    for p,v in sorted(O,key=lambda z:z[0]['al']):
+        if p['al']>=t-FINESTRA:u[p['ist']]=(p['al'],v)
+    if len(u)<2:return ultimi5(O)
+    w=np.array([.5**((t-a)/DIMEZZA) for a,_ in u.values()]);return float((w*np.array([v for _,v in u.values()])).sum()/w.sum())
+def partenza(k,O,t,riassunto=recenti):
+    """Da dove parte la previsione del voto: meta' la curva k, meta' i sondaggi piu' recenti (riassunto), piu' un quarto del movimento
     degli ultimi 90 giorni. Nelle undici elezioni passate ha previsto un po' meglio della sola curva, a tutte le distanze dal voto (confronto.py)."""
-    c=k.media(np.arange(t-GIORNI_SPINTA,t+1))[0];eta=t-min(p['t'] for p,_ in O);w=min(GIORNI_SPINTA,eta);u=float(np.mean([v for _,v in sorted(O,key=lambda z:z[0]['al'])[-5:]]))
-    return max(.1,(1-ULTIMI5)*float(c[-1])+ULTIMI5*u+(SPINTA*float(c[-1]-c[-1-int(w)]) if w>=30 else 0.))
-GIORNI_MEMORIA,FRENO=60,4
-def con_memoria(m,errori):
+    c=k.media(np.arange(t-GIORNI_SPINTA,t+1))[0];eta=t-min(p['t'] for p,_ in O);w=min(GIORNI_SPINTA,eta)
+    return max(.1,(1-RECENTI)*float(c[-1])+RECENTI*riassunto(O,t)+(SPINTA*float(c[-1]-c[-1-int(w)]) if w>=30 else 0.))
+GIORNI_MEMORIA,FRENO=60,2                                                       # il freno era 4 fino al 24 dicembre 2026: con 2 le liste sbagliano un po' meno (gara.py)
+def con_memoria(m,errori,freno=FRENO):
     """Corregge la stima m con gli errori che i sondaggi hanno fatto sulla stessa lista nelle elezioni precedenti dello stesso tipo (politiche o
-    europee), misurati sulle radici negli ultimi 60 giorni prima del voto. Un'elezione sola pesa 1/5, tre pesano 3/7: poche prove, poca correzione.
+    europee), misurati sulle radici negli ultimi 60 giorni prima del voto. Un'elezione sola pesa 1/3, tre pesano 3/5: poche prove, poca correzione.
     E' l'effetto dei 5 Stelle, sottostimati in tutte le politiche dal 2013 e sopravvalutati in tutte le europee."""
-    return max(.1,(m**.5+sum(errori)/(len(errori)+FRENO))**2) if errori else m
+    return max(.1,(m**.5+sum(errori)/(len(errori)+freno))**2) if errori else m
 def area(lista,blocco):
     """area politica entro cui la memoria sposta voti: il M5S conta con il centrosinistra, com'e' oggi, in tutte le elezioni"""
     return 'csx' if lista=='m5s' else blocco if blocco in('cdx','csx') else None

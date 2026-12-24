@@ -31,7 +31,7 @@ def una(x):
         O=[(p,q) for p in P for q in [T.valore(p['y'],regola)] if q]
         if len(O)<T.MINIMI or sum(p['al']>=t-45 for p,_ in O)<3 or l not in ris:continue
         k=M.curva(O);c=k.media(np.arange(t-120,t+1))[0];eta=t-min(p['t'] for p,_ in O)
-        s=dict(gp=float(c[-1]),gp30=float(c[-31:].mean()),gp60=float(c[-61:].mean()),ult5=ultimi(O,5),ult10=ultimi(O,10),ist30=per_istituto(O,t,30),ist60=per_istituto(O,t,60),**{f'esp{h}':esp(O,t,h) for h in(7,14,30,60,120)})
+        s=dict(gp=float(c[-1]),gp30=float(c[-31:].mean()),gp60=float(c[-61:].mean()),ult5=ultimi(O,5),ult10=ultimi(O,10),ist30=per_istituto(O,t,30),ist60=per_istituto(O,t,60),rec=M.recenti(O,t),**{f'esp{h}':esp(O,t,h) for h in(7,14,30,60,120)})
         out.append(dict(data=data,tipo=L['tipo'],giorni=g,lista=l,blocco=b,risultato=ris[l],sondaggi=len(O),prima=T.valore(prima,regola) or None,spinta={w:float(c[-1]-c[-1-int(min(w,eta))]) if eta>=min(w,30) else 0. for w in(30,60,90,120)},stime={a:round(max(.1,v),3) for a,v in s.items()}))
     return out
 def stime():
@@ -73,12 +73,12 @@ def punti(R,c):
     return o
 def lavoro(x):return punti(*x)
 # ---------- le regole provate per l'effetto 5 Stelle 2018 e Fratelli d'Italia 2022 ----------
-REGOLE=[('curva','La nostra media dei sondaggi, da sola',{}),('ultimi','La media semplice degli ultimi cinque sondaggi',{}),('nuova','Una via di mezzo tra le due, più un quarto del movimento degli ultimi 90 giorni',{}),
-    ('memoria','La via di mezzo, correggendo ogni partito con gli errori passati',dict(memoria=1)),('aree','La stessa correzione, senza spostare il totale delle coalizioni (la regola scelta)',dict(memoria=1,aree=1)),('onda','La via di mezzo, premiando chi è cresciuto dalle elezioni precedenti',dict(onda=.2)),
+REGOLE=[('curva','La nostra media dei sondaggi, da sola',{}),('ultimi','La media semplice degli ultimi cinque sondaggi',{}),('nuova','Una via di mezzo: metà la nostra media, metà l’ultimo sondaggio di ogni istituto, più un quarto del movimento degli ultimi 90 giorni',{}),
+    ('memoria','La via di mezzo, correggendo ogni partito con gli errori passati',dict(memoria=1)),('aree','La stessa correzione, senza spostare il totale delle coalizioni (la regola scelta)',dict(memoria=1,aree=1)),('cinque','La regola usata fino al 24 dicembre 2026: gli ultimi cinque sondaggi e una correzione più debole',dict(memoria=1,aree=1,freno=4)),('onda','La via di mezzo, premiando chi è cresciuto dalle elezioni precedenti',dict(onda=.2)),
     ('prima','La via di mezzo, premiando solo il partito più cresciuto',dict(top=.2)),('opposizione','La via di mezzo, premiando chi è all’opposizione',dict(opp=.03)),('salita','La via di mezzo, ma seguendo solo i movimenti in salita',dict(salita=.25))]
 def con_regola(R,k,q):
     """le regole valgono per qualunque lista: scriverne una apposta per due casi gia' noti non sarebbe una prova"""
-    base=lambda r:r['stime']['gp'] if k=='curva' else r['stime']['ult5'] if k=='ultimi' else max(.1,(r['stime']['gp']+r['stime']['ult5'])/2+.25*r['spinta']['90'])
+    base=lambda r:r['stime']['gp'] if k=='curva' else r['stime']['ult5'] if k=='ultimi' else max(.1,(r['stime']['gp']+r['stime']['ult5' if k=='cinque' else 'rec'])/2+.25*r['spinta']['90'])
     X=[dict(data=r['data'],tipo=r['tipo'],giorni=r['giorni'],lista=r['lista'],blocco=r['blocco'],risultato=r['risultato'],senza_memoria=base(r),media=base(r)) for r in R];per=C.defaultdict(list)
     for r,x in zip(R,X):per[r['data'],r['giorni']].append((r,x))
     for v in per.values():
@@ -88,7 +88,7 @@ def con_regola(R,k,q):
             if r['prima'] and m>=3:x['media']+=(q.get('onda',0)+(q.get('top',0) if x is t else 0))*max(0,m-r['prima'])
             if GOVERNO.get(r['data'],r['blocco'])!=r['blocco']:x['media']*=1+q.get('opp',0)
             x['media']+=q.get('salita',0)*max(0,r['spinta']['90'])
-            if q.get('memoria'):x['media']=M.con_memoria(m,list(T.memoria(X,x['lista'],x['tipo'],x['data']).values()))
+            if q.get('memoria'):x['media']=M.con_memoria(m,list(T.memoria(X,x['lista'],x['tipo'],x['data']).values()),q.get('freno',M.FRENO))
         if q.get('aree'):
             for (_,x),y in zip(v,M.nelle_aree([x['media'] for _,x in v],[x['senza_memoria'] for _,x in v],[M.area(x['lista'],x['blocco']) for _,x in v])):x['media']=float(y)
     return X

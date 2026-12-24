@@ -38,6 +38,8 @@ html.conip{scroll-padding-top:calc(var(--mh) + 58px)}
 .mpb{display:flex;gap:2px;height:12px;margin-top:8px;border-radius:99px;overflow:hidden}.mpb i{flex:1 1 0;background:var(--c);transition:flex-grow .4s}#mpf{min-height:3em;font-size:17px}#mpt{margin-top:4px}#mpa{transition:opacity .2s}#mpa.attende{opacity:.5}.mpq .aule{gap:18px 24px}.mpq .aule h3{font-size:17px}.fine{align-items:center;margin-top:16px}
 #cdat{margin-top:8px}#cdat p{margin:8px 0 0;max-width:80ch}
 @media(max-width:860px){.mpd{grid-template-columns:minmax(0,1fr)}.mpq{order:2}.ipotesi{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:6px 8px}.ipotesi label{font-size:13px;white-space:nowrap}.ipotesi select{padding:6px 4px 6px 8px;font-size:14px}.ipotesi p{grid-column:1/-1;font-size:14px}}
+/* la pastiglia delle ipotesi sta sopra l'ultimo numero di «Metti alla prova»: si lascia il posto */
+@media(min-width:701px){html.conip .mpr{padding-right:256px}}
 @media(max-width:700px){.aule{grid-template-columns:minmax(0,1fr)}.mip{left:14px;right:14px;top:100%}.mip button{width:100%;justify-content:space-between;border-radius:0 0 12px 12px}#mipan{left:14px;right:14px;width:auto}html.conip .mpr{top:calc(var(--mh) + 35px)}}
 @media(max-width:560px){.testata h1{font-size:29px;margin:10px 0 8px}#intro{font-size:15.5px;margin-bottom:8px}.sopra .sp{display:none}.stato{gap:0 18px}#kpi{margin-top:12px}#cat{font-size:22px}#cdef{margin-bottom:10px}.passa{grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}.passa #auc{grid-column:1/-1}.mpr{margin:0 -14px 10px;padding:8px 14px 10px}.mpv b{font-size:32px}.mpp{grid-template-columns:100px minmax(0,1fr) 84px;gap:8px}.mpp .cl{font-size:15px}.mpp output{font-size:15px}}
 .chips.coal{justify-content:center;margin:10px 0 8px}@media(min-width:701px){.mpq .chips.coal{flex-wrap:nowrap;gap:4px}.mpq .coal .chip{padding:3px 7px;gap:5px;font-size:13px;white-space:nowrap}}.chips.coal b{color:var(--fg)}.chip.arco i{border-radius:2px;width:14px;height:5px}@media(max-width:400px){.chips.coal{gap:4px;flex-wrap:nowrap}.chips.coal .chip{padding:3px 8px;gap:5px;white-space:nowrap}}.cam2{display:none}.aule h3{margin-bottom:0}
@@ -66,3 +68,4 @@ html.conip{scroll-padding-top:calc(var(--mh) + 58px)}
 @media(max-width:374px){.ipotesi{grid-template-columns:1fr 1fr}.ipotesi label:first-of-type{grid-column:1/-1}}
 /* sul telefono le tabelle piccole vanno a capo invece di scorrere di lato */
 @media(max-width:560px){.w:not(.gbox .w) :is(th,td:first-child){white-space:normal;vertical-align:bottom}.w td:first-child{vertical-align:middle}.w :is(th,td){padding-inline:6px}.w :is(th,td):first-child{padding-left:0}.w :is(th,td):last-child{padding-right:0}}
+#andi{color:var(--att)}

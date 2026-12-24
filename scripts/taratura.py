@@ -2,7 +2,7 @@
 """Quanto sbagliano i sondaggi italiani: stima di partenza calcolata come la nostra (media.partenza, con_memoria e nelle_aree) a 16-360 giorni da ogni elezione nazionale dal 2001, contro il risultato.
 
 Solo sondaggi gia' pubblicati quel giorno. Negli ultimi 15 giorni la legge vieta di pubblicarne: 16 e' la distanza minima possibile.
-Errore sulle radici delle quote: varianza = a^2 + b^2 * giorni/100, code di Student. a, b e il legame tra partiti dello stesso blocco ('insieme')
+Errore sulle radici delle quote: varianza = (a^2 + b^2 * giorni/100) * LARGHEZZA^2, code di Student. a, b e il legame tra partiti dello stesso blocco ('insieme')
 si stimano sempre SENZA l'elezione da prevedere, e si guarda se le bande al 90% contengono il risultato il 90% delle volte.
 
 Scrive dati/errori_storici.csv, dati/taratura.json (valori usati dalla previsione, con tutte le elezioni) e dati/test.json (il controllo)."""
@@ -11,6 +11,13 @@ import media as M
 import numpy as np
 Q,D=M.Q,M.D
 DISTANZE=(16,30,60,90,120,150,180,240,300,360);GL=8;FINESTRA=200;MINIMI=4
+# scelte il 24 dicembre 2026 con gara.py, criteri fissati prima. LARGHEZZA: con undici elezioni a e b vengono un po' piccoli, e le bande al 90% contenevano il risultato 86 volte su 100;
+# allargate del 20% lo contengono 90 volte. OPPOSTI: legame tra gli errori del M5S e quelli del centrosinistra. PD e M5S hanno sbagliato in direzioni opposte in quattro elezioni su sei
+# (nel 2014 quasi solo il PD, nel 2022 nessuno dei due): a forza piena il modello diventa troppo sicuro sul distacco tra i due poli, percio' se ne usa circa meta'
+LARGHEZZA,OPPOSTI=1.2,-.25
+# legame tra liste dello stesso blocco. Fisso dal 24 dicembre 2026: scelto dal punteggio dei soli blocchi (senza M5S) diventava -0,45, che sul distacco tra i due poli vale quanto -0,3
+# ma dal 2013 contiene il risultato 78 volte su 100 invece di 85
+LEGAME=-.3
 def liste():return {k:v for k,v in json.loads((D/'liste_storiche.json').read_text(encoding='utf-8')).items() if k!='nota'}
 def valore(y,regola):
     """'a|b+c': a se c'e', altrimenti b+c; di una somma basta la prima voce"""
@@ -56,12 +63,21 @@ def stima(R):
         q=float((w*lt(e,np.sqrt(a*a+b*b*g))).sum())
         if best is None or q>best[0]:best=(q,(round(float(a),2),round(float(b),2)))
     return best[1]
-def estrai(m,bl,a,b,g,rho,n,rng):
-    """[n, liste] risultati possibili: errori sulle radici, legati (rho) tra liste dello stesso blocco"""
-    k=len(m);K=np.eye(k)
+def legami(bl,rho,opposti=0):
+    """quanto gli errori delle liste vanno insieme: rho nello stesso blocco, opposti tra M5S e centrosinistra. Se i valori chiesti non stanno insieme si prende la matrice possibile piu' vicina"""
+    k=len(bl);K=np.eye(k)
     for i,j in itertools.combinations(range(k),2):
         if bl[i]==bl[j]:K[i,j]=K[j,i]=max(rho,-.9/max(1,bl.count(bl[i])-1))
-    e=rng.standard_normal((n,k))@np.linalg.cholesky(K).T*np.sqrt(GL/rng.chisquare(GL,(n,1)))*(a*a+b*b*g/100)**.5
+        elif {bl[i],bl[j]}=={'m5s','csx'}:K[i,j]=K[j,i]=opposti
+    e,U=np.linalg.eigh(K)
+    if e.min()<.02:K=U@np.diag(np.maximum(e,.02))@U.T;s=np.sqrt(np.diag(K));K=K/np.outer(s,s)
+    return K
+def estrai(m,bl,a,b,g,rho,n,rng,opposti=0,coppie=False):
+    """[n, liste] risultati possibili: errori sulle radici, legati tra liste (legami). coppie: a ogni estrazione segue quella con gli errori di segno contrario, cosi' il caso
+    sposta meno le probabilita' a parita' di simulazioni"""
+    k=len(m);q=n//2 if coppie else n;z=rng.standard_normal((q,k));x=rng.chisquare(GL,(q,1))
+    if coppie:assert n%2==0;z=np.concatenate([z,-z]);x=np.concatenate([x,x])
+    e=z@np.linalg.cholesky(legami(bl,rho,opposti)).T*np.sqrt(GL/x)*(a*a+b*b*g/100)**.5
     return np.maximum(0,np.sqrt(np.maximum(m,.05))+e)**2
 def controllo(R,rhos=(-.45,-.3,-.15,0,.15,.3)):
     """ogni elezione prevista con le altre dieci"""
@@ -69,9 +85,9 @@ def controllo(R,rhos=(-.45,-.3,-.15,0,.15,.3)):
     for r in R:per[r['data'],r['giorni']].append(r)
     date=sorted({r['data'] for r in R});par={d:stima([r for r in R if r['data']!=d]) for d in date};B={x:[] for x in rhos};L=[]
     for (d,g),v in per.items():
-        a,b=par[d];m=np.array([r['media'] for r in v]);bl=[r['blocco'] for r in v];ve=np.array([r['risultato'] for r in v])
+        a,b=(LARGHEZZA*x for x in par[d]);m=np.array([r['media'] for r in v]);bl=[r['blocco'] for r in v];ve=np.array([r['risultato'] for r in v])
         for x in rhos:
-            S=estrai(m,bl,a,b,g,x,20000,rng)
+            S=estrai(m,bl,a,b,g,x,20000,rng,OPPOSTI)
             for k in('cdx','csx'):
                 i=[j for j,c in enumerate(bl) if c==k]
                 if len(i)>1:
@@ -89,8 +105,8 @@ def main():
         for x in X:d[x['data']].append(f(x))
         return media(map(media,d.values()))
     log={x:per_el(v,lambda r:r['log']) for x,v in B.items()};ab=stima(R)
-    rho=min((x for x in log if max(log.values())-log[x]<.02),key=abs)            # il legame piu' debole tra quelli che vanno bene quanto il migliore
-    print('a,b con tutte:',ab,'| senza una:',par);print('legame nel blocco, punteggio fuori campione:',{k:round(v,3) for k,v in log.items()},'->',rho)
+    rho=LEGAME
+    print('a,b con tutte:',ab,'| senza una:',par);print('legame nel blocco, punteggio fuori campione:',{k:round(v,3) for k,v in log.items()},'| usato',rho)
     T=[]
     for g in DISTANZE:
         l=[r for r in L if r['giorni']==g];c=[r for r in B[rho] if r['giorni']==g];gr=[r for r in l if r['risultato']>=3 or r['media']>=3]
@@ -98,7 +114,7 @@ def main():
     print('liste dentro il 90%:',round(media(r['dentro'] for r in L),3),'coalizioni:',{x:round(media(r['dentro'] for r in v),3) for x,v in B.items()})
     for r in sorted(B[rho],key=lambda r:(r['data'],r['giorni'])):
         if r['giorni'] in(16,150) :print(r['data'],r['giorni'],r['blocco'],round(r['media'],1),'vero',round(r['vero'],1),f"[{r['min']:.1f}-{r['max']:.1f}]",'' if r['dentro'] else 'FUORI')
-    (D/'taratura.json').write_text(json.dumps(dict(a=ab[0],b=ab[1],legame=rho,gradi=GL,elezioni=sorted({r['data'] for r in R}),memoria={l:{k:round(x,3) for k,x in v.items()} for l in M.PARTITI for v in [memoria(R,l,'politiche')] if v},fatta=str(dt.date.today())),indent=1),encoding='utf-8')
+    (D/'taratura.json').write_text(json.dumps(dict(a=round(ab[0]*LARGHEZZA,3),b=round(ab[1]*LARGHEZZA,3),larghezza=LARGHEZZA,legame=rho,opposti=OPPOSTI,gradi=GL,elezioni=sorted({r['data'] for r in R}),memoria={l:{k:round(x,3) for k,x in v.items()} for l in M.PARTITI for v in [memoria(R,l,'politiche')] if v},fatta=str(dt.date.today())),indent=1),encoding='utf-8')
     t=lambda r:{k:(round(v,2) if isinstance(v,float) else v) for k,v in r.items()}
     (D/'test.json').write_text(json.dumps(dict(distanze=[{k:(round(v,3) if isinstance(v,float) else v) for k,v in x.items()} for x in T],coalizioni=[t(r) for r in B[rho]],liste=[t(r) for r in L]),ensure_ascii=False),encoding='utf-8')
 if __name__=='__main__':

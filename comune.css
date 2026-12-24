@@ -148,3 +148,7 @@ button.pieg{all:unset;font:inherit;color:inherit;cursor:default}button.pieg:focu
 /* niente movimento: lo decide il sistema del lettore, o il comando nel menu «Sezioni» (comune.js mette la classe) */
 html.calmo,html.calmo *,html.calmo ::before,html.calmo ::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 .muovi{width:100%;justify-content:space-between;margin-top:6px;border-color:var(--line)!important;font-weight:400}.muovi b{color:var(--acc)}
+/* finche' i dati non arrivano, cio' che sta sotto resta fuori dallo schermo e non salta giu' quando la pagina si riempie */
+@media(scripting:enabled){#tutto[hidden]:not(.guasto)+*{margin-top:100vh}}
+/* telefono girato di lato: niente barra di condivisione fissa, c'e' quella in fondo */
+@media(max-height:499.98px){.condf{display:none!important}}

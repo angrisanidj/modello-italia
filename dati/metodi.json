@@ -15,7 +15,7 @@
  "metodi": [
   {
    "id": "oggi",
-   "nome": "La regola di oggi",
+   "nome": "La regola usata fino al 24 dicembre 2026",
    "errore": 2.35,
    "diff_errore": [
     0.0,

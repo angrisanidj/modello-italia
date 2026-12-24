@@ -21,7 +21,7 @@ SPECIALI=J('speciali.json');RUMORE_COLLEGIO=.10
 
 def voti(m,bl,t,giorni,n,rng):
     """[n, liste+1] quote Camera e Senato che sommano a 100; l'ultima colonna e' chi non e' in elenco"""
-    S=T.estrai(m,bl,t['a'],t['b'],giorni,t['legame'],n,rng);altri=max(.5,100-m.sum());S=np.column_stack([S,T.estrai(np.array([altri]),['altri'],t['a'],t['b'],giorni,0,n,rng)])
+    S=T.estrai(m,bl,t['a'],t['b'],giorni,t['legame'],n,rng,t['opposti'],True);altri=max(.5,100-m.sum());S=np.column_stack([S,T.estrai(np.array([altri]),['altri'],t['a'],t['b'],giorni,0,n,rng,0,True)])
     Z=np.maximum(0,np.sqrt(S)+rng.standard_normal(S.shape)*SENATO*.5)**2
     return 100*S/S.sum(1,keepdims=True),100*Z/Z.sum(1,keepdims=True)
 def per_regione(P,L,R,rng):
@@ -81,15 +81,15 @@ def decimi(conti,n):
     for i in np.argsort(-(q-c),kind='stable')[:1000-c.sum()]:c[i]+=1
     return [int(x)/10 for x in c]
 def accordo(a,b,ness,va,vb,n):
-    """(prob. cdx, prob. csx, nessuna, pari). Chi e' avanti lo dicono i voti: se le probabilita' indicano l'altra coalizione per una differenza che n simulazioni non
+    """(prob. cdx, prob. csx, nessuna, pari). Chi e' avanti lo dicono i voti, non arrotondati: se le probabilita' indicano l'altra coalizione per una differenza che n simulazioni non
     distinguono dal caso (tre errori standard, circa 2 punti con 20.000), le due si pubblicano uguali. Se la differenza e' piu' grande resta, perche' e' vera"""
     if (a-b)*(va-vb)>=0 or abs(a-b)>300*((a+b)/100/n)**.5:return a,b,ness,False
     x=round(10*(a+b))//2;return x/10,x/10,(1000-2*x)/10,True
 def riassunto(nomi,L,o,campione=100):
     MC,MS=G.L['seggi']['camera']['maggioranza'],G.L['seggi']['senato']['maggioranza'];n=len(o['sc']);p=lambda x:round(100*float(np.mean(x)),1);mag=(o['sc'][:,:-1]>=MC)&(o['ss'][:,:-1]>=MS)
     *mg,ness=decimi([int(mag[:,i].sum()) for i in range(len(nomi))]+[int((~mag.any(1)).sum())],n)
-    a,b=nomi.index('cdx'),nomi.index('csx');mg[a],mg[b],ness,pari=accordo(mg[a],mg[b],ness,*(banda(o['qc'][:,i])[0] for i in(a,b)),n)
-    r=dict(premio={c:p(o['premio']==i) for i,c in enumerate(nomi)},pari=pari,maggioranza=dict(zip(nomi,mg)),nessuna=ness,
+    a,b=nomi.index('cdx'),nomi.index('csx');mg[a],mg[b],ness,pari=accordo(mg[a],mg[b],ness,*(float(o['qc'][:,i].mean()) for i in(a,b)),n)
+    r=dict(distacco=round(float(o['qc'][:,b].mean()-o['qc'][:,a].mean()),3),premio={c:p(o['premio']==i) for i,c in enumerate(nomi)},pari=pari,maggioranza=dict(zip(nomi,mg)),nessuna=ness,
       prima={c:p(o['qc'].argmax(1)==i) for i,c in enumerate(nomi)},
       coalizioni={c:dict(voti=banda(o['qc'][:,i]),camera=banda(o['sc'][:,i],0),senato=banda(o['ss'][:,i],0)) for i,c in enumerate(nomi)}|{'altri':dict(camera=banda(o['sc'][:,-1],0),senato=banda(o['ss'][:,-1],0))},
       liste={l:dict(voti=banda(o['PC'][:,j]),camera=banda(o['lc'][:,j],0),senato=banda(o['ls'][:,j],0),entra=p(o['lc'][:,j]>0)) for j,l in enumerate(L)})
@@ -175,14 +175,14 @@ def andamento(dal,n):
     registra(righe);print(len(righe),'righe dal',dal)
 def prova():
     """prima di ogni politica dal 2006: probabilita' del premio con la legge nuova, con errori stimati sulle altre elezioni, contro la ricostruzione"""
-    R=[dict(r,giorni=int(r['giorni']),media=float(r['media']),grezza=float(r['grezza']),risultato=float(r['risultato'])) for r in csv.DictReader((D/'errori_storici.csv').open(encoding='utf-8'))];ric={str(x['anno']):x for x in J('ricostruzione.json')};rng=np.random.default_rng(7);out=[];leg=J('taratura.json')['legame']
+    R=[dict(r,giorni=int(r['giorni']),media=float(r['media']),grezza=float(r['grezza']),risultato=float(r['risultato'])) for r in csv.DictReader((D/'errori_storici.csv').open(encoding='utf-8'))];ric={str(x['anno']):x for x in J('ricostruzione.json')};rng=np.random.default_rng(7);out=[];tar=J('taratura.json');leg=tar['legame']
     for d in sorted({r['data'] for r in R}):
         if d[:4] not in ric:continue
-        a,b=T.stima([r for r in R if r['data']!=d]);diff=.15 if d>'2021' else .6    # prima del 2021 al Senato si votava da 25 anni: le due Camere potevano differire di piu'
+        a,b=(T.LARGHEZZA*x for x in T.stima([r for r in R if r['data']!=d]));diff=.15 if d>'2021' else .6    # prima del 2021 al Senato si votava da 25 anni: le due Camere potevano differire di piu'
         for g in T.DISTANZE:
             v=[r for r in R if r['data']==d and r['giorni']==g]
             if not v:continue
-            bl=[r['blocco'] for r in v];S=T.estrai(np.array([r['media'] for r in v]),bl,a,b,g,leg,20000,rng);noti=sorted(set(bl));C=np.stack([S[:,[j for j,x in enumerate(bl) if x==k]].sum(1) for k in noti],1);Z=C+rng.standard_normal(C.shape)*diff
+            bl=[r['blocco'] for r in v];S=T.estrai(np.array([r['media'] for r in v]),bl,a,b,g,leg,20000,rng,tar['opposti']);noti=sorted(set(bl));C=np.stack([S[:,[j for j,x in enumerate(bl) if x==k]].sum(1) for k in noti],1);Z=C+rng.standard_normal(C.shape)*diff
             i,j=C.argmax(1),Z.argmax(1);si=(i==j)&(C.max(1)>=42)&(Z.max(1)>=42);p={k:float(np.mean(si&(i==noti.index(k)))) if k in noti else 0. for k in('cdx','csx')};p['nessuno']=1-p['cdx']-p['csx']
             med={k:sum(r['media'] for r in v if r['blocco']==k) for k in noti};cima=max(med,key=med.get);secco=cima if med[cima]>=42 else 'nessuno';vero=ric[d[:4]]['premio'] or 'nessuno';bri=lambda q:sum((q.get(k,0)-(k==vero))**2 for k in('cdx','csx','nessuno'))
             out.append(dict(data=d,giorni=g,p={k:round(100*x,1) for k,x in p.items()},vero=vero,medie={k:round(x,1) for k,x in med.items() if k in('cdx','csx')},brier=round(bri(p),3),brier_secco=round(bri({secco:1}),3)));print(d,g,out[-1]['p'],'->',vero,'| secco',secco)

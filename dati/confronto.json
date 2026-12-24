@@ -61,39 +61,55 @@
   },
   {
    "id": "nuova",
-   "nome": "Una via di mezzo tra le due, più un quarto del movimento degli ultimi 90 giorni",
+   "nome": "Una via di mezzo: metà la nostra media, metà l’ultimo sondaggio di ogni istituto, più un quarto del movimento degli ultimi 90 giorni",
    "errore": 2.48,
    "diff_errore": [
     -0.02,
     -0.06,
-    0.01
+    0.02
    ],
    "punteggio": [
-    0.021,
-    -0.018,
-    0.061
+    0.014,
+    -0.028,
+    0.056
    ],
    "meglio": 6
   },
   {
    "id": "memoria",
    "nome": "La via di mezzo, correggendo ogni partito con gli errori passati",
-   "errore": 2.35,
+   "errore": 2.29,
    "diff_errore": [
-    -0.15,
-    -0.27,
-    -0.04
+    -0.21,
+    -0.38,
+    -0.05
    ],
    "punteggio": [
-    0.086,
-    -0.005,
-    0.178
+    0.113,
+    -0.009,
+    0.242
    ],
-   "meglio": 7
+   "meglio": 8
   },
   {
    "id": "aree",
    "nome": "La stessa correzione, senza spostare il totale delle coalizioni (la regola scelta)",
+   "errore": 2.29,
+   "diff_errore": [
+    -0.21,
+    -0.38,
+    -0.06
+   ],
+   "punteggio": [
+    0.137,
+    0.011,
+    0.274
+   ],
+   "meglio": 7
+  },
+  {
+   "id": "cinque",
+   "nome": "La regola usata fino al 24 dicembre 2026: gli ultimi cinque sondaggi e una correzione più debole",
    "errore": 2.35,
    "diff_errore": [
     -0.15,
@@ -113,13 +129,13 @@
    "errore": 2.43,
    "diff_errore": [
     -0.07,
-    -0.17,
-    0.03
+    -0.18,
+    0.04
    ],
    "punteggio": [
-    -0.023,
-    -0.153,
-    0.106
+    -0.029,
+    -0.159,
+    0.101
    ],
    "meglio": 5
   },
@@ -129,45 +145,45 @@
    "errore": 2.45,
    "diff_errore": [
     -0.05,
-    -0.14,
+    -0.15,
     0.04
    ],
    "punteggio": [
-    -0.027,
-    -0.15,
-    0.096
+    -0.034,
+    -0.157,
+    0.09
    ],
-   "meglio": 6
+   "meglio": 5
   },
   {
    "id": "opposizione",
    "nome": "La via di mezzo, premiando chi è all’opposizione",
    "errore": 2.53,
    "diff_errore": [
-    0.03,
+    0.04,
     -0.03,
-    0.09
+    0.1
    ],
    "punteggio": [
-    -0.063,
-    -0.155,
-    0.023
+    -0.067,
+    -0.156,
+    0.018
    ],
-   "meglio": 4
+   "meglio": 5
   },
   {
    "id": "salita",
    "nome": "La via di mezzo, ma seguendo solo i movimenti in salita",
    "errore": 2.47,
    "diff_errore": [
-    -0.02,
+    -0.03,
     -0.08,
-    0.02
+    0.03
    ],
    "punteggio": [
-    0.006,
-    -0.054,
-    0.066
+    -0.007,
+    -0.067,
+    0.053
    ],
    "meglio": 7
   }

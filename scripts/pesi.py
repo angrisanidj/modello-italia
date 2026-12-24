@@ -13,7 +13,7 @@ import sys,json,time,datetime as dt,collections as C,concurrent.futures as F,url
 import numpy as np,media as M,taratura as T,confronto as K,metodi as X
 OGGI='oggi'
 # nome: (pesi degli istituti, meta' che oggi e' la media degli ultimi cinque: None = ultimi cinque, numero = dimezzamento in giorni, 'dist' = 7 giorni vicino al voto, 30 a un anno)
-METODI={OGGI:(None,None,'La regola di oggi'),
+METODI={OGGI:(None,None,'La regola usata fino al 24 dicembre 2026'),
     'dc':('dc',None,'Pesi di affidabilità con la formula di doppiacifra'),
     'dcforte':('forte',None,'Gli stessi pesi, molto più marcati'),
     'rec7':(None,7,'I sondaggi più recenti contano di più: il peso si dimezza in 7 giorni'),

@@ -37,3 +37,6 @@ html{scroll-padding-top:calc(var(--mh) + 76px)}.modi{margin:4px 0 14px;align-ite
 .rnome{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--acc)}
 /* con l'indice a sinistra i diciannove anni stanno ancora su una riga */
 @media(min-width:1180px) and (max-width:1420px){.conindice .anni{gap:3px}.conindice .anni button{padding:6px 4px;font-size:14px;min-width:0}}
+@media(max-height:499.98px){.scelta{position:static}}
+.guai{flex:1 1 100%;margin:0;color:var(--att)}
+.rot{position:absolute;z-index:3;left:50%;top:14px;transform:translateX(-50%);margin:0;padding:7px 12px;width:max-content;max-width:calc(100% - 120px);background:var(--su);border:1px solid var(--line2);border-radius:8px;font-size:15px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;pointer-events:none}.rot.vis{opacity:1;visibility:visible}
