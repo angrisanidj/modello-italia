@@ -15,7 +15,8 @@ import numpy as np
 import calendario as CAL,legge as G,media as M,taratura as T
 D=G.D;N=20000;PEZZO=2500;REG=G.REGIONI
 J=lambda f:json.loads((D/f).read_text(encoding='utf-8'))
-SENATO=.10                                                                      # differenza Camera-Senato, sulle radici: nel 2022 le liste principali distavano in media 0,1 punti
+SENATO=.05                                                                      # differenza Camera-Senato, sulle radici (se ne usa meta': 0,025, cioe' 0,22 punti per una lista al 20%). Nel 2022, unica elezione con gli stessi elettori nelle due Camere,
+                                                                                # lo scarto e' stato 0,024 tra tutte le liste e 0,013 tra quelle sopra il 4%. Fino al 24 dicembre 2026 era .10 per uno scambio di unita'
 SPECIALI=J('speciali.json');RUMORE_COLLEGIO=.10
 
 def voti(m,bl,t,giorni,n,rng):
@@ -57,10 +58,12 @@ def corri(m,L,scen,leggi,t,giorni,R,n=N,seme=2027):
     nomi=list(scen['coalizioni']);di={l:i for i,(c,v) in enumerate(scen['coalizioni'].items()) for l in v};coal=np.array([di[l] for l in L]);bl=[BLOCCO.get(l,l) for l in L];rng=np.random.default_rng(seme);out={k:[] for k in leggi}
     w=np.array(R['voti'],float).sum()
     for _ in range(n//PEZZO):
-        PC,PS=voti(m,bl,t,giorni,PEZZO,rng);sp=speciali(PC,L,coal,nomi,rng);V=per_regione(PS,L,R,rng);at=R['aosta_trentino']
+        PC,PS=voti(m,bl,t,giorni,PEZZO,rng);sp=speciali(PC,L,coal,nomi,rng);at=R['aosta_trentino']
         # il voto nazionale comprende Valle d'Aosta e Trentino-Alto Adige (circa il 2%): la' le liste nazionali valgono di meno, per via degli autonomisti
         AT=PC[:,:-1]*np.array([at['indici'].get(l,.7) for l in L])*at['voti']/100;TA=at['voti']-AT.sum(1);tot=w+at['voti']
         VC=np.maximum(0,PC[:,:-1]/100*tot-AT);TC=tot-VC.sum(1)-AT.sum(1)
+        # anche al Senato si tolgono prima i voti di quelle due regioni: nelle altre 18 le quote sono quelle che, sommate a loro, danno il totale nazionale
+        V=per_regione(100*(PS/100*tot-np.column_stack([AT,TA]))/w,L,R,rng)
         VR=V[:,:,:-1];TS=V[:,:,-1].sum(1)+TA
         for k in leggi:
             o=G.assegna(VC,VR,coal,G.regole(k),sp['camera'][0][:,:-1],sp['senato'][0][:,:-1],TC,TS,AT,AT);g=len(nomi)

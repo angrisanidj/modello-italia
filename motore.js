@@ -58,16 +58,18 @@ const Motore=(()=>{
     const T=()=>{if(!n)return 1;let c=0;for(let i=0;i<gl;i++){const x=z();c+=x*x}return Math.sqrt(gl/c)},fuori=[];
     for(let t=0;t<(n||1);t++){
       const e=L.map(()=>z()),s1=T()*amp,S=m.map((v,i)=>{let x=0;for(let k=0;k<=i;k++)x+=C[i][k]*e[k];return Math.max(0,Math.sqrt(Math.max(v,.05))+x*s1)**2}),s2=T()*amp;S.push(Math.max(0,Math.sqrt(altri)+z()*s2)**2);
-      const Z=S.map(v=>Math.max(0,Math.sqrt(v)+z()*RS*.5)**2),tS=somma(S),tZ=somma(Z),PC=S.map(v=>100*v/tS),PS=Z.map(v=>Math.max(100*v/tZ,1e-6));
+      const Z=S.map(v=>Math.max(0,Math.sqrt(v)+z()*RS*.5)**2),tS=somma(S),tZ=somma(Z),PC=S.map(v=>100*v/tS),PSn=Z.map(v=>v/tZ);
       // Valle d'Aosta, Trentino-Alto Adige, Estero
       const q=(...k)=>k.reduce((a,l)=>a+(ix[l]!=null?PC[ix[l]]:0),0),f={cdx:q('fdi','lega','fi','nm')/r22.cdx,csx:q('pd','avs','pe')/r22.csx,m5s:q('m5s')/r22.m5s},
         gruppi=v=>{const x=Array(g+4).fill(0),p=(l,k)=>{if(di[l]!=null)x[di[l]]+=k};p('fdi',(v.cdx||0)*f.cdx);p('pd',(v.csx||0)*f.csx);p('m5s',(v.m5s||0)*f.m5s);p('az',(v.az||0)*q('az')/r22.az);p('iv',(v.az||0)*q('iv')/r22.az);p('fn',somma(Object.values(v))*q('fn')/100);['svp','aut','maie','usei'].forEach((k,j)=>x[g+j]=v[k]||0);return x.map(y=>y*Math.exp(z()*RC))},
         conta=(A,s)=>s.forEach((x,k)=>A[Math.min(k,g)]+=x),sede={};
       for(const c of['camera','senato']){const A=Array(g+1).fill(0),E=Array(g+1).fill(0),tn=Array(g+4).fill(0);for(const nome in sp[c]){const x=gruppi(sp[c][nome]);A[Math.min(piuAlto(x),g)]++;if(nome!='Valle d\'Aosta')x.forEach((y,k)=>tn[k]+=y)}if(c=='camera')conta(A,resti(tn,3)[0]);sp['estero_'+c].forEach(v=>conta(E,resti(gruppi(v),4)[0]));sede[c]=[A,E]}
-      // Senato per regione: si corregge finche' tornano i totali di lista e di regione
+      const AT=X.at.map((x,i)=>PC[i]*x*X.voti_at/100),TA=X.voti_at-somma(AT),tot=w+X.voti_at;
+      // Senato per regione: tolti i voti di Valle d'Aosta e Trentino-Alto Adige, si corregge finche' tornano i totali di lista e di regione
+      const PS=PSn.map((v,j)=>Math.max(100*(v*tot-(j<Q?AT[j]:TA))/w,1e-6));
       const V=I.map((r,k)=>r.map((x,j)=>PS[j]*x*W[k]*Math.exp(z()*X.rumore)));
       for(let giro=0;giro<12;giro++){for(let j=0;j<=Q;j++){let s=0;for(let k=0;k<18;k++)s+=V[k][j];s=PS[j]/s;for(let k=0;k<18;k++)V[k][j]*=s}for(let k=0;k<18;k++){const s=100*W[k]/somma(V[k]);for(let j=0;j<=Q;j++)V[k][j]*=s}}
-      const AT=X.at.map((x,i)=>PC[i]*x*X.voti_at/100),TA=X.voti_at-somma(AT),tot=w+X.voti_at,VC=AT.map((x,i)=>Math.max(0,PC[i]/100*tot-x)),TC=tot-somma(VC)-somma(AT),VR=V.map(r=>r.slice(0,Q).map(x=>x*w/100)),TS=V.reduce((a,r)=>a+r[Q]*w/100,0)+TA;
+      const VC=AT.map((x,i)=>Math.max(0,PC[i]/100*tot-x)),TC=tot-somma(VC)-somma(AT),VR=V.map(r=>r.slice(0,Q).map(x=>x*w/100)),TS=V.reduce((a,r)=>a+r[Q]*w/100,0)+TA;
       const o=assegna(M,regole,coal,g,VC,VR,AT,TC,TS,sede.camera[0],sede.senato[0]),xc=sede.camera[0].map((x,k)=>x+sede.camera[1][k]),xs=sede.senato[0].map((x,k)=>x+sede.senato[1][k]),sc=xc.slice(),ss=xs.slice();
       o.camera.forEach((x,i)=>sc[coal[i]]+=x);o.senato.forEach((x,i)=>ss[coal[i]]+=x);if(o.premio>=0){sc[o.premio]+=regole.premio_camera;ss[o.premio]+=regole.premio_senato}
       let vince=-1;for(let k=0;k<g;k++)if(sc[k]>=M.seggi.camera.maggioranza&&ss[k]>=M.seggi.senato.maggioranza)vince=k;
