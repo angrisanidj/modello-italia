@@ -45,7 +45,7 @@ def forme(cf):
     for c in cf:
         opp,larg=c;rng=np.random.default_rng(5);o=C.defaultdict(lambda:C.defaultdict(list))
         for (d,g),v in sorted(per.items()):
-            a,b=(larg*x for x in PAR[d]);m=np.array([r['media'] for r in v]);S=T.estrai(m,[r['blocco'] for r in v],a,b,g,-.3,N,rng,opp);S=np.column_stack([S,T.estrai(np.array([max(.5,100-m.sum())]),['altri'],a,b,g,0,N,rng)]);S=100*S/S.sum(1,keepdims=True)
+            a,b=(larg*x for x in PAR[d]);m=np.array([r['media'] for r in v]);S=T.quote(m,[r['blocco'] for r in v],a,b,g,-.3,N,rng,opp)
             ar=[M.area(r['lista'],r['blocco']) for r in v];A,B=(S[:,[j for j,x in enumerate(ar) if x==k]].sum(1) for k in('cdx','csx'));va,vb=poli(v,'risultato')
             for k,t,x in[*(('liste',S[:,j],r['risultato']) for j,r in enumerate(v) if max(r['media'],r['risultato'])>=1),('poli',A,va),('poli',B,vb),('distacco',A-B,va-vb)]:o[k][d].append((punti(t,x),abs(2*float((t<x).mean())-1)))
         out[c]={k:{q:[float(np.mean([f(z) for z in w[e]])) for e in E] for q,f in(('punti',lambda z:z[0]),('80',lambda z:100*(z[1]<=.8)),('90',lambda z:100*(z[1]<=.9)))} for k,w in o.items()}

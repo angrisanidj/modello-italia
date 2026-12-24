@@ -189,7 +189,7 @@ def prova():
         for g in T.DISTANZE:
             v=[r for r in R if r['data']==d and r['giorni']==g]
             if not v:continue
-            bl=[r['blocco'] for r in v];S=T.estrai(np.array([r['media'] for r in v]),bl,a,b,g,leg,20000,rng,tar['opposti']);noti=sorted(set(bl));C=np.stack([S[:,[j for j,x in enumerate(bl) if x==k]].sum(1) for k in noti],1);Z=C+rng.standard_normal(C.shape)*diff
+            bl=[r['blocco'] for r in v];S=T.quote(np.array([r['media'] for r in v]),bl,a,b,g,leg,20000,rng,tar['opposti']);noti=sorted(set(bl));C=np.stack([S[:,[j for j,x in enumerate(bl) if x==k]].sum(1) for k in noti],1);Z=C+rng.standard_normal(C.shape)*diff
             i,j=C.argmax(1),Z.argmax(1);si=(i==j)&(C.max(1)>=42)&(Z.max(1)>=42);p={k:float(np.mean(si&(i==noti.index(k)))) if k in noti else 0. for k in('cdx','csx')};p['nessuno']=1-p['cdx']-p['csx']
             med={k:sum(r['media'] for r in v if r['blocco']==k) for k in noti};cima=max(med,key=med.get);secco=cima if med[cima]>=42 else 'nessuno';vero=ric[d[:4]]['premio'] or 'nessuno';bri=lambda q:sum((q.get(k,0)-(k==vero))**2 for k in('cdx','csx','nessuno'))
             out.append(dict(data=d,giorni=g,p={k:round(100*x,1) for k,x in p.items()},vero=vero,medie={k:round(x,1) for k,x in med.items() if k in('cdx','csx')},brier=round(bri(p),3),brier_secco=round(bri({secco:1}),3)));print(d,g,out[-1]['p'],'->',vero,'| secco',secco)

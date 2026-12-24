@@ -79,6 +79,10 @@ def estrai(m,bl,a,b,g,rho,n,rng,opposti=0,coppie=False):
     if coppie:assert n%2==0;z=np.concatenate([z,-z]);x=np.concatenate([x,x])
     e=z@np.linalg.cholesky(legami(bl,rho,opposti)).T*np.sqrt(GL/x)*(a*a+b*b*g/100)**.5
     return np.maximum(0,np.sqrt(np.maximum(m,.05))+e)**2
+def quote(m,bl,a,b,g,rho,n,rng,opposti=0):
+    """[n, liste+1] quote che sommano a 100, come quelle della previsione (simula.voti); l'ultima colonna e' chi non e' in elenco. Ogni prova sul passato passa da qui: con le sole
+    estrazioni di `estrai` la somma varia, e le forchette delle coalizioni vengono circa un quinto piu' larghe di quelle pubblicate (errore corretto il 24 dicembre 2026)"""
+    S=np.column_stack([estrai(m,bl,a,b,g,rho,n,rng,opposti),estrai(np.array([max(.5,100-m.sum())]),['altri'],a,b,g,0,n,rng)]);return 100*S/S.sum(1,keepdims=True)
 def controllo(R,rhos=(-.45,-.3,-.15,0,.15,.3)):
     """ogni elezione prevista con le altre dieci"""
     rng=np.random.default_rng(1);per=C.defaultdict(list)
@@ -87,7 +91,7 @@ def controllo(R,rhos=(-.45,-.3,-.15,0,.15,.3)):
     for (d,g),v in per.items():
         a,b=(LARGHEZZA*x for x in par[d]);m=np.array([r['media'] for r in v]);bl=[r['blocco'] for r in v];ve=np.array([r['risultato'] for r in v])
         for x in rhos:
-            S=estrai(m,bl,a,b,g,x,20000,rng,OPPOSTI)
+            S=quote(m,bl,a,b,g,x,20000,rng,OPPOSTI)
             for k in('cdx','csx'):
                 i=[j for j,c in enumerate(bl) if c==k]
                 if len(i)>1:
