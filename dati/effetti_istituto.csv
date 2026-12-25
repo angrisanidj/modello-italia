@@ -14,10 +14,10 @@ Lab21,fdi,38,1.07,0.25
 Noto Sondaggi,fdi,4,0.47,0.49
 Quorum,fdi,33,-0.51,0.28
 Sigma Consulting,fdi,11,-0.62,0.40
-Socialcom Italia,fdi,1,0.15,0.59
+Socialcom Italia,fdi,1,0.15,0.58
 SWG,fdi,92,0.70,0.21
 Tecnè,fdi,82,0.77,0.23
-Termometro Politico,fdi,80,0.24,0.19
+Termometro Politico,fdi,81,0.24,0.19
 Winpoll,fdi,15,-1.18,0.31
 AnalisiPolitica,pd,1,0.04,0.31
 Bidimedia,pd,32,0.28,0.20
@@ -37,7 +37,7 @@ Sigma Consulting,pd,11,-0.05,0.26
 Socialcom Italia,pd,1,-0.07,0.31
 SWG,pd,92,0.07,0.15
 Tecnè,pd,82,-0.15,0.16
-Termometro Politico,pd,80,0.04,0.13
+Termometro Politico,pd,81,0.04,0.13
 Winpoll,pd,15,0.68,0.22
 AnalisiPolitica,m5s,1,0.06,0.68
 Bidimedia,m5s,32,-0.30,0.27
@@ -54,10 +54,10 @@ Lab21,m5s,38,0.78,0.25
 Noto Sondaggi,m5s,4,-0.31,0.47
 Quorum,m5s,33,0.18,0.28
 Sigma Consulting,m5s,11,0.63,0.38
-Socialcom Italia,m5s,1,-0.29,0.67
+Socialcom Italia,m5s,1,-0.28,0.67
 SWG,m5s,92,0.03,0.23
 Tecnè,m5s,82,-0.45,0.24
-Termometro Politico,m5s,80,-0.33,0.22
+Termometro Politico,m5s,81,-0.33,0.22
 Winpoll,m5s,15,-1.37,0.29
 AnalisiPolitica,fi,1,-0.04,0.20
 Bidimedia,fi,32,-0.32,0.12
@@ -77,11 +77,11 @@ Sigma Consulting,fi,11,0.04,0.17
 Socialcom Italia,fi,1,-0.03,0.20
 SWG,fi,92,-0.35,0.09
 Tecnè,fi,82,1.37,0.11
-Termometro Politico,fi,80,-0.18,0.08
+Termometro Politico,fi,81,-0.18,0.08
 Winpoll,fi,15,-0.04,0.14
-AnalisiPolitica,avs,1,0.06,0.32
+AnalisiPolitica,avs,1,0.06,0.31
 Bidimedia,avs,32,0.30,0.15
-Demopolis,avs,12,0.05,0.17
+Demopolis,avs,12,0.05,0.16
 Demos,avs,4,-0.19,0.26
 EMG,avs,61,-0.40,0.12
 Eumetra,avs,58,0.04,0.14
@@ -94,10 +94,10 @@ Lab21,avs,38,-0.47,0.13
 Noto Sondaggi,avs,4,-0.18,0.26
 Quorum,avs,33,0.18,0.15
 Sigma Consulting,avs,11,-0.21,0.21
-Socialcom Italia,avs,1,0.07,0.31
+Socialcom Italia,avs,1,0.06,0.31
 SWG,avs,92,0.17,0.11
 Tecnè,avs,82,-0.20,0.12
-Termometro Politico,avs,80,-0.03,0.10
+Termometro Politico,avs,81,-0.03,0.10
 Winpoll,avs,15,0.65,0.17
 Bidimedia,fn,18,-0.07,0.15
 Demopolis,fn,5,0.02,0.20
@@ -111,40 +111,40 @@ IXE,fn,6,0.17,0.22
 IZI,fn,1,0.11,0.31
 Lab21,fn,34,0.03,0.13
 Noto Sondaggi,fn,4,-0.11,0.26
-Quorum,fn,20,0.28,0.17
+Quorum,fn,20,0.29,0.17
 Sigma Consulting,fn,9,0.39,0.22
 Socialcom Italia,fn,1,0.11,0.31
 SWG,fn,42,0.02,0.13
 Tecnè,fn,23,-0.65,0.15
-Termometro Politico,fn,40,-0.06,0.11
+Termometro Politico,fn,41,-0.07,0.11
 Winpoll,fn,7,0.17,0.19
 AnalisiPolitica,lega,1,-0.08,0.49
 Bidimedia,lega,32,-0.32,0.19
 Demopolis,lega,12,0.31,0.21
-Demos,lega,4,0.23,0.36
+Demos,lega,4,0.22,0.36
 EMG,lega,61,0.79,0.17
 Eumetra,lega,58,-0.05,0.18
 Euromedia Research,lega,58,0.66,0.18
 Ipsos,lega,23,-0.35,0.21
 Istituto Piepoli,lega,31,-0.40,0.22
 IXE,lega,12,-0.51,0.24
-IZI,lega,1,-0.01,0.46
+IZI,lega,1,-0.00,0.46
 Lab21,lega,38,0.05,0.18
-Noto Sondaggi,lega,4,0.27,0.34
+Noto Sondaggi,lega,4,0.26,0.34
 Quorum,lega,33,-0.50,0.19
 Sigma Consulting,lega,11,0.19,0.27
 Socialcom Italia,lega,1,-0.14,0.46
 SWG,lega,92,-0.27,0.16
 Tecnè,lega,82,-0.01,0.17
-Termometro Politico,lega,80,0.08,0.15
-Winpoll,lega,15,0.06,0.21
+Termometro Politico,lega,81,0.08,0.15
+Winpoll,lega,15,0.05,0.21
 AnalisiPolitica,az,1,0.05,0.23
 Bidimedia,az,32,-0.17,0.10
 Demopolis,az,10,-0.25,0.12
-Demos,az,4,0.18,0.19
+Demos,az,4,0.17,0.19
 EMG,az,60,-0.29,0.09
 Eumetra,az,58,0.16,0.10
-Euromedia Research,az,58,0.12,0.10
+Euromedia Research,az,58,0.12,0.09
 Ipsos,az,23,-0.21,0.11
 Istituto Piepoli,az,31,-0.12,0.13
 IXE,az,12,-0.01,0.14
@@ -156,26 +156,26 @@ Sigma Consulting,az,11,-0.09,0.15
 Socialcom Italia,az,1,0.10,0.23
 SWG,az,92,0.24,0.08
 Tecnè,az,82,0.04,0.09
-Termometro Politico,az,80,-0.11,0.07
+Termometro Politico,az,81,-0.11,0.07
 Winpoll,az,15,-0.32,0.11
 Bidimedia,iv,31,-0.21,0.09
 Demopolis,iv,10,-0.02,0.11
 Demos,iv,4,-0.03,0.16
-EMG,iv,61,0.18,0.08
-Eumetra,iv,58,0.03,0.09
+EMG,iv,61,0.17,0.08
+Eumetra,iv,58,0.02,0.09
 Euromedia Research,iv,58,0.12,0.08
 Ipsos,iv,23,-0.20,0.10
 Istituto Piepoli,iv,31,0.11,0.12
 IXE,iv,12,-0.17,0.12
 IZI,iv,1,0.03,0.20
 Lab21,iv,38,0.27,0.09
-Noto Sondaggi,iv,4,-0.14,0.16
+Noto Sondaggi,iv,4,-0.13,0.16
 Quorum,iv,33,-0.21,0.09
 Sigma Consulting,iv,11,0.03,0.14
 Socialcom Italia,iv,1,0.04,0.20
 SWG,iv,92,0.04,0.07
-Tecnè,iv,82,-0.23,0.08
-Termometro Politico,iv,80,0.03,0.07
+Tecnè,iv,82,-0.23,0.07
+Termometro Politico,iv,81,0.03,0.07
 Winpoll,iv,15,0.34,0.11
 Bidimedia,pe,32,-0.33,0.07
 Demopolis,pe,6,-0.13,0.10
@@ -194,7 +194,7 @@ Sigma Consulting,pe,11,0.10,0.11
 Socialcom Italia,pe,1,0.04,0.15
 SWG,pe,92,-0.00,0.06
 Tecnè,pe,80,-0.04,0.06
-Termometro Politico,pe,80,0.17,0.05
+Termometro Politico,pe,81,0.17,0.05
 Winpoll,pe,13,-0.34,0.08
 Bidimedia,nm,32,-0.18,0.06
 Demopolis,nm,4,-0.02,0.10
@@ -212,7 +212,7 @@ Sigma Consulting,nm,10,-0.05,0.10
 Socialcom Italia,nm,1,-0.00,0.14
 SWG,nm,82,0.03,0.05
 Tecnè,nm,24,-0.09,0.07
-Termometro Politico,nm,80,0.02,0.05
+Termometro Politico,nm,81,0.02,0.05
 Bidimedia,sud-chiama-nord,11,0.03,0.12
 EMG,sud-chiama-nord,5,0.17,0.15
 Eumetra,sud-chiama-nord,7,-0.01,0.14
