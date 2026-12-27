@@ -103,9 +103,12 @@ svg.rv{width:60px;height:48px;min-width:0}.punti circle{fill:var(--acc)}
 /* barra di condivisione fissa (condividi in comune.js): sul computer largo nel margine sinistro, altrove in basso */
 .condf{position:fixed;z-index:10;display:flex;align-items:center}.condg{display:flex;gap:6px}.condf .bot,.condf button{flex:none;width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;color:var(--mut);background:var(--card)}
 @media(hover:hover){.condf .bot:hover,.condf button:hover{color:var(--fg);border-color:var(--fg)}}.condf svg{width:22px;height:22px;fill:currentColor}.condf .tratto{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.condf .r-altro{display:none}.condesito:empty{display:none}.condesito{position:absolute;margin:0;padding:7px 12px;background:var(--su);border:1px solid var(--line2);border-radius:4px;color:var(--fg);font-size:15px;width:max-content;max-width:min(340px,calc(100vw - 28px));overflow-wrap:anywhere;pointer-events:none}
+.condl,.condf .r-altro{display:none}.condesito:empty{display:none}.condesito{position:absolute;margin:0;padding:7px 12px;background:var(--su);border:1px solid var(--line2);border-radius:4px;color:var(--fg);font-size:15px;width:max-content;max-width:min(340px,calc(100vw - 28px));overflow-wrap:anywhere;pointer-events:none}
 @media screen and (min-width:1180px) and (min-height:560px){#condt,#cond,#conde{display:none}
-  .condf{left:var(--il);bottom:22px;width:var(--iw)}.condg{flex-wrap:wrap;gap:6px}.condf .bot,.condf button{width:40px;height:40px}.condf svg{width:20px;height:20px}.condesito{left:0;bottom:calc(100% + 8px)}}
+  /* sotto l'indice (--if e' dove finisce, comune.js), una riga sola di icone senza bordo: la prima e' in linea con le voci */
+  .condf{left:var(--il);top:var(--if,calc(100vh - 110px));bottom:auto;width:var(--iw);display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.condl{display:block;margin:0 0 4px;padding-left:12px;font-size:13px;font-weight:600;color:var(--mut)}.condg{gap:0;padding-left:7px}
+  .condf .bot,.condf button{flex:1 1 0;width:auto;height:32px;background:transparent;border-color:transparent}.condf svg{width:18px;height:18px}.condf .r-whatsapp svg{width:20px;height:20px}.condf :is(.r-facebook,.r-linkedin) svg{width:23px;height:23px}.condesito{left:0;bottom:calc(100% + 8px)}}
+@media screen and (min-width:1180px) and (min-height:560px) and (hover:hover){.condf .bot:hover,.condf button:hover{background:var(--trk);border-color:transparent}}
 @media (max-width:1179.98px),(max-height:559.98px){
   .condf{left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translate(-50%,0);gap:6px;padding:6px;background:var(--su);border:1px solid var(--line2);border-radius:12px;box-shadow:0 10px 30px var(--ombra);transition:opacity .2s,transform .2s,visibility .2s}
   .condf:not(.vis),body.qconbarra .condf{opacity:0;visibility:hidden;transform:translate(-50%,14px);pointer-events:none}
@@ -142,7 +145,7 @@ svg.rv{width:60px;height:48px;min-width:0}.punti circle{fill:var(--acc)}
 #indice{display:none}
 @media screen and (min-width:1180px){.conindice{--iw:196px;--il:max(20px,calc(50% - 660px))}
   .conindice main{max-width:none;width:min(1360px,100%);padding-left:calc(20px + var(--iw) + 34px)}.conindice .mi{max-width:1360px}.conindice .pann,.conindice .mip{right:max(20px,calc(50% - 660px))}.conindice #mse{display:none}
-  #indice{position:fixed;z-index:9;left:var(--il);top:calc(var(--mh) + 34px);width:var(--iw);display:flex;flex-direction:column;max-height:calc(100vh - var(--mh) - 174px)}#indice.poche{visibility:hidden}#indice p{margin:0 0 8px;padding-left:12px;font-size:13px;font-weight:600;color:var(--mut)}
+  #indice{position:fixed;z-index:9;left:var(--il);top:calc(var(--mh) + 34px);width:var(--iw);display:flex;flex-direction:column;max-height:calc(100vh - var(--mh) - 150px)}#indice.poche{visibility:hidden}#indice p{margin:0 0 8px;padding-left:12px;font-size:13px;font-weight:600;color:var(--mut)}
   #indice>div{overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0}#indice a{display:block;padding:6px 10px 6px 12px;border-radius:8px;font-size:15px;line-height:1.3;color:var(--mut);text-decoration:none}#indice a[aria-current]{color:var(--bg);font-weight:600;background:var(--pieno)}
   #indice .muovi{flex:none;min-height:34px;padding:4px 12px;font-size:14px;border:0!important;margin-top:4px;color:var(--mut)!important}}
 @media screen and (min-width:1180px) and (max-height:559.98px){#indice{max-height:calc(100vh - var(--mh) - 50px)}}
