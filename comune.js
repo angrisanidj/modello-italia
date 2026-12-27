@@ -4,9 +4,13 @@
 (()=>{const m=document.querySelector('meta[name=versione]'),u=location.href.split('#')[0];if(!m||!/^https?:$/.test(location.protocol))return;
   fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const v=t.match(/<meta name="versione" content="(\w+)">/)?.[1];if(!v||v==m.content)return;
     try{const k='versione:'+location.pathname;if(sessionStorage[k]==v)return;sessionStorage[k]=v}catch{return}location.reload()}).catch(()=>{})})();
-// partiti: nome, sigla, colore. I colori sono scuriti o schiariti quanto basta per leggersi sul fondo della pagina
-const P={fdi:['Fratelli d’Italia','FdI','#5f84ec'],pd:['Partito Democratico','PD','#ee6f45'],m5s:['Movimento 5 Stelle','M5S','#f3c824'],fi:['Forza Italia','FI','#58b4f0'],lega:['Lega','Lega','#3fb568'],avs:['Alleanza Verdi e Sinistra','AVS','#9bcf4f'],fn:['Futuro Nazionale','FN','#b48a5e'],az:['Azione','Azione','#3fc4c0'],iv:['Italia Viva','IV','#e070b4'],pe:['+Europa','+Europa','#e9e07a'],nm:['Noi Moderati','NM','#b9cbe6'],'sud-chiama-nord':['Sud chiama Nord','ScN','#e39b4a']};
-const B={cdx:['Centrodestra','#5f84ec'],csx:['Campo Largo','#ee6f45'],nessuno:['Nessuno','#98a59e'],az:['Azione','#3fc4c0'],fn:['Futuro Nazionale','#b48a5e'],m5s:['Movimento 5 Stelle','#f3c824']};
+// partiti: nome, sigla, colore. I colori sono nomi di variabili
+// (valori in cima a comune.css, uno per il tema chiaro e uno per lo scuro): scuriti o schiariti quanto basta per leggersi sul fondo
+// lo schermo e' largo al massimo n? Come nei fogli di stile: innerWidth sbaglia se, girando il telefono, qualcosa allarga per un attimo la pagina
+const entro=n=>matchMedia(`(max-width:${n}px)`).matches;
+const P={fdi:['Fratelli d’Italia','FdI'],pd:['Partito Democratico','PD'],m5s:['Movimento 5 Stelle','M5S'],fi:['Forza Italia','FI'],lega:['Lega','Lega'],avs:['Alleanza Verdi e Sinistra','AVS'],fn:['Futuro Nazionale','FN'],az:['Azione','Azione'],iv:['Italia Viva','IV'],pe:['+Europa','+Europa'],nm:['Noi Moderati','NM'],'sud-chiama-nord':['Sud chiama Nord','ScN']};
+for(const k in P)P[k].push(`var(--p-${k})`);
+const B={cdx:['Centrodestra','var(--p-fdi)'],csx:['Campo Largo','var(--p-pd)'],nessuno:['Nessuno','var(--no)'],az:['Azione','var(--p-az)'],fn:['Futuro Nazionale','var(--p-fn)'],m5s:['Movimento 5 Stelle','var(--p-m5s)']};
 const COL=Object.fromEntries(Object.entries(P).map(([k,v])=>[k,v[2]])),TRATTO={fn:'8 4',az:'3 4'};
 const colore=c=>COL[c]||B[c]?.[1]||'var(--alt)';
 const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
@@ -25,9 +29,10 @@ const pre=(p,d)=>/^(8|11) /.test(d)?({al:"all’",dal:"dall’",Dal:"Dall’",de
 const pct=x=>x<1?'<1%':x>99?'>99%':Math.round(x)+'%';
 const conPerc=(p,x,d=1)=>{const t=num(x,d)+'%',i=/^(1|8|11|8\d)[,%]/.test(t)?0:/^0/.test(t)?1:2;return{il:['l’','lo ','il '],al:['all’','allo ','al ']}[p][i]+t};
 const larga=box=>Math.max(260,Math.min(1080,box.clientWidth||880));
+// classe «sche»: sul telefono ogni riga diventa una scheda con il nome sopra ogni numero, perche' tante colonne non entrano e niente deve scorrere di lato
 function tabella(box,testa,righe,classe){
   const t=el('table',null,classe),h=el('tr');testa.forEach(x=>h.append(el('th',x)));const a=el('thead');a.append(h);
-  const b=el('tbody');righe.forEach(r=>{const tr=el('tr');r.forEach(x=>{const q=el('td');q.append(x??'');tr.append(q)});b.append(tr)});
+  const b=el('tbody');righe.forEach(r=>{const tr=el('tr');r.forEach((x,i)=>{const q=el('td');q.append(x??'');q.dataset.l=testa[i];tr.append(q)});b.append(tr)});
   t.append(a,b);const w=el('div',null,'w');w.append(t);box.append(w)}
 function scelta(s,voci,v){s.replaceChildren(...voci.map(([k,n])=>{const o=el('option',n);o.value=k;return o}));s.value=v}
 function barre(box,righe){
@@ -51,6 +56,19 @@ const scarto=(a,b,k=1)=>(Math.round(a*10**k)-Math.round(b*10**k))/10**k;
 const conArticolo=(p,k)=>({con:['con il ','con la ','con '],di:['del ','della ','di '],'':['il ','la ','']})[p][k=='pd'||k=='m5s'?0:k=='lega'?1:2]+P[k][0];
 const quanti=(n,uno,molti)=>`${n} ${n=='1'?uno:molti}`;                              // anche '1' scritto come testo
 const su100=x=>x<1?'<1':x>99?'>99':String(Math.round(x));
+// ---------- tema ----------
+// come il dispositivo, chiaro o scuro: la scelta resta nel browser (localStorage.aspetto). Il primo colore lo mette lo script in cima a ogni pagina, cosi' non c'e' un lampo; qui ci sono
+// i comandi e i cambiamenti. Chi disegna su canvas (le mappe) ascolta l'evento «tema». Il pannello riservato resta scuro
+const ASPETTO={scuro:matchMedia('(prefers-color-scheme:dark)'),fisso:!!document.documentElement.dataset.base,scelta:'sistema',
+  applica(){if(this.fisso)return;const d=document.documentElement,t=this.scelta!='sistema'?this.scelta:this.scuro.matches?'scuro':'chiaro',nuovo=d.dataset.tema!=t;d.dataset.tema=t;document.querySelector('meta[name=theme-color]')?.setAttribute('content',t=='scuro'?'#0a1812':'#0c3a28');
+    document.querySelectorAll('.temi button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==this.scelta));if(nuovo)document.dispatchEvent(new Event('tema'))},
+  scegli(t){this.scelta=t;try{t=='sistema'?localStorage.removeItem('aspetto'):localStorage.aspetto=t}catch{}this.applica()},
+  // tre pulsanti con l'icona; nomi: anche la parola, dove c'e' posto
+  comandi(nomi){const g=el('div',null,'temi'+(nomi?' nomi':''));g.setAttribute('role','group');g.setAttribute('aria-label','Colori della pagina');
+    g.append(...[['sistema','Sistema','Come il tuo dispositivo','<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/>'],['chiaro','Chiaro','Tema chiaro','<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>'],['scuro','Scuro','Tema scuro','<path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/>']].map(([t,n,d,i])=>{const b=el('button');b.type='button';b.dataset.t=t;b.title=d;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg>`;if(nomi)b.append(el('span',n));else b.setAttribute('aria-label',d);b.setAttribute('aria-pressed',t==this.scelta);b.onclick=()=>this.scegli(t);return b}));return g}};
+try{const t=localStorage.aspetto;if(t=='chiaro'||t=='scuro')ASPETTO.scelta=t}catch{}
+ASPETTO.applica();ASPETTO.scuro.addEventListener?.('change',()=>ASPETTO.applica());
+addEventListener('beforeprint',()=>{const d=document.documentElement;if(ASPETTO.fisso||d.dataset.tema=='chiaro')return;d.dataset.tema='chiaro';document.dispatchEvent(new Event('tema'))});addEventListener('afterprint',()=>ASPETTO.applica());
 // ---------- movimento ----------
 // tutto cio' che si muove parte da un gesto del lettore, o una volta sola quando un grafico entra nello schermo; se il sistema chiede meno movimento non si muove nulla,
 // a meno che il lettore non lo accenda con il comando in fondo al menu «Sezioni» (resta nel suo browser)
@@ -74,8 +92,8 @@ function emiciclo(box,{tot,magg,blocchi,testi,titolo}){
   let g=box._em;const p=posti(tot);
   if(!g){const s=sv('svg',{viewBox:'0 0 500 258',role:'img'}),ar=sv('g',{});s.append(ar,sv('line',{x1:250,x2:250,y1:0,y2:tot>250?142:132,stroke:'var(--mut)','stroke-dasharray':'3 4',opacity:.55}));const c=p.map(q=>{const e=sv('circle',{cx:q.x.toFixed(1),cy:q.y.toFixed(1),r:p.r.toFixed(1),class:'sg'});e.style.setProperty('--d',Math.round((1-q.a/Math.PI)*260)+'ms');s.append(e);return e});
     const t=[sv('text',{x:240,y:218,'text-anchor':'end',class:'en'}),sv('text',{x:260,y:218,class:'en'}),sv('text',{x:250,y:242,'text-anchor':'middle',class:'em'})];s.append(...t);
-    const l=el('div',null,'chgr'),w=el('div',null,'g'),q=el('div',null,'chips coal');w.append(s);box.replaceChildren(...(titolo?[el('h3',titolo)]:[]),q,w,l);g=box._em={s,c,t,l,q,ar}}
-  let i=0;const chi=[],gruppi=[];blocchi.forEach(b=>{const k=b.g||b.k,da=i;for(let k=0;k<b.n&&i<tot;k++,i++){const e=g.c[i];e.setAttribute('fill',b.c);e.setAttribute('fill-opacity',b.tipo=='premio'?.18:b.tipo=='sede'?.5:1);e.setAttribute('stroke',b.tipo?b.c:'none');e.setAttribute('stroke-width',b.tipo=='premio'?1.6:0);chi[i]=b}
+    const l=el('div',null,'chgr'),w=el('div',null,'g'),q=el('div',null,'chips coal');w.append(s);box.replaceChildren(...(titolo?[el('h3',titolo)]:[]),q,w,l);g=box._em={s,c,t,l,q,ar,r:p.r}}
+  let i=0;const chi=[],gruppi=[];blocchi.forEach(b=>{const k=b.g||b.k,da=i;for(let k=0;k<b.n&&i<tot;k++,i++){const e=g.c[i];e.setAttribute('fill',b.c);e.setAttribute('r',(g.r*(b.tipo=='sede'?.58:1)).toFixed(1));e.setAttribute('fill-opacity',b.tipo=='premio'?.18:1);e.setAttribute('stroke',b.tipo?b.c:'none');e.setAttribute('stroke-width',b.tipo=='premio'?1.6:0);chi[i]=b}
     if(i==da)return;let u=gruppi.at(-1);if(u?.k!=k)gruppi.push(u={k,da,nome:b.gn||b.nome,c:b.gc||b.c,insieme:b.insieme});u.a=i});
   const lato=i=>i<=0?Math.PI:i>=tot?0:(p[i-1].a+p[i].a)/2,xy=a=>`${(250+ARCO*Math.cos(a)).toFixed(1)} ${(248-ARCO*Math.sin(a)).toFixed(1)}`;
   g.ar.replaceChildren(...gruppi.map(u=>{const a=lato(u.da),b=lato(u.a),v=Math.min(.012,(a-b)*.25),e=sv('path',{d:`M${xy(a-(u.da?v:0))}A${ARCO} ${ARCO} 0 0 1 ${xy(b+(u.a<tot?v:0))}`,fill:'none',stroke:u.c,'stroke-width':5,class:'ar'});u.e=e;return e}));
@@ -92,7 +110,7 @@ function emiciclo(box,{tot,magg,blocchi,testi,titolo}){
   const riquadro=(nome,c,us)=>{const bl=blocchi.filter(b=>b.n&&us.some(u=>u.k==(b.g||b.k))),d=el('div'),h=el('p'),v=el('div',null,'chips'),voci=[],pr=somma(bl.filter(b=>b.tipo=='premio'));d.style.setProperty('--c',c);
     bl.forEach(b=>{let x=voci.find(y=>y.k==b.k);if(!x)voci.push(x={...b,n:0,p:0});x.n+=b.n;if(b.tipo=='premio')x.p+=b.n});voci.sort((x,y)=>(x.tipo=='sede')-(y.tipo=='sede')||(x.k=='premio')-(y.k=='premio')||y.n-x.n);
     h.append(el('b',nome),` ${quanti(somma(bl),'seggio','seggi')}${pr?`, di cui ${pr} dal premio${voci.some(x=>x.p&&x.k!='premio')?' (tra parentesi, una nostra ipotesi)':''}`:''}`);v.append(...voci.map(x=>tasto(x,{k:x.k,g:x.g||x.k},x.tipo=='sede'?'sede':x.k=='premio'?'premio':'',x.c,x.sigla||x.nome,x.n,x.k!='premio'&&x.p)));d.append(h,v);return d};
-  g.l.replaceChildren(...insieme.map(u=>riquadro(u.nome,u.c,[u])),...(soli.length?[riquadro('Fuori dalle due coalizioni','#98a59e',soli)]:[]));attenua(null)}
+  g.l.replaceChildren(...insieme.map(u=>riquadro(u.nome,u.c,[u])),...(soli.length?[riquadro('Fuori dalle due coalizioni','var(--no)',soli)]:[]));attenua(null)}
 function linee(box,date,serie,nomi,{max,min=0,dec=1,punti,scelti,cambia,evidenzia}={}){
   const W=larga(box),H=W<500?360:300,L=W<500?30:34,R=W<500?100:112,T=10,B=26,tutti=Object.keys(serie),ids=tutti.filter(c=>!scelti||scelti.has(c)),t=date.map(d=>+new Date(d+'T12:00'));
   punti=(punti||[]).filter(q=>ids.includes(q.c)&&+new Date(q.d+'T12:00')>=t[0]);max??=Math.ceil(Math.max(10,...ids.flatMap(c=>serie[c].filter(v=>v!=null)),...punti.map(q=>q.v))/10)*10;
@@ -126,7 +144,7 @@ function linee(box,date,serie,nomi,{max,min=0,dec=1,punti,scelti,cambia,evidenzi
   const pr=el('div',null,'chips linee');if(evidenzia){pr.setAttribute('role','group');pr.setAttribute('aria-label','Metti in evidenza');pr.append(...ids.map(c=>{const b=el('button',null,'chip');b.type='button';b.style.setProperty('--c',colore(c));b.append(el('i'),el('span',nomi[c]));const v=()=>{b.setAttribute('aria-pressed',box._ev==c)};v();b.onclick=()=>{box._ev=box._ev==c?null:c;[...pr.children].forEach((y,i)=>y.setAttribute('aria-pressed',ids[i]==box._ev));mostra(box._ev)};b.onpointerenter=e=>{if(e.pointerType=='mouse')mostra(c)};b.onpointerleave=e=>{if(e.pointerType=='mouse')mostra(box._ev)};return b}));mostra(box._ev)}svela(box,dis);
   const l=el('div',null,'l');tutti.forEach(c=>{const q=el(cambia?'label':'span',nomi[c]);q.style.setProperty('--c',colore(c));if(TRATTO[c])q.className='tr';if(cambia){const i=el('input');i.type='checkbox';i.checked=ids.includes(c);i.disabled=i.checked&&ids.length==1;i.onchange=()=>{cambia(c,i.checked);box.querySelectorAll('.l input')[tutti.indexOf(c)]?.focus()};q.prepend(i)}l.append(q)});
   const d=el('details');d.append(el('summary','Mostra i dati in tabella'));
-  tabella(d,['Data',...ids.map(c=>nomi[c])],date.map((q,i)=>[gm(q),...ids.map(c=>serie[c][i]==null?'–':num(serie[c][i],dec))]).reverse());
+  tabella(d,['Data',...ids.map(c=>nomi[c])],date.map((q,i)=>[gm(q),...ids.map(c=>serie[c][i]==null?'–':num(serie[c][i],dec))]).reverse(),ids.length>4?'sche':'');
   ridisegna(box,...(cambia?[l]:evidenzia?[pr]:[]),g,d)}
 
 // forchette: righe {nome,min90,min50,mediana,max50,max90,nota}; una riga {titolo,c} fa da intestazione a quelle che seguono. valori: il numero centrale scritto in una colonna a destra ('interi' = senza decimali)
@@ -140,7 +158,8 @@ function forchette(box,righe,{min=0,max,riga,passo=10,segno,L=112,valori}={}){
   righe.forEach((r,i)=>{
     const [y0,P]=alte[i],y=y0+P/2;if(r.titolo){const t=sv('text',{x:0,y:y0+P-8,class:'n ti'},r.titolo);t.style.setProperty('--c',r.c);s.insertBefore(t,dis);return}s.insertBefore(sv('text',{x:0,y:y+4,class:'n'},r.nome),dis);dis.append(sv('line',{x1:x(r.min90),x2:x(r.max90),y1:y,y2:y,stroke:r.c||'var(--bar)','stroke-width':valori?6:3,'stroke-linecap':'round',opacity:r.spento?.45:.9}));
     if(r.min50!=null)dis.append(sv('line',{x1:x(r.min50),x2:x(r.max50),y1:y,y2:y,stroke:'var(--bar)','stroke-width':10,'stroke-linecap':'round'}));
-    dis.append(sv('circle',{cx:x(r.mediana),cy:y,r:5,fill:r.spento?'var(--card)':'var(--fg)',stroke:r.spento?'var(--mut)':'var(--bg)','stroke-width':2}));
+    // un pallino coprirebbe le forchette corte: una tacca le lascia vedere, piu' sottile e senza bordo se la barra e' cortissima
+    const corta=x(r.max90)-x(r.min90)<16,l=corta?2:5;dis.append(valori?sv('rect',{x:x(r.mediana)-l/2,y:y-9,width:l,height:18,rx:l/2.5,fill:'var(--fg)',stroke:corta?'none':'var(--card)','stroke-width':1.5}):sv('circle',{cx:x(r.mediana),cy:y,r:5,fill:r.spento?'var(--card)':'var(--fg)',stroke:r.spento?'var(--mut)':'var(--bg)','stroke-width':2}));
     if(valori)s.insertBefore(sv('text',{x:W,y:y+4,class:'n va','text-anchor':'end'},num(r.mediana,valori=='interi'?0:1)),dis);
     const z=sv('rect',{x:0,y:y0,width:W,height:P,fill:'transparent'});
     tocca(z,e=>fumetto(g,e,r.fumetto||[r.nome,`centrale ${num(r.mediana)}`,`90%: da ${num(r.min90)} a ${num(r.max90)}`,...(r.min50!=null?[`50%: da ${num(r.min50)} a ${num(r.max50)}`]:[]),...(r.nota?[r.nota]:[])],null),()=>via(g));sopra.append(z)});
@@ -176,9 +195,10 @@ async function riparti(e){if(!['TypeError','ReferenceError'].includes(e.name))re
   await Promise.allSettled([location.pathname,...[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(x=>x.src||x.href).filter(u=>u.startsWith(location.origin))].map(u=>fetch(u,{cache:'reload'})));location.reload();return true}
 
 // ---------- immagini da salvare ----------
-// blocchi: [[titolo o '', svg]]; il colore e i caratteri si copiano dentro l'immagine, che fuori dalla pagina non li troverebbe
+// blocchi: [[titolo o '', svg]]; il colore e i caratteri si copiano dentro l'immagine, che fuori dalla pagina non li troverebbe.
+// Un grafico preso dal riquadro verde scuro (.notte) porta con se' anche quel fondo: le sue scritte sono chiare
 async function immagine(titolo,sotto,blocchi,fonte){
-  await document.fonts?.ready;const W=1600,M=70,C=getComputedStyle(document.documentElement),v=k=>C.getPropertyValue(k).trim(),cv=el('canvas'),x=cv.getContext('2d'),n=blocchi.length,col=n>4?3:n>1?2:1,w=(W-2*M-(col-1)*50)/col;
+  await document.fonts?.ready;const W=1600,M=70,C=getComputedStyle(blocchi[0]?.[1]?.closest('.notte')||document.documentElement),v=k=>C.getPropertyValue(k).trim(),cv=el('canvas'),x=cv.getContext('2d'),n=blocchi.length,col=n>4?3:n>1?2:1,w=(W-2*M-(col-1)*50)/col;
   const im=await Promise.all(blocchi.map(([,s])=>new Promise((ok,no)=>{const k=s.cloneNode(true),a=[s,...s.querySelectorAll('*')],b=[k,...k.querySelectorAll('*')];a.forEach((e,i)=>{const c=getComputedStyle(e);['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','font','text-anchor','visibility'].forEach(p=>b[i].style.setProperty(p,c.getPropertyValue(p)));if(e.classList.contains('scelto'))b[i].style.stroke='none'});
     const te=a.flatMap((e,i)=>{if(e.tagName!='text')return[];b[i].remove();const c=getComputedStyle(e);return[{t:e.textContent,x:+e.getAttribute('x'),y:+e.getAttribute('y'),al:c.textAnchor,f:c.fill,p:c.fontWeight,g:parseFloat(c.fontSize),ff:c.fontFamily}]});   // le scritte si disegnano sul canvas: dentro l'SVG il carattere della pagina non c'e'
     const [,,lw,lh]=s.getAttribute('viewBox').split(' ').map(Number),h=w*lh/lw;k.setAttribute('width',w);k.setAttribute('height',h);k.setAttribute('xmlns','http://www.w3.org/2000/svg');const i=new Image;i.onload=()=>ok({i,h,te,z:w/lw});i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(k))})));
@@ -256,7 +276,7 @@ function schede(id,voci){
   b.onkeydown=e=>{const i=[...b.children].indexOf(document.activeElement),n=voci.length,k={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];if(i>=0&&k!=null){e.preventDefault();apri(k,true)}};apri(0)}
 // ---------- menu in alto ----------
 // le pagine sono scritte nell'HTML; qui si aggiungono l'elenco delle sezioni (dai titoli della pagina) e il ritorno al punto da cui si era partiti
-(()=>{const m=$('menu');if(!m)return;const b=$('mse'),p=$('mpan'),casa=[...m.querySelectorAll('a')].filter(a=>a.getAttribute('href')=='./');
+(()=>{const m=$('menu');if(!m)return;m.classList.add('notte');$('mse').before(ASPETTO.comandi());document.querySelector('.sopra')?.append(ASPETTO.comandi());const b=$('mse'),p=$('mpan'),casa=[...m.querySelectorAll('a')].filter(a=>a.getAttribute('href')=='./');
   const qui=location.pathname.replace(/index\.html$/,'').endsWith('/'),dalla=!qui&&document.referrer&&new URL(document.referrer,location.href).origin==location.origin&&/\/(index\.html)?$/.test(new URL(document.referrer).pathname);
   casa.forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;if(qui){e.preventDefault();scrollTo({top:0})}else if(dalla&&history.length>1){e.preventDefault();history.back()}}));
   const chiudi=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
@@ -265,7 +285,7 @@ function schede(id,voci){
     voce=(h,dopo)=>{const a=el('a',h.dataset.menu||h.textContent);a.href='#';a.onclick=e=>{e.preventDefault();dopo?.();h.closest('.chiusa')?.apri?.();(h.closest('section,.card')||h).scrollIntoView();h.tabIndex=-1;h.focus({preventScroll:true})};return a},
     muovi=()=>{const a=el('button','Animazioni','muovi'),v=el('b');a.type='button';const m=()=>{v.textContent=calmo.matches?'spente':'accese';a.setAttribute('aria-pressed',!calmo.matches);a.style.cssText='background:none;color:var(--fg)'};a.append(v);m();a.onclick=()=>{calmo.cambia();m()};return a};
   b.onclick=()=>{if(!p.hidden){chiudi();return}
-    const S=sezioni(),ora=qui_(S);p.replaceChildren(...S.map(h=>{const a=voce(h,chiudi);if(h==ora)a.setAttribute('aria-current','true');return a}),muovi());p.hidden=false;b.setAttribute('aria-expanded','true');window.chiudiIpotesi?.()};
+    const S=sezioni(),ora=qui_(S);p.replaceChildren(...S.map(h=>{const a=voce(h,chiudi);if(h==ora)a.setAttribute('aria-current','true');return a}),ASPETTO.comandi(true),muovi());p.hidden=false;b.setAttribute('aria-expanded','true');window.chiudiIpotesi?.()};
   // sul computer l'indice sta sempre a sinistra, al posto del pulsante «Sezioni» (comune.css, #indice): segue la lettura e si aggiorna quando una parte compare o sparisce
   const ind=el('nav');ind.id='indice';ind.setAttribute('aria-label','Indice della pagina');const li=el('div');ind.append(el('p','In questa pagina'),li,muovi());m.after(ind);document.body.classList.add('conindice');let H=[],giro=0;
   const segna=()=>{const o=qui_(H);[...li.children].forEach((a,i)=>{if(H[i]==o){if(!a.hasAttribute('aria-current')){a.setAttribute('aria-current','true');if(li.scrollHeight>li.clientHeight)li.scrollTop=a.offsetTop-li.clientHeight/2}}else a.removeAttribute('aria-current')})},

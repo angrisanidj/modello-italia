@@ -38,7 +38,7 @@ const titolo=t=>{const h=el('h2',t);h.id='qstit';h.tabIndex=-1;return h};
 function mappa(a){
   const m=M.anni.find(x=>x.cam=='camera'&&x.a==a),f=document.createDocumentFragment(),c=el('canvas'),g=c.getContext('2d'),k=.7,leg=el('div',null,'leg');c.width=(M.W+30)*k;c.height=(M.H+30)*k;g.setTransform(k,0,0,k,15*k,15*k);g.lineJoin='round';g.lineWidth=2;
   M.P??=(()=>{const A=M.archi.map(a=>{const p=[];let x=0,y=0;for(let i=0;i<a.length;i+=2)p.push([x+=a[i],y+=a[i+1]]);return p});return M.forme.map(f=>{const p=new Path2D();f.forEach(r=>{r.flatMap(k=>k<0?[...A[-k-1]].reverse():A[k]).forEach(([x,y],i)=>i?p.lineTo(x,y):p.moveTo(x,y));p.closePath()});return p})})();
-  M.P.forEach((p,i)=>{g.fillStyle=g.strokeStyle=m.v[i]=='-'?'#4a5a52':M.voci[m.v[i]][0];g.fill(p,'evenodd');g.stroke(p)});
+  const dis=()=>M.P.forEach((p,i)=>{g.fillStyle=g.strokeStyle=m.v[i]=='-'?(document.documentElement.dataset.tema=='chiaro'?'#c3cdc8':'#4a5a52'):M.voci[m.v[i]][0];g.fill(p,'evenodd');g.stroke(p)});dis();document.addEventListener('tema',()=>c.isConnected&&dis());
   // le liste con una provincia sola non servono a riconoscere l'anno
   const n=i=>[...m.v].filter(x=>x==i).length;leg.append(...M.voci.map((v,i)=>[v,n(i)]).filter(([,q])=>q>1).sort((a,b)=>b[1]-a[1]).map(([v])=>{const s=el('span',v[1].split('|')[0]);s.style.setProperty('--c',v[0]);return s}));
   c.setAttribute('role','img');c.setAttribute('aria-label','Mappa delle province italiane, ognuna con il colore della lista più votata');f.append(c,leg);return f}
@@ -82,7 +82,7 @@ function fine(rivista){
 // da sei in su i coriandoli tricolori, da otto le Frecce Tricolori, con dieci tutti e due. Con «riduci movimento» non parte nulla: resta l'aula accesa
 let FESTA=null;const via_=()=>{if(FESTA){cancelAnimationFrame(FESTA.id);FESTA.c.remove();FESTA=null}};
 function festa(p){
-  via_();if(calmo.matches||p<6)return;const c=el('canvas',null,'qfesta'),g=c.getContext('2d'),W=innerWidth,H=innerHeight,s=Math.min(2,devicePixelRatio||1),TRI=['#009246','#ffffff','#ce2b37'],voli=p>=8,pezzi=p<8||p==10,z=Math.max(.62,Math.min(1.1,W/900));
+  via_();if(calmo.matches||p<6)return;const c=el('canvas',null,'qfesta'),g=c.getContext('2d'),W=innerWidth,H=innerHeight,s=Math.min(2,devicePixelRatio||1),chiaro=document.documentElement.dataset.tema=='chiaro',TRI=['#009246',chiaro?'#d3dcd7':'#ffffff','#ce2b37'],voli=p>=8,pezzi=p<8||p==10,z=Math.max(.62,Math.min(1.1,W/900));
   c.setAttribute('aria-hidden','true');c.width=W*s;c.height=H*s;g.scale(s,s);$('qsch').append(c);
   const K=pezzi?Array.from({length:Math.round(Math.min(180,70+W/9))},(_,i)=>({x:Math.random()*W,y:-20-Math.random()*H*.8,v:.16+Math.random()*.16,l:Math.random()*6.3,q:.002+Math.random()*.003,a:6+Math.random()*6,b:TRI[i%3]})):[];
   // dieci aerei come nella pattuglia vera: nove a rombo e il solista in coda
@@ -92,7 +92,7 @@ function festa(p){
       // ogni colore e' una striscia sola che sfuma verso la coda: a pezzetti si vedrebbero le giunture
       if(coda<testa){const a=rotta(coda)[0],b=rotta(testa)[0],pt=Array.from({length:41},(_,i)=>{const u=coda+(testa-coda)*i/40,[x,y]=rotta(u),[x2,y2]=rotta(u+.01),d=Math.hypot(x2-x,y2-y)||1;return{x,y,nx:-(y2-y)/d,ny:(x2-x)/d,la:(15+(e-u*DUR)/70)*z}});
         TRI.forEach((k,j)=>{const f=g.createLinearGradient(a,0,b,0);f.addColorStop(0,k+'00');f.addColorStop(1,k+'d0');g.fillStyle=f;g.beginPath();pt.forEach((q,i)=>{const m=(j-1.5)*q.la;g[i?'lineTo':'moveTo'](q.x+q.nx*m,q.y+q.ny*m)});[...pt].reverse().forEach(q=>{const m=(j-.5)*q.la;g.lineTo(q.x+q.nx*m,q.y+q.ny*m)});g.fill()})}
-      const u=e/DUR;if(u<1.25){const [x,y]=rotta(u),[x2,y2]=rotta(u+.01),a=Math.atan2(y2-y,x2-x);g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#e8f1fb';F.forEach(([ax,ay])=>{const X=-ax*19*z,Y=ay*15*z,q=z;g.beginPath();g.moveTo(X+11*q,Y);g.lineTo(X-1*q,Y-1.6*q);g.lineTo(X-6*q,Y-7*q);g.lineTo(X-5*q,Y-1.4*q);g.lineTo(X-9*q,Y-3*q);g.lineTo(X-9*q,Y+3*q);g.lineTo(X-5*q,Y+1.4*q);g.lineTo(X-6*q,Y+7*q);g.lineTo(X-1*q,Y+1.6*q);g.fill()});g.restore()}}
+      const u=e/DUR;if(u<1.25){const [x,y]=rotta(u),[x2,y2]=rotta(u+.01),a=Math.atan2(y2-y,x2-x);g.save();g.translate(x,y);g.rotate(a);g.fillStyle=chiaro?'#31443a':'#e8f1fb';F.forEach(([ax,ay])=>{const X=-ax*19*z,Y=ay*15*z,q=z;g.beginPath();g.moveTo(X+11*q,Y);g.lineTo(X-1*q,Y-1.6*q);g.lineTo(X-6*q,Y-7*q);g.lineTo(X-5*q,Y-1.4*q);g.lineTo(X-9*q,Y-3*q);g.lineTo(X-9*q,Y+3*q);g.lineTo(X-5*q,Y+1.4*q);g.lineTo(X-6*q,Y+7*q);g.lineTo(X-1*q,Y+1.6*q);g.fill()});g.restore()}}
     let vivi=0;K.forEach(k=>{const y=k.y+e*k.v*(H/800+.4);if(y>H+20)return;vivi++;g.globalAlpha=Math.min(1,Math.max(0,(H-y)/120));g.save();g.translate(k.x+Math.sin(k.l+e*.0018)*22,y);g.rotate(k.l+e*k.q);g.scale(1,Math.cos(k.l+e*.006));g.fillStyle=k.b;g.fillRect(-k.a/2,-k.a/3,k.a,k.a*.66);g.restore()});
     g.globalAlpha=1;if(vivi||voli&&e<DUR*1.2+SCIA)f.id=requestAnimationFrame(quadro);else via_()};
   FESTA={c};FESTA.id=requestAnimationFrame(quadro)}
