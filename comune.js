@@ -195,20 +195,49 @@ async function riparti(e){if(!['TypeError','ReferenceError'].includes(e.name))re
   await Promise.allSettled([location.pathname,...[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(x=>x.src||x.href).filter(u=>u.startsWith(location.origin))].map(u=>fetch(u,{cache:'reload'})));location.reload();return true}
 
 // ---------- immagini da salvare ----------
-// blocchi: [[titolo o '', svg]]; il colore e i caratteri si copiano dentro l'immagine, che fuori dalla pagina non li troverebbe.
+// manda a capo un testo. Con pari, o se l'ultima riga resterebbe con una parola o due, le righe diventano lunghe quasi uguali
+function aCapo(x,testo,largo,pari){
+  const fai=w=>{const r=[];testo.trim().split(/ +/).forEach(p=>{const u=r.at(-1);if(u!=null&&x.measureText(u+' '+p).width<w)r[r.length-1]=u+' '+p;else r.push(p)});return r},t=fai(largo),n=t.length;if(n<2||!pari&&x.measureText(t[n-1]).width>largo*.3)return t;
+  let a=largo/2,b=largo;for(let i=0;i<9;i++){const m=(a+b)/2,r=fai(m);if(r.length>n||r.some(q=>x.measureText(q).width>m))a=m;else b=m}return fai(b)}
+// blocchi: [[titolo o '', svg, voci]]; voci: la legenda sotto il disegno, [{c,t}]. Il disegno deve stare nella pagina, anche nascosto: fuori il browser non ne conosce i colori e
+// uscivano barre nere (segnalato il 27 dicembre 2026), percio' ci si ferma. Il colore e i caratteri si copiano dentro l'immagine, che fuori dalla pagina non li troverebbe.
 // Un grafico preso dal riquadro verde scuro (.notte) porta con se' anche quel fondo: le sue scritte sono chiare
 async function immagine(titolo,sotto,blocchi,fonte){
+  if(blocchi.some(([,s])=>!s.isConnected))throw new Error('immagine: il disegno non sta nella pagina');
   await document.fonts?.ready;const W=1600,M=70,C=getComputedStyle(blocchi[0]?.[1]?.closest('.notte')||document.documentElement),v=k=>C.getPropertyValue(k).trim(),cv=el('canvas'),x=cv.getContext('2d'),n=blocchi.length,col=n>4?3:n>1?2:1,w=(W-2*M-(col-1)*50)/col;
   const im=await Promise.all(blocchi.map(([,s])=>new Promise((ok,no)=>{const k=s.cloneNode(true),a=[s,...s.querySelectorAll('*')],b=[k,...k.querySelectorAll('*')];a.forEach((e,i)=>{const c=getComputedStyle(e);['fill','stroke','stroke-width','stroke-dasharray','opacity','fill-opacity','font','text-anchor','visibility'].forEach(p=>b[i].style.setProperty(p,c.getPropertyValue(p)));if(e.classList.contains('scelto'))b[i].style.stroke='none'});
     const te=a.flatMap((e,i)=>{if(e.tagName!='text')return[];b[i].remove();const c=getComputedStyle(e);return[{t:e.textContent,x:+e.getAttribute('x'),y:+e.getAttribute('y'),al:c.textAnchor,f:c.fill,p:c.fontWeight,g:parseFloat(c.fontSize),ff:c.fontFamily}]});   // le scritte si disegnano sul canvas: dentro l'SVG il carattere della pagina non c'e'
     const [,,lw,lh]=s.getAttribute('viewBox').split(' ').map(Number),h=w*lh/lw;k.setAttribute('width',w);k.setAttribute('height',h);k.setAttribute('xmlns','http://www.w3.org/2000/svg');const i=new Image;i.onload=()=>ok({i,h,te,z:w/lw});i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(k))})));
-  const alt=[];for(let r=0;r<Math.ceil(n/col);r++)alt.push(Math.max(...im.slice(r*col,r*col+col).map(q=>q.h))+(blocchi[r*col][0]?44:0)+36);
-  const righe=[];x.font=`400 27px ${v('--sans')}`;sotto.split(' ').forEach(p=>{const u=righe.at(-1);if(u!=null&&x.measureText(u+' '+p).width<W-2*M)righe[righe.length-1]=u+' '+p;else righe.push(p)});
+  const tinta=c=>c.replace(/^var\((.+)\)$/,(_,k)=>v(k)),fl=()=>x.font=`400 26px ${v('--sans')}`;fl();
+  const leg=blocchi.map(([,,voci=[]])=>{let X=0,r=0;const L=voci.map(({c,t})=>{const l=x.measureText(t).width+30;if(X&&X+l>w){X=0;r++}const q={c,t,X,r};X+=l+26;return q});L.h=L.length?(r+1)*38+22:0;return L});
+  const alt=[];for(let r=0;r<Math.ceil(n/col);r++)alt.push(Math.max(...im.slice(r*col,r*col+col).map((q,i)=>q.h+leg[r*col+i].h))+(blocchi[r*col][0]?44:0)+36);
+  x.font=`400 27px ${v('--sans')}`;const righe=aCapo(x,sotto,W-2*M);
   const su=150+righe.length*36;cv.width=W;cv.height=su+alt.reduce((a,b)=>a+b,0)+70;x.fillStyle=v('--bg');x.fillRect(0,0,W,cv.height);['#009246','#fff','#ce2b37'].forEach((c,i)=>{x.fillStyle=c;x.fillRect(i*W/3,0,W/3+1,12)});
   x.fillStyle=v('--fg');x.font=`600 50px ${v('--serif')}`;x.fillText(titolo,M,96);x.fillStyle=v('--mut');x.font=`400 27px ${v('--sans')}`;righe.forEach((r,i)=>x.fillText(r,M,142+i*36));
-  let y=su;alt.forEach((h,r)=>{for(let k=0;k<col;k++){const j=r*col+k;if(!im[j])break;const X=M+k*(w+50),d=blocchi[j][0]?44:0;if(d){x.fillStyle=v('--fg');x.font=`600 28px ${v('--sans')}`;x.fillText(blocchi[j][0],X,y+26)}x.drawImage(im[j].i,X,y+d,w,im[j].h);im[j].te.forEach(q=>{x.font=`${q.p} ${q.g*im[j].z}px ${q.ff}`;x.fillStyle=q.f;x.textAlign={middle:'center',end:'right'}[q.al]||'left';x.fillText(q.t,X+q.x*im[j].z,y+d+q.y*im[j].z)});x.textAlign='left'}y+=h});
+  let y=su;alt.forEach((h,r)=>{for(let k=0;k<col;k++){const j=r*col+k;if(!im[j])break;const X=M+k*(w+50),d=blocchi[j][0]?44:0;if(d){x.fillStyle=v('--fg');x.font=`600 28px ${v('--sans')}`;x.fillText(blocchi[j][0],X,y+26)}x.drawImage(im[j].i,X,y+d,w,im[j].h);im[j].te.forEach(q=>{x.font=`${q.p} ${q.g*im[j].z}px ${q.ff}`;x.fillStyle=q.f;x.textAlign={middle:'center',end:'right'}[q.al]||'left';x.fillText(q.t,X+q.x*im[j].z,y+d+q.y*im[j].z)});x.textAlign='left';fl();leg[j].forEach(q=>{const Y=y+d+im[j].h+44+q.r*38;x.fillStyle=tinta(q.c);x.beginPath();x.arc(X+q.X+10,Y-9,10,0,7);x.fill();x.fillStyle=v('--fg');x.fillText(q.t,X+q.X+30,Y)})}y+=h});
   x.fillStyle=v('--mut');x.font=`400 23px ${v('--sans')}`;x.fillText(fonte,M,cv.height-32);
   return new Promise(ok=>cv.toBlob(ok,'image/png'))}
+// la cartolina: l'immagine del Test e del Quiz, da mandare agli amici. Sempre nei colori chiari, come le immagini per i social, perche' chi la riceve non ha scelto un tema.
+// scheda: 'rosa' o 'giallo'; corpo(k,y) disegna sotto la fascia e dice dove finisce. Si disegna su un foglio lungo, che alla fine si taglia
+async function cartolina({scheda,sopra,titolo,sotto,corpo,note,dove}){
+  await document.fonts?.ready;const W=1200,M=64,g=el('i',null,'giorno'),nuovo=h=>{const c=el('canvas');c.width=W;c.height=h;return c},foglio=nuovo(2400),x=foglio.getContext('2d');document.body.append(g);
+  try{
+    const C=getComputedStyle(g),v=k=>C.getPropertyValue(k).trim(),tinta=c=>c.startsWith('--')?v(c):c.replace(/^var\((.+)\)$/,(_,k)=>v(k));
+    // scrive e restituisce la base dell'ultima riga; con max va a capo
+    const scrivi=(t,X,y,{px=30,p=400,f='--sans',c='--fg',al='left',max=0,pari}={})=>{x.font=`${p} ${px}px ${v(f)}`;x.fillStyle=tinta(c);x.textAlign=al;const r=max?aCapo(x,t,max,pari):[t],a=Math.round(px*(f=='--serif'?1.12:1.35));r.forEach((q,i)=>x.fillText(q,X,y+i*a));return y+(r.length-1)*a};
+    const rett=(c,X,y,w,h)=>{x.fillStyle=tinta(c);x.fillRect(X,y,w,h)},arco=(c,X,y,r,a,b,l)=>{x.strokeStyle=tinta(c);x.lineWidth=l;x.beginPath();x.arc(X,y,r,a,b);x.stroke()},riga=(c,a,b,y,l)=>{x.strokeStyle=tinta(c);x.lineWidth=l;x.lineCap='round';x.beginPath();x.moveTo(a+l/2,y);x.lineTo(Math.max(a+l/2,b-l/2)+.01,y);x.stroke();x.lineCap='butt'};
+    // il simbolo del partito, o il suo cerchio se manca o non arriva in tre secondi. Niente decode(): in una scheda in secondo piano non finisce mai
+    const simbolo=async(p,X,y,d)=>{const i=logo(P[p][0],colore(p));if(i.tagName=='IMG'&&!i.complete)await new Promise(ok=>{i.addEventListener('load',ok);setTimeout(ok,3000)});if(i.naturalWidth)x.drawImage(i,X-d/2,y-d/2,d,d);else{x.fillStyle=tinta(colore(p));x.beginPath();x.arc(X,y,d/3,0,7);x.fill()}};
+    rett('--bg',0,0,W,2400);
+    // la fascia si colora quando si sa quanto e' alta: prima si misura il titolo
+    const c2=`--${scheda}2`,testa=()=>{let y=scrivi(sopra,M,76,{px:30,p:600,c:c2});y=scrivi(titolo,M,y+70,{px:62,p:600,f:'--serif',c:c2,max:W-2*M,pari:true});return scrivi(sotto,M,y+54,{px:30,c:c2,max:W-2*M})},h=testa()+42;rett('--'+scheda,0,0,W,h);testa();
+    ['--verde','#fff','--rosso'].forEach((c,i)=>rett(c,i*W/3,0,W/3+1,12));
+    let y=await corpo({x,W,M,scrivi,tinta,arco,riga,simbolo},h);if(note)y=scrivi(note,M,y+34,{px:24,c:'--mut',max:W-2*M})+38;
+    rett('--barra',0,y,W,88);['--verde','#fff','--rosso'].forEach((c,i)=>rett(c,M+i*12,y+32,12,24));scrivi('Modello Italia',M+52,y+56,{px:36,p:600,f:'--serif',c:'#fff'});const l=x.measureText('Modello Italia').width;scrivi('Daniele Angrisani',M+68+l,y+55,{px:25,c:'#cfe0d6'});scrivi(dove,W-M,y+55,{px:25,c:'#cfe0d6',al:'right'});
+    const cv=nuovo(Math.round(y+88));cv.getContext('2d').drawImage(foglio,0,0);return await new Promise(ok=>cv.toBlob(ok,'image/png'))}
+  finally{g.remove()}}
+// «Salva immagine» e «Copia immagine» per una cartolina
+function pulsantiCartolina(b,nome,titolo,fare){conIcona(b,'scarica');b.onclick=async()=>{b.disabled=true;try{await consegna(await cartolina(fare()),nome,titolo)}catch(e){console.error(e);mostraEsito(b,'Non riuscito')}b.disabled=false};pulsanteCopia(b,'Copia immagine',()=>cartolina(fare()))}
 const salvaImmagine=async(nome,titolo,sotto,blocchi,fonte)=>consegna(await immagine(titolo,sotto,blocchi,fonte),nome,titolo);
 // sul telefono il menu di condivisione, altrimenti lo scaricamento del file
 async function consegna(blob,nome,titolo){

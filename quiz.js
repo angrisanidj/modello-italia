@@ -61,6 +61,11 @@ function aula(p,subito){
   G.l.forEach((x,i)=>{const a=Math.PI*(i+.06)/n,b=Math.PI*(i+.94)/n,q=sv('path',{d:`M${xy(188,a)}A188 188 0 0 1 ${xy(188,b)}L${xy(112,b)}A112 112 0 0 0 ${xy(112,a)}Z`});s.append(q);
     if(x.x===0){const su=()=>q.setAttribute('class','on'+(p==n?i<3?' v':i<7?' b':' r':''));subito?su():setTimeout(su,150+i*110)}});
   const t=sv('text',{x:200,y:164},p);s.append(t,sv('text',{x:200,y:192,class:'su'},`su ${n}`));if(!subito)contaFino(t,0,p,150+n*110);return s}
+// la stessa aula nell'immagine da salvare
+function aulaInCartolina({x,W,scrivi,tinta},y){
+  const p=giuste(),n=G.l.length,X=W/2,Y=y+468;
+  G.l.forEach((d,i)=>{const a=Math.PI*(i+.06)/n,b=Math.PI*(i+.94)/n,su=d.x===0,c=!su?'--trk':p<n?'--acc':i<3?'--verde':i<7?'#fff':'--rosso';x.beginPath();x.arc(X,Y,412,Math.PI+a,Math.PI+b);x.arc(X,Y,246,Math.PI+b,Math.PI+a,true);x.closePath();x.fillStyle=tinta(c);x.fill();x.strokeStyle=tinta(su&&c!='#fff'?c:'--line2');x.lineWidth=2;x.stroke()});
+  scrivi(String(p),X,Y-70,{px:190,p:600,f:'--serif',al:'center'});scrivi(`su ${n}`,X,Y-8,{px:44,c:'--mut',al:'center'});return scrivi(p<n?'Tu sai fare meglio?':'Ci riesci anche tu?',X,Y+92,{px:44,p:600,f:'--serif',al:'center'})+58}
 const link=()=>`${document.querySelector('link[rel=canonical]').href}#sfida~${G.l.map(x=>x.d.id).join('.')}~${giuste()}`;
 function fine(rivista){
   const p=giuste(),n=G.l.length,subito=rivista||calmo.matches,[,t,sotto]=ESITI.find(x=>p>=x[0]),c=el('div',null,'qfine'),b=el('div',null,'qpuls'),nuovo=!rivista&&p>MEM.m&&!G.sfida;if(!G.finita){G.finita=true;MEM.m=Math.max(MEM.m,p);ricorda()}
@@ -73,9 +78,7 @@ function fine(rivista){
   sf.onclick=async()=>{const testo=`Ho fatto ${p} su ${n} nel quiz sulla politica italiana ${G.l.map(x=>x.x?'🟥':'🟩').join('')} Riesci a fare meglio con le stesse domande?`;
     if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:testo,url:link()});return}catch(e){if(e.name=='AbortError')return}}
     sf._testo='Sfida un amico';try{await navigator.clipboard.writeText(testo+' '+link());mostraEsito(sf,'Sfida copiata: incollala')}catch(e){console.error(e);mostraEsito(sf,'Copia non riuscita')}};
-  b.append(altre,sf,im);c.append(b);conIcona(im,'scarica');const fa=()=>['Quanto ne so di politica italiana?',`${p} ${p==1?'risposta giusta':'risposte giuste'} su ${n}. ${t.replace('Hai i','Ho i').replace('Il tuo','Il mio').replace('ti aspetta','mi aspetta').replace('Sei ancora','Sono ancora').replace('volta resti','volta resto')}.`,[['',aula(p,true)]],'angrisanidj.github.io/modello-italia/quiz.html · quiz di Daniele Angrisani'];
-  const imm=async(f)=>{const a=fa(),s=a[2][0][1];s.style.cssText='position:absolute;left:-9999px;width:400px';c.append(s);try{return await f(a)}finally{s.remove()}};   // i colori si leggono solo da un disegno che sta nella pagina
-  im.onclick=async()=>{im.disabled=true;try{await imm(a=>salvaImmagine('quiz-politica-italiana',...a))}catch(e){console.error(e);mostraEsito(im,'Non riuscito')}im.disabled=false};pulsanteCopia(im,'Copia immagine',()=>imm(a=>immagine(...a)));
+  b.append(altre,sf,im);c.append(b);pulsantiCartolina(im,'quiz-politica-italiana','Quanto ne so di politica italiana?',()=>({scheda:'giallo',sopra:'Quanto ne so di politica italiana?',titolo:t.replace('Hai i','Ho i').replace('Il tuo','Il mio').replace('ti aspetta','mi aspetta').replace('Sei ancora','Sono ancora').replace('volta resti','volta resto'),sotto:`${p} ${p==1?'risposta giusta':'risposte giuste'} su ${n}.`,corpo:aulaInCartolina,dove:'angrisanidj.github.io/modello-italia/quiz.html'}));
   const r=el('details'),l=el('ol',null,'qriv');r.append(el('summary','Rivedi le risposte'),l);l.append(...G.l.map(({d,x})=>{const li=el('li',null,x?'':'si'),q=el('div'),s=el('p');s.append(...(x?['Hai risposto ',el('b',d.r[x]),', era ']:['']),el('b',d.r[0]),'. ',d.s,fonte(d));q.append(el('span',d.mappa?`${d.t.replace('?','')} (mappa)?`:d.t),s);li.append(el('i',x?'✕':'✓'),q);return li}));c.append(r);
   entra(c);comandi();if(!rivista)setTimeout(()=>{if($('qsch').open&&G.finita)festa(p)},subito?0:900)}
 // ---------- la festa ----------

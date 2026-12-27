@@ -95,7 +95,9 @@ function blocchiAula(nomi,liste,sede,premio,quanti){                            
 function disegnaAule(a,b,nomi,r){                                                // r: {lc,ls,xc,xs,premio}
   const L=J.legge[S.le],M=J.motore.seggi;return[[a,r.lc,r.xc,L.premio_camera,'camera','Camera'],[b,r.ls,r.xs,L.premio_senato,'senato','Senato']].map(([box,l,x,p,c,t])=>{const bl=blocchiAula(nomi,l,x,r.premio,p),co=J.scenari.scenari[S.sc].coalizioni,tot=k=>co[k].reduce((s,q)=>s+l[J.ordine.indexOf(q)],0)+x[nomi.indexOf(k)]+(r.premio==nomi.indexOf(k)?p:0),v={csx:tot('csx'),cdx:tot('cdx')};
     emiciclo($(box),{tot:M[c].totale,magg:M[c].maggioranza,blocchi:bl,titolo:t,testi:[{n:v.csx,c:colore('csx'),nome:'Campo Largo'},{n:v.cdx,c:colore('cdx'),nome:'centrodestra'}]});return{...v,bl,t}})}
-const elencoSeggi=a=>(S.pr!==false&&a[0].bl.some(b=>b.tipo=='premio'&&b.n)?'Seggi del premio divisi tra gli alleati in proporzione ai voti: è un’ipotesi. ':'')+a.map(x=>{const v={};x.bl.forEach(b=>v[b.sigla]=(v[b.sigla]||0)+b.n);return`${x.t}: Campo Largo ${x.csx}, centrodestra ${x.cdx}. Partiti: ${Object.entries(v).filter(([,n])=>n).sort((p,q)=>q[1]-p[1]).map(([s,n])=>`${s} ${n}`).join(', ')}.`}).join(' ');
+// per l'immagine da salvare: che cosa sono gli anelli, e i due emicicli con la legenda, nell'ordine in cui i partiti siedono in aula
+const anelli=a=>!a.some(x=>x.bl.some(b=>b.tipo=='premio'&&b.n))?'':S.pr===false?' Gli anelli sono i seggi del premio.':' Gli anelli sono i seggi del premio, divisi tra gli alleati in proporzione ai voti: è un’ipotesi.';
+const auleConLegenda=(a,ids)=>a.map((x,i)=>{const v=new Map();x.bl.filter(b=>b.n).forEach(b=>{const k=b.sigla+b.c,q=v.get(k)||{s:b.sigla,c:b.c,n:0};q.n+=b.n;v.set(k,q)});return[`${x.t}: Campo Largo ${x.csx}, centrodestra ${x.cdx}`,$(ids[i]).querySelector('svg'),[...v.values()].map(q=>({c:q.c,t:`${q.s} ${q.n}`}))]});
 // l'opzione sotto i due emicicli: una sola scelta per tutti e due
 function opzionePremio(){
   document.querySelectorAll('.premop').forEach(d=>{d.hidden=!conPremio();let i=d.querySelector('input');
@@ -110,7 +112,7 @@ function parlamento(){
   $('aut').textContent=S.tip[k]==S.cs?`In ${volte} ${k=='nessuno'?'nessuno ha la maggioranza in tutte e due le Camere':`la maggioranza va al ${inFrase(k)}`}. Quando succede, il Parlamento tipico è questo.`:`Simulazione numero ${S.cs+1}: ${k=='nessuno'?'nessuna coalizione ha la maggioranza in tutte e due le Camere':`maggioranza al ${inFrase(k)}`}${c[9]>=0?'':conPremio()?' e il premio non scatta':''}.`;
   $('aur').value=S.cs;$('aur').setAttribute('aria-valuetext',$('aut').textContent);$('aum').disabled=S.cs==0;$('aup').disabled=S.cs==99;$('campo').querySelectorAll('circle').forEach(q=>q.classList.toggle('scelto',+q.dataset.i==S.cs));if($('mpl').children.length&&!mosse().length)mostraProva()}
 function comandiAula(){document.querySelectorAll('.cam2').forEach(g=>{const a=g.parentNode.querySelector('.aule'),m=v=>{a.classList.toggle('sen',v=='s');gruppo(g,[['c','Camera'],['s','Senato']],v,m)};m('c')});const v=n=>{S.gr=null;S.cs=Math.max(0,Math.min(99,n));parlamento()};$('aur').oninput=()=>v(+$('aur').value);$('aum').onclick=()=>v(S.cs-1);$('aup').onclick=()=>v(S.cs+1);$('auc').onclick=()=>{let n;do n=Math.floor(Math.random()*100);while(n==S.cs);v(n)};
-  salva('im5','parlamento',()=>['Il Parlamento in una simulazione',`${$('aut').textContent} ${$('csc').textContent}. ${elencoSeggi(S.aula)}`,[['Camera (maggioranza 201)',$('auc1').querySelector('svg')],['Senato (maggioranza 101)',$('aus1').querySelector('svg')]]])}
+  salva('im5','parlamento',()=>['Il Parlamento in una simulazione',`${$('aut').textContent} ${$('csc').textContent}.${anelli(S.aula)}`,auleConLegenda(S.aula,['auc1','aus1'])])}
 
 // quanto conta la data: la stessa ipotesi con un'altra data del voto. Senza questa riga, quando i numeri arrotondati coincidono, sembra che il comando non funzioni
 function effettoData(R){
@@ -314,7 +316,7 @@ function mettiAllaProva(){
     $('mpz').onclick=()=>imposta({});
     if('IntersectionObserver' in window)new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();PROVA.visto=true;errori()}},{rootMargin:'300px'}).observe($('mpk'));else PROVA.visto=true;
     $('mpc2').onclick=async()=>{const u=linkProva(),t='Il mio scenario per le elezioni politiche';let m='Link copiato: chi lo apre vede questo scenario.';if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share({title:t,text:$('mpf').textContent,url:u});return}catch(e){if(e.name=='AbortError')return}}try{await navigator.clipboard.writeText(u)}catch{m='Copia a mano: '+u}$('mpe').textContent=m};
-    salva('im6','il-mio-scenario',()=>['Il mio scenario',`${$('mpf').textContent.replace(' Muovi un cursore per cambiarli.','')} ${$('mpx').textContent.replace(/questo\..*$/,'questo.')} ${J.scenari.scenari[S.sc].nome} · ${LEGGI[S.le][1]} · voto ${pre('il',lungo(dataDi(vq())))}. ${elencoSeggi(S.aulaProva)}`,[['Camera (maggioranza 201)',$('mpc1').querySelector('svg')],['Senato (maggioranza 101)',$('mps1').querySelector('svg')]]])}
+    salva('im6','il-mio-scenario',()=>['Il mio scenario',`${$('mpf').textContent.replace(' Muovi un cursore per cambiarli.','')} ${$('mpx').textContent.replace(/questo\..*$/,'questo.')} ${J.scenari.scenari[S.sc].nome} · ${LEGGI[S.le][1]} · voto ${pre('il',lungo(dataDi(vq())))}.${anelli(S.aulaProva)}`,auleConLegenda(S.aulaProva,['mpc1','mps1'])])}
   mostraProva()}
 // se si ripetessero gli sbagli del 2018 o del 2022, su tutte le liste insieme e alla stessa distanza dal voto (pubblica.py)
 const erroreDi=a=>Object.fromEntries(Object.entries(J.simula.errori[vq()][a].sposta).filter(([,d])=>d).map(([l,d])=>[l,Math.max(-MASSIMO,Math.min(MASSIMO,d))])),uguale=(a,b)=>J.ordine.every(l=>(a[l]||0)==(b[l]||0));
@@ -336,6 +338,7 @@ function mostraProva(){
   L.forEach((l,i)=>{const e=$('mp-'+l),d=S.mv[l]||0,o=e.nextSibling;e.value=d;e.setAttribute('aria-valuetext',`${P[l][0]}: ${num(m[i])}%${d?`, ${seg(d)} punti`:''}`);o.replaceChildren(num(m[i])+'%',...(d?[el('small',seg(d))]:[]));e.parentNode.classList.toggle('mosso',!!d)});
   $('mpz').disabled=!mv.length;errori();const come=['2018','2022'].find(a=>mv.length&&uguale(erroreDi(a),S.mv));$('mpdt').textContent=lungo(dataDi(vq()));$('mpe').textContent='';
   fuga();if(S.mosso&&(tip||!$('mpc1').firstChild))aulaProva(tip||tipiciDi(),v,!mv.length);$('mpa').classList.toggle('attende',!tip);
+  [$('im6'),$('im6')._copia].forEach(b=>{if(b)b.disabled=!v});                       // a calcolo in corso si salverebbe il Parlamento di prima
   $('mpr').classList.toggle('attende',!v);if(!v){if(PROVA.mostrato==null)return;$('mpf').textContent='Sto rifacendo le simulazioni…';return}
   const q=quote(v,!mv.length),K=[['csx','Campo Largo'],['nessuno','Nessuno'],['cdx','Centrodestra']];PROVA.mostrato=id;
   if(!$('mpv').children.length){$('mpv').append(...K.map(([k,n])=>{const d=el('div');d.style.setProperty('--c',B[k][1]);d.append(el('span',n),el('b',String(vero[0])),el('small'));return d}));$('mpb').append(...K.map(([k])=>{const i=el('i');i.style.setProperty('--c',B[k][1]);return i}))}
