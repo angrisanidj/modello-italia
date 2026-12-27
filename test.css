@@ -1,7 +1,7 @@
 /* solo pagina del test (dopo comune.css) */
 #tutto,header,.tdue{max-width:920px}.qscelta h2{font-size:22px;margin:0 0 4px}.qscelta .m{margin:0 0 14px}.qscelta .gr button{min-height:44px}
 .qavv{padding:12px 16px;border:1px solid var(--line2);background:var(--card);border-radius:6px}
-.qth{position:sticky;top:calc(var(--mh) - 1px);z-index:3;display:flex;justify-content:space-between;align-items:end;gap:16px;padding:12px 0 10px;background:var(--bg);border-bottom:2px solid var(--line2);margin-top:36px}.qth h2{font-size:25px;margin:0}
+.qth{position:sticky;top:calc(var(--mh) - 1px);z-index:3;display:flex;justify-content:space-between;align-items:end;gap:16px;padding:12px 0 10px;background:var(--bg);border-bottom:2px solid var(--line2);margin-top:36px}.qth :is(h2,h3){font-size:25px;margin:0;font-family:var(--serif)}
 .qconta{font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap;padding:2px 10px;border:1px solid var(--line);border-radius:99px}.finito .qconta{color:var(--bg);background:var(--acc);border-color:var(--acc)}
 .qlista{list-style:none;margin:0;padding:0}.qd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 28px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}.qd:first-child{border:0}
 .qd>p{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;align-items:center;margin:0;font-size:17px;line-height:1.4}.qn{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line2);font-size:14px;font-weight:700;color:var(--mut)}
@@ -15,7 +15,7 @@
 body.qconbarra .condf{opacity:0;visibility:hidden;pointer-events:none}.porte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:900px){.porte{grid-template-columns:minmax(0,1fr);gap:14px}}
 @media(max-width:760px){.qd{grid-template-columns:minmax(0,1fr)}.qc{margin-left:46px}.qsn{flex:1;grid-template-columns:1fr 1fr 1fr}.qsn button{min-width:0}}
-@media(max-width:560px){.qd>p{grid-template-columns:30px minmax(0,1fr);gap:10px;font-size:16.5px}.qc{margin-left:0}.qth h2{font-size:21px}#qbarra{gap:12px;padding:8px 8px 8px 14px}}
+@media(max-width:560px){.qd>p{grid-template-columns:30px minmax(0,1fr);gap:10px;font-size:16.5px}.qc{margin-left:0}.qth :is(h2,h3){font-size:21px}#qbarra{gap:12px;padding:8px 8px 8px 14px}}
 @media print{#qbarra{display:none}.qth{position:static}}
 /* una domanda alla volta */
 .qgioco h2{margin:0 0 6px}.grande{background:var(--acc);border-color:var(--acc);color:var(--bg);font-size:18px;min-height:50px;padding:10px 28px}
@@ -33,3 +33,9 @@ body.fermo{overflow:hidden}#qsch{width:100%;height:100dvh;max-width:none;max-hei
 #qgioco{padding-top:0;overflow:clip}#qgioco h2{margin:0 -24px 16px;padding:12px 24px;background:var(--rosa);color:var(--rosa2)}#qgioco .m{font-size:17px}
 .qavv{border-color:var(--line);border-radius:10px;font-size:16px}#qsch{background:linear-gradient(color-mix(in srgb,var(--rosa) 60%,var(--bg)),var(--bg) 55%)}
 @media(max-width:560px){#qgioco h2{margin:0 -16px 14px;padding:11px 16px}}
+.qavv p{margin:0 0 10px}.qavv details{margin:0}.qavv summary{min-height:32px;padding:4px 0;font-weight:600}.qavv ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:4px 32px;margin:8px 0 12px;padding:0}
+.qavv li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:0 12px;align-items:center;position:relative;padding:6px 0 14px;font-size:15px}.qavv li b{font-weight:600;font-variant-numeric:tabular-nums}.qavv li .qb{right:0}.qavv details p{margin:0;font-size:15px}
+/* la seconda parte: l'invito nel risultato, i due pulsanti alla fine della prima e il titolo nell'elenco */
+.qpiu{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;margin:0 0 20px;padding:12px 14px 12px 16px;background:var(--su);border-radius:10px}#qris .qpiu p{margin:0}.qpiu button{flex:none;min-height:44px;font-weight:600}
+.qfine{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.qcarta .qfine button{margin:0;min-height:50px;justify-content:center}.qsec{margin-top:48px}.qsec h2{margin:0 0 4px}.qsec p{margin:0}.qsec+.qtema .qth{margin-top:12px}
+@media(max-width:560px){.qpiu{display:grid}.qfine{display:grid}.qpiu button{justify-content:center}}
