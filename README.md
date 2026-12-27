@@ -6,6 +6,7 @@ Sondaggi, seggi e probabilità per le prossime elezioni politiche italiane, i pr
 - `programmi.html`: le posizioni di undici partiti su 21 temi, con la frase originale e la fonte.
 - `test.html`: «Con chi sei più d'accordo?», le stesse 21 domande con le risposte di chi legge. Non salva e non invia nulla.
 - `risultati.html`: politiche 1948-2022, Camera e Senato, per Comune, provincia, regione e circoscrizione.
+- `quiz.html`: «Quanto ne sai di politica italiana?», dieci domande diverse a ogni partita, ognuna con la sua fonte.
 
 Per vederlo sul proprio computer: `python -m http.server 8031` in questa cartella, poi `http://localhost:8031`.
 

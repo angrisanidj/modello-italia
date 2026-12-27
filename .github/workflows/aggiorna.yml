@@ -57,7 +57,7 @@ jobs:
         run: |
           pip install -q -r requirements.txt
           python3 scripts/tutto.py media
-          bash scripts/salva.sh "Previsione: aggiornamento $(date +%F)" dati index.html programmi.html test.html risultati.html
+          bash scripts/salva.sh "Previsione: aggiornamento $(date +%F)" dati index.html programmi.html test.html risultati.html quiz.html
       - name: Avviso
         if: steps.raccolta.outcome == 'success' || steps.c.outputs.ferma == 'si'
         run: |
