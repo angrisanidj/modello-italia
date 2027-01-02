@@ -151,7 +151,7 @@ function alleanze(){
 function piccoli(){
   const A=J.alleati,r=A&&A.risultati[`${S.sc}|${S.le}|${S.qu}`],b=$('picc'),C=['csx','cdx','tutti'].filter(k=>r&&r[k]);$('piccb').hidden=!C.length;if(!C.length)return;
   const nomi=k=>J.scenari.alleati[k].map(x=>x.nome).join(' e '),V=A.voti,due=C.includes('tutti');b.replaceChildren(...C.map(k=>{const c=carta('div',k=='tutti'?'Tutti insieme':nomi(k),k=='tutti'?'Ognuno dalla sua parte':`${num(V[k].voti)}% ${k=='csx'?'con il Campo Largo':'con il centrodestra'}`);riempi(c,interi([r[k][1],r[k][2],r[k][0]]));return c}));
-  $('picct').textContent=`${due?`Nei sondaggi di oggi i primi due valgono insieme ${conPerc('il',V.csx.sondaggi)}, il terzo ${conPerc('il',V.cdx.sondaggi)}. `:''}Qui prendono circa ${num(10*J.alleati.resa,0)} decimi di quei voti, come è successo in passato a liste simili. Sono esempi, non stime.`}
+  $('picct').textContent=`${due?`Nei sondaggi di oggi i primi due valgono insieme ${conPerc('il',V.csx.sondaggi)}, il terzo ${conPerc('il',V.cdx.sondaggi)}. `:''}Qui prendono circa ${num(10*J.alleati.resa,0)} decimi di quei voti, come è successo in passato a liste simili. ${due&&(r.csx[1]-r.csx[0])*(r.cdx[1]-r.cdx[0])<0?'Le due coalizioni sono così vicine che bastano questi voti a cambiare chi è avanti. ':''}Sono esempi, non stime.`}
 // la previsione suppone che gli elettori non reagiscano alle alleanze. Se una parte di quelli del M5S (o anche del PD) restasse a casa, le altre liste salirebbero in proporzione:
 // e' lo stesso conto di «metti alla prova», fatto da motore.js solo quando la scheda e' aperta
 const FUGA=[['Un elettore del M5S su dieci',{m5s:.1}],['Un elettore del M5S su cinque',{m5s:.2}],['Un elettore di M5S e PD su dieci',{m5s:.1,pd:.1}]];
